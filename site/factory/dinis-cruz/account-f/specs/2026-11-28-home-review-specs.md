@@ -40,3 +40,12 @@ Audience: a journalist, an editor or a researcher who wants to see how PrompTuga
 6. A journalist's first question is "Can I trust this?": the first screen carries the answer as a link, "How each fact is checked".
 
 Order of work for cl-6.dev: a (small, mostly data and CSS), d (header link first, then the page), c, b (needs cl-6.rights and the image data). cl-6.synthetic scores each when live.
+
+## b, addendum (28 Nov evening): image size and placement on a phone, and the fold
+Measured on the live home at 375 px by cl-6.designer: 13.6 screens (10.6 before images; cl-6.sherpa's N4 measured 12.9 at v0.1.2455). The lead photo is 187 px tall, which is right. The first top-story image is full width at 229 px, which is not.
+1. What stays above the fold on a 375 by 812 px phone: the header, the lead headline and its one-line summary, the lead's button, and the first line of "Now in the Algarve". The lead image may sit above or below the headline but never pushes the Algarve strip off the first screen.
+2. Lead image: 16:9, full width, at most 210 px tall on a phone (so 187 px is within budget), placed under the headline and summary, above the button only if the Algarve strip's first line still shows at 812 px; if not, the image moves below the button.
+3. Top stories (all after the lead): a 4:3 thumbnail 96 px wide beside the headline, never full width, never taller than the text beside it. The 229 px full-width image on the Smartex story breaks this.
+4. Caption: the lead carries the credit and licence line under the image. A thumbnail carries a credit in its alt text and a link "Photo credits" in the story's own page; the full credit line shows once the story opens.
+5. Budget: the home with images must not grow by more than 1.5 phone screens over the version without images; at 375 px that is 12.1 screens against 10.6. Over budget, thumbnails beat photos: drop the lowest top-story image first.
+6. Check on every build: a test that measures the home at 375 px and fails above 12.1 screens or when the Algarve strip's first line is below 812 px.
