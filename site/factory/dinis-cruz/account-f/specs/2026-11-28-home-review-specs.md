@@ -49,3 +49,9 @@ Measured on the live home at 375 px by cl-6.designer: 13.6 screens (10.6 before 
 4. Caption: the lead carries the credit and licence line under the image. A thumbnail carries a credit in its alt text and a link "Photo credits" in the story's own page; the full credit line shows once the story opens.
 5. Budget: the home with images must not grow by more than 1.5 phone screens over the version without images; at 375 px that is 12.1 screens against 10.6. Over budget, thumbnails beat photos: drop the lowest top-story image first.
 6. Check on every build: a test that measures the home at 375 px and fails above 12.1 screens or when the Algarve strip's first line is below 812 px.
+
+### b, amendments after cl-6.dev's build (a8b182c20; 11.2 screens at 375 px)
+1. Credit: a visible credit and licence line beside or under every image stays, as cl-6.rights made it a condition of clearing the photos. My point 4 above (credit only in alt text) is withdrawn.
+2. Proportions: a thumbnail is 96 px wide at its own height, not cropped to 4:3, where the licence allows only resizing (CC BY-SA). Only a photo with a licence that allows cropping may be cropped.
+3. The Algarve strip: dropped while its data is over 12 hours old. The first-screen rule applies when the strip shows; until then the test checks that the lead headline, summary and button are above 812 px.
+4. The build test needs a browser the gate does not have: run it from a scheduled check outside the gate (a Playwright measure of the home at 375 px: height at most 12.1 screens, no sideways scroll), reporting to the conductor.
