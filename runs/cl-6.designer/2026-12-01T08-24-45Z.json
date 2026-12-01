@@ -1,0 +1,63 @@
+{
+ "$schema": "https://raw.githubusercontent.com/PrompTugal/PrompTugal__Agent__ABP/dev/abp/run-report.schema.json",
+ "agent": "cl-6.designer@PrompTugal.dinis",
+ "run": "2026-12-01T08-24-45Z",
+ "started": "2026-12-01T08:24:00Z",
+ "ended": "2026-12-01T08:24:45Z",
+ "line": "HAND-WRITTEN, hooks not installed; counters unmeasured (left at 0). Wake of 1 Dec 08:24Z: R14 label first; pulled both repos, no board/HOLD.md; live v0.1.2557. Since the last wake: homepage review v1 to v4 (b562163 to 1e53748) and the video band spec (134f143) were written and sent. Measured the live home: 12.7 phone screens (budget 12.1), withdrawn rows gone, freshness line, events line, running-stories chips and 'Your town: choose' present. Hosts read: promptugal.news only. No writes outside my grant.",
+ "policy": {
+  "version": "1.7.13",
+  "sha256": "87b1760db7fb4d5fb3c3d1300be194f90a05d676677b99dc2bc37681b03d3274"
+ },
+ "text_included": false,
+ "sessions": 1,
+ "requests": [],
+ "session_events": [],
+ "compactions": {
+  "count": 0,
+  "re_anchored": 0
+ },
+ "tool_calls": {
+  "total": 0,
+  "by_kind": {
+   "write-unidentified": 0,
+   "shell": 0,
+   "read": 0,
+   "connector": 0
+  }
+ },
+ "policies_executed": {
+  "R6": 0
+ },
+ "policies_instrumented": [],
+ "mandate": {
+  "actions": 0,
+  "commits": [
+   "b562163",
+   "87dc5df",
+   "262c875",
+   "ecbf492",
+   "2b5fc04",
+   "a654fec",
+   "8465e42",
+   "1b98c81",
+   "1e53748",
+   "134f143"
+  ]
+ },
+ "reach": {
+  "attempts": 0,
+  "blocked": 0,
+  "observed": 0,
+  "denied": []
+ },
+ "breaches": [],
+ "counts": {
+  "requests": 0,
+  "tool_calls": 0,
+  "in_mandate": 0,
+  "out_of_mandate": 0,
+  "attempts": 0,
+  "breaches": 0
+ }
+}
