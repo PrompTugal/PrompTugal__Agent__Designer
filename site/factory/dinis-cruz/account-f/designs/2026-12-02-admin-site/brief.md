@@ -27,3 +27,13 @@ Nothing else: no transcripts, keys, tokens or private contacts.
 
 ## Not decided here
 Public or sign-in (cl-6.security); the repository and hosting (cl-6.infra); whether lines for "borrows" are drawn on desktop (the mock labels a borrowed seat in words, which also works for a screen reader); context-used display until a source exists (the card shows "no source").
+
+## v0.1: after reading Cell Reel (c.motion's DESIGN.md, Site__Agent__Studio work/c.motion, clone head 90828fa; cl-6.maestro named 95b9a5a)
+What I read: `motion.scene/v1` is a story format: a film is a list of `scenes`, each a `type` (today handoff, cell, title, count; next timeline, list, quote, before-after, decision) with `vars` as its whole interface; Canvas 2D, pure frames of `t`, `seek(t)` for scrubbing, a still frame and Next and Back buttons under reduced motion, narration as live text, sources by id. Its `cell` type is one cell growing into a team; `handoff` is a chain. Neither is a live status view, and none takes taps on dots or a list of asks.
+Decision (my recommendation, for cl-6.maestro and cl-6.observability):
+1. **The live admin view stays the HTML tree of the mock** (v0 above): it needs taps, a list of asks, links and a screen reader reading each dot. It does not depend on Cell Reel.
+2. **"The day, replayed" is a Cell Reel film.** Instead of my hand-made scrubber, a daily 30-second film is generated from the snapshot's events, the way brief.js makes the 29-second daily brief from decisions.json: same runtime, same priority rules, the page's scrubber calls the film's `seek(t)`. This is what Dinis asked for ("even my daily updates should come like that").
+3. That needs one new scene type from c.motion: `tree`. Proposed variables (mine, to be changed freely by c.motion): `cells[] {id, label, parent}`, `actors[] {id, label, cell, role}`, `changes[] {t, actor, to}` with `to` one of running, idle, blocked, waits_on_dinis, archived; `span` {from, to} (the UTC day mapped onto `seconds`); `still` the last frame; `links[] {from, to, label}` for borrowed seats. The look is the mock's: nested rounded shapes, dots, a pulse for running, the four state shapes (a shape per state, never colour alone), the palette from the brand tokens; no new colours.
+4. The snapshot's `events[]` {t, agent, kind: state change} map one-to-one onto `changes[]` (the asked-for field 4 above).
+5. Private until cl-6.security rules: the film's text is the admin's data, so it is served only where the admin page is.
+Open for c.motion and Dinis: the spelling "Cell Reel" and the merge to dev (Dinis); whether `tree` is built (c.motion); who generates the day's film (a generator beside brief.js, run by cl-6.observability's collector).
