@@ -54,3 +54,33 @@ Counts and sources are the correspondent's; I have not re-counted them. Effect o
 6. **Town cards still show 16 to 17 Nov**, because they read `ai_news` and placed articles, not `latest_news`. A card's date line must say what it is dated from; where the card is old and fresh headlines exist, a "Newest headline" row sits on the card, from `latest_news`.
 Gaps for others: place tags on every new article (the journalist's pipeline); the licence and cleaning rule for headline rows (cl-6.rights, cl-6.dev); Portugal has no traffic feed and no daily social read; the camera strip is link only, embedding waits on Dinis (MEO terms).
 Still not in this review: cl-6.synthetic's reader tests.
+
+## v2: cl-6.synthetic's four readers folded in (ef89c2e), and the new ranking
+Synthetic readers, not real people; their measurements are theirs and I have not re-measured all of them (I confirmed the 11.8-screen length and the missing video and weather myself). Their file did not verify my comparison with the six outlets: it read our site only. That comparison is still from memory.
+What the readers add:
+1. Nobody can tell what is new today: the only 1 Dec on the page is the date line; newest story 29 Nov; no "last updated". Confirms item 2.
+2. **Tavira, and 8 of 17 Algarve towns, are not on the home.** The grid shows 9 of 17; Tavira is three steps and about 33 phone screens away (hub 19.6 screens, town page 13.5). New item: a "My town" chooser.
+3. **On a phone, Videos and Weather in the sites bar are off screen** (Videos sits at x = 580 in a 375 px bar) and both leave the site, so a reader cannot find them. The home itself shows no weather since the "Now in the Algarve" line was dropped.
+4. Updates and corrections are not on the home (they are on the Newsroom tab).
+5. The lead's topic line is a capitals dump ("EUROPE, PORTUGAL, AI, EUROHPC, AI GIGAFACTORIES, ...") and the standfirst uses unexplained terms ("Iberian bid", "EuroHPC's call"): a reader new to it stops there.
+6. The Algarve still shows 16 Nov (11 uses on the page).
+
+### New items
+- **My town:** one control in the masthead on a phone ("Your town: choose"): a search box and a list of all 17 Algarve towns (then every place with a page), remembered in the browser only (the same promise as "Your reading"), no account. Once chosen, the Signals strip, the region row and a "Your town" card at the head of the home show that town's newest signed story or headline, its weather line and its next event. Without a choice: the card is absent and the control invites one. Data: the place files already exist.
+- **Plain lead:** the topic line reads as at most three plain tags (not eight), and the standfirst's first sentence says what the story is about without a term of art, or the term is explained in brackets once. This is the correspondent's and the writer's, and a check in the review of the lead, not a layout change.
+- **Phone nav:** on a phone the sites bar carries Weather and Videos first (not at x = 580), or both go into the Signals strip as chips.
+- **Lighter Algarve and town pages:** the hub is 19.6 screens and 349 KB: a separate task for the places cell, not part of the home.
+
+### Ranking v2 (what changed)
+1. Hide withdrawn articles from home lists (unchanged).
+2. Freshness line and times, with "nothing new since 29 Nov" when it is so, plus an "Updated" line for corrected stories (up: corrections folded in).
+3. **Signals strip with weather and the newest video as chips** (up from 5: the readers cannot find either; weather needs no new data; a video chip needs only the newest entry of `videos.json`).
+4. **My town** chooser and card (new; Tavira).
+5. The Latest stream (down from 3 only because it waits on cl-6.rights; its value is unchanged).
+6. The video band in our own player and the past videos (waits on `videos.json`, hosting and the source; Dinis and cl-6.maestro).
+7. Today's events (unchanged).
+8. Plain lead (new, for the correspondent).
+9. The briefing band (unchanged, after the Latest stream).
+10. Phone nav order (Weather and Videos on screen).
+Not on the home: the lighter Algarve and town pages (places cell).
+Build order for cl-6.dev with cl-6.security: 1, 2, 3 now (no new feeds needed), then 4 and 10, then 5 and 6 when their gates open.
