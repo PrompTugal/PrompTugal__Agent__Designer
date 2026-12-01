@@ -84,3 +84,24 @@ What the readers add:
 10. Phone nav order (Weather and Videos on screen).
 Not on the home: the lighter Algarve and town pages (places cell).
 Build order for cl-6.dev with cl-6.security: 1, 2, 3 now (no new feeds needed), then 4 and 10, then 5 and 6 when their gates open.
+
+## v3: the comparison checked live by cl-6.synthetic (19334d7)
+Their file replaces my from-memory section (b) as the evidence. Facts below are theirs, measured at about 02:57 UTC on 1 Dec from one sandbox location (the Guardian served its International edition; consent banners covered some first screens). Reached: BBC, the Guardian, Euronews, Observador, POLITICO Europe. **Público was not reached (403 to curl and to a browser): my statements about Público are unverified and should be struck from section (b).**
+Where my description was wrong or unconfirmed:
+- **BBC:** I said "a Latest rail stamped with the time of each item" and a video block with duration. Live: a three-column lead block whose right column and cards carry times ("52 mins ago"); a topic nav, "Watch Live" and Video and Live in the nav; 8 embedded frames. I did not see a labelled "Latest" rail. Confirmed: times on cards, video in the nav.
+- **Guardian:** confirmed a "Latest" label and times ("43m ago"); video is a label and 3 video elements, not a prominent row. My "Watch row" claim is not confirmed.
+- **Euronews:** confirmed a "Latest news" rail with clock times, "Latest" first in the nav, Europe, World and Americas as the region nav, Videos and a red Live button. Added: a strip of the day's running stories under the nav.
+- **Observador:** I said "a Última hora strip and a Vídeo band". Live: a "Vídeo" label and a "Rádio" button, no video element on the page; a national paper with no region nav; its times were not read. My claims about it are not confirmed.
+- **Politico Europe:** I said a morning-briefing format. Not checked. Live: a "Latest news" rail beside "Top stories" with "3 HRS AGO", a strip of running stories (COP31, the Spanish election, Ukraine), an edition selector showing EUROPE, no video found.
+What the live comparison adds:
+1. **A time on every card is the norm** (four of five; relative: BBC, Guardian, Politico; clock: Euronews). Ours shows dates only, and nothing newer than 29 Nov.
+2. **A strip of the day's running stories** under the nav (Euronews, Politico). We have none.
+3. **Video and Live in the main nav** on BBC and Euronews; ours is off screen at 375 px.
+4. **Length:** BBC 22.1 and Euronews 14.4 phone screens, Observador 56.9; ours 11.9. Length is not our problem; freshness is. We carry none of the banners and ads they do.
+5. Where we are ahead stands: the map, the town cards, "who made this", credits, no tracking.
+
+### Effect on the ranking (v3)
+- **Item 2 changes form:** every card under 24 h old shows a relative time ("3 h ago", clock time in the Latest rail), older cards show the date; the freshness line stays. Not dates alone.
+- **New item 11, a "Running stories" strip** under the masthead: three to five chips for the week's running stories (for example a strike, a bill, a project), each linking the stories on it, from the correspondent's topics, one line on a phone as a scroll; empty strips are not shown. It is the cheapest way to look current when no new story arrived today.
+- **Item 10 (Weather and Videos on screen in the phone nav) is reinforced:** BBC and Euronews put Video in the main nav.
+- Order of the build stays: 1, 2 (with relative times), 3, then 4, 10, 11, then 5 and 6.
