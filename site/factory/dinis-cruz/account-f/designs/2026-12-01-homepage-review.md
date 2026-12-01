@@ -93,9 +93,9 @@ Where my description was wrong or unconfirmed:
 - **Guardian:** confirmed a "Latest" label and times ("43m ago"); video is a label and 3 video elements, not a prominent row. My "Watch row" claim is not confirmed.
 - **Euronews:** confirmed a "Latest news" rail with clock times, "Latest" first in the nav, Europe, World and Americas as the region nav, Videos and a red Live button. Added: a strip of the day's running stories under the nav.
 - **Observador:** I said "a Última hora strip and a Vídeo band". Live: a "Vídeo" label and a "Rádio" button, no video element on the page; a national paper with no region nav; its times were not read. My claims about it are not confirmed.
-- **Politico Europe:** I said a morning-briefing format. Not checked. Live: a "Latest news" rail beside "Top stories" with "3 HRS AGO", a strip of running stories (COP31, the Spanish election, Ukraine), an edition selector showing EUROPE, no video found.
+- **Politico Europe:** I said a morning-briefing format. Wrong for the home page: the briefings are a newsletter product in the nav (Newsletters, "Madrid Playbook"). Live: a "Latest news" rail beside "Top stories" with "3 HRS AGO", a strip of running stories (COP31, the Spanish election, Ukraine), an edition selector showing EUROPE, no video found.
 What the live comparison adds:
-1. **A time on every card is the norm** (four of five; relative: BBC, Guardian, Politico; clock: Euronews). Ours shows dates only, and nothing newer than 29 Nov.
+1. **A time on the latest items is the norm** (on the items and rails read; four of five; relative: BBC, Guardian, Politico; clock: Euronews). Ours shows dates only, and nothing newer than 29 Nov.
 2. **A strip of the day's running stories** under the nav (Euronews, Politico). We have none.
 3. **Video and Live in the main nav** on BBC and Euronews; ours is off screen at 375 px.
 4. **Length:** BBC 22.1 and Euronews 14.4 phone screens, Observador 56.9; ours 11.9. Length is not our problem; freshness is. We carry none of the banners and ads they do.
