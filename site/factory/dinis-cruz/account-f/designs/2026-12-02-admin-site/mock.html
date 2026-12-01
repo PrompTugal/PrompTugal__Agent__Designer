@@ -1,0 +1,54 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin look, sample</title>
+<style>
+:root{--bg:#f6f3ec;--ink:#121317;--ink3:#595c64;--rule:#9d9580;--hair:#d9d2c1;--panel:#fffdf8;--g:#006600;--amber:#8a5200;--red:#9b1c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--ink:#f1eee6;--ink3:#a9aab0;--rule:#6b6a63;--hair:#2c2e33;--panel:#1c1f24;--g:#4fb36a;--amber:#e0a04a;--red:#e07a7a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Newsreader,Georgia,serif;padding-bottom:84px}
+.w{max-width:1100px;margin:0 auto;padding:12px 16px}.mono{font:12px/1.4 "IBM Plex Mono",monospace;color:var(--ink3)}
+h1{font-size:22px;margin:4px 0}h2{font:700 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin:20px 0 8px;border-top:2px solid var(--ink);padding-top:8px}
+.sample{border:2px dashed var(--amber);padding:6px 10px;margin:8px 0;font:12px "IBM Plex Mono",monospace;background:var(--panel)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--rule);background:var(--panel);padding:6px 10px;font:600 13px "IBM Plex Mono",monospace;min-height:44px;display:flex;align-items:center;gap:6px}
+.d{display:inline-block;width:14px;height:14px;flex:none}.run{background:var(--g);border-radius:50%}.idle{border:2px solid var(--ink3);border-radius:50%}.blk{background:var(--red)}.wait{background:var(--amber);transform:rotate(45deg) scale(.8)}.unk{border:2px dotted var(--ink3);border-radius:50%}.arc{background:var(--hair);border-radius:50%;width:8px;height:8px}
+@media(prefers-reduced-motion:no-preference){.run{animation:p 1.6s infinite}}@keyframes p{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--g) 25%,transparent)}}
+.ask{list-style:none;margin:0;padding:0}.ask li{border:1px solid var(--rule);border-left:5px solid var(--amber);background:var(--panel);padding:10px;margin-bottom:6px}.ask b{display:block}
+.tree{display:grid;gap:10px;grid-template-columns:1fr}.cell{border:2px solid var(--ink);border-radius:14px;padding:10px;background:var(--panel)}.cell .cell{border-width:1px;border-radius:10px;margin-top:8px;background:var(--bg)}
+.cell h3{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:center}.badge{font:600 11px "IBM Plex Mono",monospace;border:1px solid var(--rule);padding:2px 6px;white-space:nowrap}
+.dots{display:flex;flex-wrap:wrap;gap:0}.dot{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--ink);cursor:pointer;position:relative}.dot:focus-visible{outline:3px solid var(--ink)}
+.dot small{position:absolute;bottom:0;font:10px "IBM Plex Mono",monospace;color:var(--ink3)}
+.bor{font:11px "IBM Plex Mono",monospace;color:var(--ink3);margin-top:4px}
+.sheet{position:fixed;left:0;right:0;bottom:64px;background:var(--panel);border-top:3px solid var(--ink);padding:12px 16px;display:none;max-height:45vh;overflow:auto}.sheet.on{display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--rule);padding:8px 16px;display:flex;gap:10px;align-items:center;height:64px}
+.bar button{min-width:44px;min-height:44px;font:600 14px "IBM Plex Mono",monospace;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+.bar input{flex:1;min-height:44px}
+@media(min-width:900px){.tree{grid-template-columns:1fr 1fr}.cols{display:grid;grid-template-columns:2fr 1fr;gap:20px}}
+</style></head><body><div class="w">
+<h1>Admin</h1><div class="mono">Generated <span id="gen">2 Dec 07:10 UTC</span> · stale after 36 h · every value comes from a named file</div>
+<div class="sample"><b>SAMPLE DATA, invented.</b> Names are the cells in cl-6.observability's data model; every state, count and ask below is made up to show the look. Not a status report.</div>
+<div class="chips" id="chips"></div>
+<div class="cols"><div>
+<h2>Waiting on Dinis</h2><ul class="ask" id="asks"></ul>
+<h2>The cells</h2><div class="tree" id="tree"></div></div>
+<div><h2>What could not be read</h2><ul class="ask"><li><b>2 sources</b><span class="mono">Cell repositories not open yet; context used has no source. Shown, never hidden.</span></li></ul>
+<h2>How to read it</h2><p class="mono">Shape and colour both tell the state: ● pulsing = running, ○ = idle, ■ = blocked, ◆ = waiting on Dinis, dotted = unknown. A cell takes its worst agent's state. Tap a dot for the agent card. The bar replays the day, 00:00 UTC to now.</p></div></div>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Agent card"></div>
+<div class="bar"><button id="play" aria-label="Replay the day">▶</button><input id="t" type="range" min="0" max="100" value="100" aria-label="Time of day, UTC"><span class="mono" id="tl">now</span></div>
+<script>
+const S={run:'running',idle:'idle',blk:'blocked',wait:'waits on Dinis',unk:'unknown',arc:'archived'};
+const cells=[{n:'PrompTugal Places',k:[{n:'Portugal',k:[{n:'Algarve: Barlavento',a:['faro','lagos','portimao']},{n:'Algarve: Sotavento',a:['tavira','olhao']}]},{n:'London',a:['london']}]},{n:'Video',a:['videos','studio']},{n:'Homepage',a:['homepage','dev','designer']}];
+const st={faro:'run',lagos:'idle',portimao:'idle',tavira:'idle',olhao:'run',london:'run',videos:'wait',studio:'idle',homepage:'blk',dev:'run',designer:'run'};
+const asks=[['Outlet headlines: may we quote a headline with its link?','card outlet-headlines · 2 days'],['Videos hosting: where do published videos live?','card hosting · 1 day'],['IPMA values on a free page','card ipma · 2 days']];
+const ev=[[30,'london','run'],[120,'faro','run'],[300,'homepage','blk'],[420,'videos','wait'],[560,'olhao','run']];
+let cur={...st};
+function rank(s){return ['wait','blk','run','idle','unk','arc'].indexOf(s)}
+function worst(c){let l=[];(function w(x){(x.a||[]).forEach(a=>l.push(cur[a]));(x.k||[]).forEach(w)})(c);return l.sort((a,b)=>rank(a)-rank(b))[0]||'unk'}
+function dot(a){return `<button class="dot" data-a="${a}" aria-label="${a}, ${S[cur[a]]}"><span class="d ${cur[a]}"></span><small>${a.slice(0,5)}</small></button>`}
+function cell(c){return `<div class="cell"><h3>${c.n}<span class="badge"><span class="d ${worst(c)}" style="width:10px;height:10px"></span> ${S[worst(c)]}</span></h3>${c.a?`<div class="dots">${c.a.map(dot).join('')}</div>`:''}${(c.k||[]).map(cell).join('')}${c.n=='London'?'<div class="bor">borrowed seat: the Places cell lends London to its region</div>':''}</div>`}
+function draw(){tree.innerHTML=cells.map(cell).join('');const cnt={};Object.values(cur).forEach(s=>cnt[s]=(cnt[s]||0)+1);chips.innerHTML=['wait','blk','run','idle'].map(s=>`<div class="chip"><span class="d ${s}"></span>${cnt[s]||0} ${S[s]}</div>`).join('');asks_.innerHTML=''}
+const asks_=document.createElement('div');
+document.getElementById('asks').innerHTML=asks.map(a=>`<li><b>${a[0]}</b><span class="mono">${a[1]}</span></li>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b){return}const a=b.dataset.a;sheet.innerHTML=`<b>${a}</b> <span class="badge">${S[cur[a]]}</span><p class="mono">Sample card. Real fields: lead session and wake, last run and outcome, context used (null without a source), board counts, blocked on, waits on Dinis, who borrows it. Never transcripts, keys or contacts.</p>`;sheet.classList.add('on')});
+sheet.addEventListener('click',()=>sheet.classList.remove('on'));
+t.oninput=()=>{const m=+t.value*14.4;cur={...st};if(+t.value<100){Object.keys(cur).forEach(k=>cur[k]='unk');ev.filter(e=>e[0]<=m).forEach(e=>cur[e[1]]=e[2]);Object.keys(st).forEach(k=>{if(cur[k]=='unk'&&m>200)cur[k]='idle'})}tl.textContent=+t.value<100?String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0')+' UTC':'now';draw()};
+play.onclick=()=>{t.value=0;let i=setInterval(()=>{t.value=+t.value+2;t.oninput();if(+t.value>=100)clearInterval(i)},120)};
+draw();
+</script></body></html>
