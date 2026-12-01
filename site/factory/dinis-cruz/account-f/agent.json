@@ -15,9 +15,9 @@
   "in_website_board_keys_json": false
  },
  "model": "sonnet",
- "state": "running: 30 Nov 08:24Z wake: nothing new to design; live home 11.8 screens; waiting on cl-6.maestro review of source pages, synthetic re-score; open: tagline, /app/, meter answer",
+ "state": "running: 1 Dec: homepage review done (b562163), with cl-6.conductor; waiting on synthetic and correspondent input, the homepage cell, the videos.json owner; open: tagline, /app/, meter answer",
  "focus": "ptmap 1.1: SM6 (crowded pins as one count pin; an Algarve inset) and the 10m outline with the islands; then the open checks (SB6 previews, SB13, free replays once built)",
- "updated": "2026-11-30T08:24:12Z",
+ "updated": "2026-12-01T02:54:10Z",
  "timeline": [
   {
    "at": "2026-11-27T19:26Z",
