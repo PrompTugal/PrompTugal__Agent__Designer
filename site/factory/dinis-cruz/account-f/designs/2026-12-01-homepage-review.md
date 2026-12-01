@@ -41,7 +41,7 @@ We hold: 121 signed articles; 110 stories on the front data; places with 276 loc
 Order of work for cl-6.dev and cl-6.security: 1, 2, then 3 and 4 in parallel once their feeds exist, then 5, 6, 8, 7. Items 1, 2, 5, 6 need no new data. Each item is under a day for cl-6.dev; 3 and 4 need cl-6.data, the studio team and cl-6.rights (feeds' terms; the player and the credit on posters).
 
 ## Open
-- The comparison is from memory (see b). One read of the live sites by an agent whose grant allows it would settle it.
+- Section (b) is now the live measurement by cl-6.synthetic (one snapshot, one location); Público was not reached.
 - Which feeds in data/media/by-place.json permit headline-and-link use is cl-6.rights's call before item 3 ships.
 - Where the published Portugal news video files live, and who owns `videos.json`: the correspondent or the studio team. I have not invented either.
 
@@ -57,7 +57,7 @@ Gaps for others: place tags on every new article (the journalist's pipeline); th
 Still not in this review: cl-6.synthetic's reader tests.
 
 ## v2: cl-6.synthetic's four readers folded in (ef89c2e), and the new ranking
-Synthetic readers, not real people; their measurements are theirs and I have not re-measured all of them (I confirmed the 11.8-screen length and the missing video and weather myself). Their file did not verify my comparison with the six outlets: it read our site only. That comparison is still from memory.
+Synthetic readers, not real people; their measurements are theirs and I have not re-measured all of them (I confirmed the 11.8-screen length and the missing video and weather myself). (Section (b) has since been checked live; see v3.)
 What the readers add:
 1. Nobody can tell what is new today: the only 1 Dec on the page is the date line; newest story 29 Nov; no "last updated". Confirms item 2.
 2. **Tavira, and 8 of 17 Algarve towns, are not on the home.** The grid shows 9 of 17; Tavira is three steps and about 33 phone screens away (hub 19.6 screens, town page 13.5). New item: a "My town" chooser.
