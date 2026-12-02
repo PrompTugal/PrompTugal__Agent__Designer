@@ -140,3 +140,23 @@ for t,l in sorted(byt.items()):
     if not l: continue
     body+=f'<h2>{esc(pos[SLUG[t]][0])} <span>{len(l)}</span></h2>'+''.join(f'<div class="blk"><b>{esc(s["name"])}</b> <span class="tag" style="border-color:var(--amber);color:var(--amber)">{esc(STAT.get(s["status"],s["status"]))}</span><div class="mono">{esc(s["type"])} · {esc(s.get("reason") or "no reason recorded")}</div></div>' for s in l)
 page('not-reachable',body,js=False)
+
+# Variant 3 (technique study): a dot-matrix map with glowing towns, Canvas 2D, after the showreel's coast of Europe (dots on a grid inside the land, glow where it matters)
+DOTJS='''const D=%s;const PT=%s;const WK=D.last10;let wk=WK.length-1,sel=null;const T=D.towns;
+const cnt=(t,w)=>t.wk[w].count,tot=w=>T.reduce((a,t)=>a+cnt(t,w),0);
+const nums=PT.match(/-?\\d+\\.?\\d*/g).map(Number);const poly=[];for(let i=0;i<nums.length;i+=2)poly.push([nums[i],nums[i+1]]);
+function inside(x,y){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[a,b]=poly[i],[p,q]=poly[j];if((b>y)!=(q>y)&&x<(p-a)*(y-b)/(q-b)+a)c=!c}return c}
+const dots=[];for(let y=-20;y<830;y+=9)for(let x=20;x<400;x+=9)if(inside(x,y))dots.push([x,y]);
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){const r=window.devicePixelRatio||1,w=cv.clientWidth,h=w*820/420;cv.width=w*r;cv.height=h*r;cv.style.height=h+'px';return[r,w/420]}
+let t0=performance.now();
+function frame(now){const[r,k]=size();const dark=matchMedia('(prefers-color-scheme: dark)').matches;cx.setTransform(r,0,0,r,0,0);cx.fillStyle=dark?'#0b1d12':'#10241a';cx.fillRect(0,0,cv.width,cv.height);const w=WK[wk];const ph=reduce?0:(now-t0)/1000;
+dots.forEach(([x,y])=>{let glow=0;T.forEach(t=>{const n=cnt(t,w);const d2=(x-t.x)**2+(y-t.y)**2;const R=14+Math.sqrt(n)*5;glow+=Math.exp(-d2/(R*R))*Math.min(1,.35+Math.sqrt(n)/6)});glow=Math.min(1,glow);cx.fillStyle=`rgba(${Math.round(120+120*glow)},${Math.round(150+80*glow)},${Math.round(130-40*glow)},${.28+.62*glow})`;cx.beginPath();cx.arc(x*k,y*k,(1.1+1.3*glow)*k*1.6,0,7);cx.fill()});
+cx.globalCompositeOperation='lighter';T.forEach(t=>{const n=cnt(t,w);if(!n)return;const pulse=reduce?1:1+.12*Math.sin(ph*2+t.x);const R=(7+Math.sqrt(n)*2.6)*k*pulse;const g=cx.createRadialGradient(t.x*k,t.y*k,0,t.x*k,t.y*k,R*2.4);g.addColorStop(0,'rgba(255,214,120,.95)');g.addColorStop(.35,'rgba(255,190,90,.35)');g.addColorStop(1,'rgba(255,190,90,0)');cx.fillStyle=g;cx.beginPath();cx.arc(t.x*k,t.y*k,R*2.4,0,7);cx.fill()});cx.globalCompositeOperation='source-over';
+T.forEach(t=>{cx.fillStyle='#f6f3ec';cx.font=`600 ${11*Math.max(k,.85)}px "IBM Plex Mono",monospace`;cx.fillText(t.name,(t.x+12)*k,(t.y+4)*k)});
+if(!reduce)requestAnimationFrame(frame)}
+function ui(){document.querySelectorAll('.bar button').forEach((b,i)=>{const mx=Math.max(...WK.map(tot));b.querySelector('i').style.height=(tot(WK[i])/mx*100)+'%%';b.querySelector('span').textContent=WK[i].slice(5)+' · '+tot(WK[i]);b.classList.toggle('on',i==wk);b.classList.toggle('so',i==WK.length-1)});document.getElementById('wtot').textContent=WK[wk].replace('-',' ')+(wk==WK.length-1?' (in progress)':'')+': '+tot(WK[wk])+' items';if(reduce)frame(performance.now())}
+document.querySelectorAll('.bar button').forEach((b,i)=>b.onclick=()=>{wk=i;ui()});window.addEventListener('resize',()=>{if(reduce)frame(performance.now())});ui();requestAnimationFrame(frame);''' % (DATA,json.dumps(pt))
+DOTCSS='.cv{width:100%;display:block;border-radius:12px;border:1px solid var(--hair);aspect-ratio:420/820;max-height:88vh;object-fit:contain;background:#10241a}'
+body=mast+'<h2>Technique study: a dot-matrix map <span id="wtot"></span></h2><div class="ex"><b>Study, not a proposal for the home yet.</b> After the showreel\'s coast of Europe: dots on a grid inside the land, a glow where the week\'s items are, a slow pulse (off under reduced motion). Canvas 2D only, no three.js, no network request; same real weekly counts as variant 1. The map itself is not interactive here; the SVG map is.</div><canvas id="cv" class="cv" role="img" aria-label="Dot-matrix map of Portugal, glowing where local institutions published this week"></canvas>'+BAR+'<p class="mono">Glow size is items that week. Porto, Lisboa and Évora are bright; the rest nearly dark: the unevenness is the picture.</p>'
+open(f'{out}/variant-3-dot-map-study.html','w').write(f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>dot map study</title><style>{CSS}{DOTCSS}</style></head><body><div class="w">{body}</div><script>{DOTJS}</script></body></html>')
