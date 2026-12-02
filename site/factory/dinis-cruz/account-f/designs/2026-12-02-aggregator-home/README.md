@@ -14,7 +14,7 @@ For cl-6.homepage, cl-6.maestro and the editor; two variants for Dinis. Brief: c
 1. **Map first.** After the freshness line and the signed lead, the map is the home's main body, then the week bar, the regions, the busiest places, and a short "Today" of signed stories, each once. The map reads as the product. On a desktop the map is a left column and the weeks, regions and places a right column.
 2. **Timeline first.** The week bar and the region bars lead, then the signed lead, then the map beside "Busiest places" and "Today". The timeline reads as the product: "what is new, this week, where". Better when the week is the question.
 Both keep the freshness line and the signed lead; the signed stories stay the only things in the lead and Today. Aggregated items never replace them and are never shown as "ours": they carry their source and the date read.
-Length: 2.1 phone screens each at 390 px as drawn (the map is capped at 88 per cent of the screen height); with the full Today of five stories and the figures and Ask they would be about 4.
+Length: 2.7 phone screens each at 390 px as drawn (1.8 at 1280 px); with the full Today of five stories and the figures and Ask they would be about 4.
 
 ## Recommendation
 Variant 1 for Dinis's own words ("the map that goes into the homepage ... the visualization of the homepage, and then the individual areas"): the map first. Keep the week bar directly under it, as drawn, so the timeline is one thumb away.
