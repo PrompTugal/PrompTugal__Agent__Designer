@@ -1,0 +1,875 @@
+{
+ "about": "every source we tried and could not use in the first pass, with the reason, the date and how we tried; the record that we tried",
+ "generated": "2026-12-02T03:05:57.990Z",
+ "sources": [
+  {
+   "town": "braga",
+   "region": "Norte",
+   "name": "Universidade do Minho",
+   "type": "university",
+   "home": "https://www.uminho.pt/",
+   "host": "www.uminho.pt",
+   "status": "no_feed",
+   "reason": "home page read; no RSS or Atom feed found, no sitemap in robots.txt",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:48:22.188Z"
+  },
+  {
+   "town": "braga",
+   "region": "Norte",
+   "name": "INL International Iberian Nanotechnology Laboratory",
+   "type": "research",
+   "home": "https://inl.int/",
+   "host": "inl.int",
+   "status": "feed_empty",
+   "reason": "feed found but no items parsed",
+   "method": "rss",
+   "feeds": [
+    "https://inl.int/feed/",
+    "https://inl.int/news/feed/"
+   ],
+   "sitemaps": [
+    "https://inl.int/sitemap_index.xml"
+   ],
+   "robots": {
+    "disallow_count": 10,
+    "disallows_all": false,
+    "blocks_all_for": [
+     "semrushbot",
+     "ahrefsbot",
+     "mj12bot",
+     "dotbot",
+     "petalbot",
+     "gptbot",
+     "oai-searchbot",
+     "chatgpt-user",
+     "ccbot",
+     "claudebot",
+     "claude-web",
+     "anthropic-ai",
+     "perplexitybot",
+     "bytespider",
+     "amazonbot",
+     "applebot-extended",
+     "google-extended"
+    ]
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:42:22.745Z"
+  },
+  {
+   "town": "braga",
+   "region": "Norte",
+   "name": "Startup Braga",
+   "type": "startup_hub",
+   "home": "https://www.startupbraga.com/",
+   "host": "www.startupbraga.com",
+   "status": "no_feed",
+   "reason": "home page read; no RSS or Atom feed found, no sitemap in robots.txt",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:42:31.196Z"
+  },
+  {
+   "town": "braga",
+   "region": "Norte",
+   "name": "Braga Municipal Investment / InvestBraga",
+   "type": "agency",
+   "home": "https://www.investbraga.com/",
+   "host": "www.investbraga.com",
+   "status": "no_feed",
+   "reason": "home page read; no RSS or Atom feed found, no sitemap in robots.txt",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:42:28.682Z"
+  },
+  {
+   "town": "porto",
+   "region": "Norte",
+   "name": "Universidade do Porto",
+   "type": "university",
+   "home": "https://www.up.pt/",
+   "host": "www.up.pt",
+   "status": "blocked",
+   "reason": "bot challenge page",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 2,
+    "disallows_all": false,
+    "blocks_all_for": [
+     "amazonbot",
+     "applebot-extended",
+     "bytespider",
+     "ccbot",
+     "claudebot",
+     "diffbot",
+     "google-extended",
+     "gptbot",
+     "omgili",
+     "anthropic-ai",
+     "claude-web",
+     "cohere-ai",
+     "mistralai-training",
+     "meta-externalagent",
+     "googleother",
+     "baiduspider",
+     "petalbot",
+     "awariosmartbot",
+     "awariorssbot",
+     "google-cloudvertexbot",
+     "qualifiedbot",
+     "cotoyogi",
+     "icc-crawler",
+     "atlassian-bot",
+     "fishbot",
+     "borderxbot",
+     "navubot",
+     "semrushbot-swa",
+     "wardbot",
+     "magpie-crawler",
+     "kimibot",
+     "citibotsitecrawler",
+     "perplexity-user",
+     "firecrawl",
+     "firecrawlagent",
+     "claude-user",
+     "chatgpt-user",
+     "google-agent",
+     "google-gemininotebook",
+     "google-notebooklm",
+     "mistralai-user",
+     "kimi-user",
+     "amzn-user",
+     "meta-externalfetcher",
+     "retool",
+     "instapaper",
+     "chathivecrawler"
+    ]
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:42:24.298Z"
+  },
+  {
+   "town": "porto",
+   "region": "Norte",
+   "name": "INESC TEC",
+   "type": "research",
+   "home": "https://www.inesctec.pt/",
+   "host": "www.inesctec.pt",
+   "status": "sitemap_dates_unusable",
+   "reason": "every URL has the same lastmod (2026-12-02): the sitemap regeneration date, not a publication date; about 3,900 news URLs need dates from the pages",
+   "method": "sitemap",
+   "feeds": [],
+   "sitemaps": [
+    "https://inesctec.pt/sitemap.xml",
+    "https://inesctec.pt/static/sitemap.xml",
+    "https://inesctec.pt/communication/sitemap.xml",
+    "https://inesctec.pt/people/sitemap.xml",
+    "https://inesctec.pt/projects/sitemap.xml",
+    "https://inesctec.pt/publications/sitemap.xml",
+    "https://inesctec.pt/opportunities/sitemap.xml",
+    "https://inesctec.pt/technologies/sitemap.xml",
+    "https://inesctec.pt/research-infrastructures/sitemap.xml",
+    "https://inesctec.pt/associated-research-infrastructures/sitemap.xml",
+    "https://inesctec.pt/magazines/sitemap.xml"
+   ],
+   "robots": {
+    "disallow_count": 4,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:42:39.388Z"
+  },
+  {
+   "town": "porto",
+   "region": "Norte",
+   "name": "UPTEC",
+   "type": "startup_hub",
+   "home": "https://uptec.up.pt/",
+   "host": "uptec.up.pt",
+   "status": "sitemap_only",
+   "reason": "no feed; sitemap named in robots.txt",
+   "method": "sitemap",
+   "feeds": [],
+   "sitemaps": [
+    "https://uptec.up.pt/sitemap.xml"
+   ],
+   "robots": {
+    "disallow_count": 1,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 684,
+   "probed_at": "2026-12-02T02:42:30.951Z"
+  },
+  {
+   "town": "porto",
+   "region": "Norte",
+   "name": "Porto Digital",
+   "type": "agency",
+   "home": "https://portodigital.pt/",
+   "host": "portodigital.pt",
+   "status": "sitemap_only",
+   "reason": "no feed; sitemap named in robots.txt",
+   "method": "sitemap",
+   "feeds": [],
+   "sitemaps": [
+    "http://portodigital.pt:8080/sitemap.xml"
+   ],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:42:37.194Z"
+  },
+  {
+   "town": "porto",
+   "region": "Norte",
+   "name": "Câmara Municipal do Porto",
+   "type": "council",
+   "home": "https://www.porto.pt/",
+   "host": "www.porto.pt",
+   "status": "sitemap_only",
+   "reason": "no feed; sitemap named in robots.txt",
+   "method": "sitemap",
+   "feeds": [],
+   "sitemaps": [
+    "https://porto.pt/pt/sitemap.xml",
+    "https://porto.pt/en/sitemap.xml"
+   ],
+   "robots": {
+    "disallow_count": 2,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 2157,
+   "probed_at": "2026-12-02T02:43:30.172Z"
+  },
+  {
+   "town": "porto",
+   "region": "Norte",
+   "name": "Fraunhofer Portugal AICOS",
+   "type": "research",
+   "home": "https://www.fraunhofer.pt/",
+   "host": "www.fraunhofer.pt",
+   "status": "no_feed",
+   "reason": "home page read; no RSS or Atom feed found, no sitemap in robots.txt",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 19,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:42:48.664Z"
+  },
+  {
+   "town": "porto",
+   "region": "Norte",
+   "name": "CCDR Norte",
+   "type": "regional_body",
+   "home": "https://www.ccdr-n.pt/",
+   "host": "www.ccdr-n.pt",
+   "status": "no_feed",
+   "reason": "home page read; no RSS or Atom feed found, no sitemap in robots.txt",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:43:07.323Z"
+  },
+  {
+   "town": "porto",
+   "region": "Norte",
+   "name": "Instituto Politécnico do Porto",
+   "type": "university",
+   "home": "https://www.ipp.pt/",
+   "host": "www.ipp.pt",
+   "status": "unreachable",
+   "reason": "tls_chain_incomplete",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:53:46.624Z"
+  },
+  {
+   "town": "aveiro",
+   "region": "Centro",
+   "name": "Universidade de Aveiro",
+   "type": "university",
+   "home": "https://www.ua.pt/",
+   "host": "www.ua.pt",
+   "status": "sitemap_only",
+   "reason": "no feed; sitemap named in robots.txt",
+   "method": "sitemap",
+   "feeds": [],
+   "sitemaps": [
+    "http://www.ua.pt/sitemap.xml"
+   ],
+   "robots": {
+    "disallow_count": 1,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:43:00.137Z"
+  },
+  {
+   "town": "aveiro",
+   "region": "Centro",
+   "name": "Instituto de Telecomunicações",
+   "type": "research",
+   "home": "https://www.it.pt/",
+   "host": "www.it.pt",
+   "status": "sitemap_dates_unusable",
+   "reason": "every URL has the same lastmod (2026-12-01): the sitemap regeneration date, not a publication date",
+   "method": "sitemap",
+   "feeds": [],
+   "sitemaps": [
+    "https://www.it.pt/sitemap.xml"
+   ],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:42:57.843Z"
+  },
+  {
+   "town": "aveiro",
+   "region": "Centro",
+   "name": "Câmara Municipal de Aveiro",
+   "type": "council",
+   "home": "https://www.cm-aveiro.pt/",
+   "host": "www.cm-aveiro.pt",
+   "status": "no_feed",
+   "reason": "home page read; no RSS or Atom feed found, no sitemap in robots.txt",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 3,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:43:07.200Z"
+  },
+  {
+   "town": "aveiro",
+   "region": "Centro",
+   "name": "Parque de Ciência e Inovação",
+   "type": "startup_hub",
+   "home": "https://www.pci.pt/",
+   "host": "www.pci.pt",
+   "status": "no_feed",
+   "reason": "home page read; no RSS or Atom feed found, no sitemap in robots.txt",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:43:06.259Z"
+  },
+  {
+   "town": "aveiro",
+   "region": "Centro",
+   "name": "Aveiro Tech City Living Lab",
+   "type": "agency",
+   "home": "https://www.aveirotechcity.pt/",
+   "host": "www.aveirotechcity.pt",
+   "status": "unreachable",
+   "reason": "curl_52",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:48:21.941Z"
+  },
+  {
+   "town": "coimbra",
+   "region": "Centro",
+   "name": "Universidade de Coimbra",
+   "type": "university",
+   "home": "https://www.uc.pt/",
+   "host": "www.uc.pt",
+   "status": "blocked",
+   "reason": "HTTP 403 to our requests",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 24,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:43:11.233Z"
+  },
+  {
+   "town": "coimbra",
+   "region": "Centro",
+   "name": "Instituto Pedro Nunes",
+   "type": "startup_hub",
+   "home": "https://www.ipn.pt/",
+   "host": "www.ipn.pt",
+   "status": "usable_feed",
+   "reason": null,
+   "method": "rss",
+   "feeds": [
+    "https://www.ipn.pt/feed/",
+    "https://www.ipn.pt/comments/feed/",
+    "https://www.ipn.pt/noticias/feed/"
+   ],
+   "sitemaps": [
+    "https://www.ipn.pt/sitemap_index.xml"
+   ],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:43:20.514Z"
+  },
+  {
+   "town": "coimbra",
+   "region": "Centro",
+   "name": "Câmara Municipal de Coimbra",
+   "type": "council",
+   "home": "https://www.cm-coimbra.pt/",
+   "host": "www.cm-coimbra.pt",
+   "status": "blocked",
+   "reason": "HTTP 403 to our requests",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:43:18.179Z"
+  },
+  {
+   "town": "coimbra",
+   "region": "Centro",
+   "name": "CCDR Centro",
+   "type": "regional_body",
+   "home": "https://www.ccdrc.pt/",
+   "host": "www.ccdrc.pt",
+   "status": "blocked",
+   "reason": "bot challenge page",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:44:23.097Z"
+  },
+  {
+   "town": "evora",
+   "region": "Alentejo",
+   "name": "Universidade de Évora",
+   "type": "university",
+   "home": "https://www.uevora.pt/",
+   "host": "www.uevora.pt",
+   "status": "no_feed",
+   "reason": "home page read; no RSS or Atom feed found, no sitemap in robots.txt",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:43:40.329Z"
+  },
+  {
+   "town": "evora",
+   "region": "Alentejo",
+   "name": "PACT Parque do Alentejo de Ciência e Tecnologia",
+   "type": "startup_hub",
+   "home": "https://www.pact.pt/",
+   "host": "www.pact.pt",
+   "status": "usable_feed",
+   "reason": null,
+   "method": null,
+   "feeds": [
+    "https://pact.pt/feed/",
+    "https://www.pact.pt/noticias/feed/"
+   ],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:43:47.287Z"
+  },
+  {
+   "town": "faro",
+   "region": "Algarve",
+   "name": "Universidade do Algarve",
+   "type": "university",
+   "home": "https://www.ualg.pt/",
+   "host": "www.ualg.pt",
+   "status": "no_feed",
+   "reason": "home page read; no RSS or Atom feed found, no sitemap in robots.txt",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 38,
+    "disallows_all": false,
+    "blocks_all_for": [
+     "ccbot",
+     "chatgpt-user",
+     "gptbot",
+     "google-extended",
+     "anthropic-ai",
+     "omgilibot",
+     "facebookbot",
+     "diffbot",
+     "bytespider",
+     "imagesiftbot",
+     "cohere-ai",
+     "semrushbot",
+     "semrushbot",
+     "ahrefsbot"
+    ]
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:43:53.915Z"
+  },
+  {
+   "town": "faro",
+   "region": "Algarve",
+   "name": "Câmara Municipal de Faro",
+   "type": "council",
+   "home": "https://www.cm-faro.pt/",
+   "host": "www.cm-faro.pt",
+   "status": "unreachable",
+   "reason": "tls_reset_or_handshake_fail",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:50:40.727Z"
+  },
+  {
+   "town": "faro",
+   "region": "Algarve",
+   "name": "Região de Turismo do Algarve",
+   "type": "agency",
+   "home": "https://www.turismodoalgarve.pt/",
+   "host": "www.turismodoalgarve.pt",
+   "status": "unreachable",
+   "reason": "tls_reset_or_handshake_fail",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:50:41.946Z"
+  },
+  {
+   "town": "loule",
+   "region": "Algarve",
+   "name": "Câmara Municipal de Loulé",
+   "type": "council",
+   "home": "https://www.cm-loule.pt/",
+   "host": "www.cm-loule.pt",
+   "status": "unreachable",
+   "reason": "tls_reset_or_handshake_fail",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:53:21.324Z"
+  },
+  {
+   "town": "loule",
+   "region": "Algarve",
+   "name": "Loulé Business / Loulé Concelho Global",
+   "type": "agency",
+   "home": "https://www.louleconcelhoglobal.pt/",
+   "host": "www.louleconcelhoglobal.pt",
+   "status": "unreachable",
+   "reason": "recv_reset",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:53:16.949Z"
+  },
+  {
+   "town": "lisboa",
+   "region": "Lisboa e Vale do Tejo",
+   "name": "Universidade NOVA de Lisboa",
+   "type": "university",
+   "home": "https://www.unl.pt/",
+   "host": "www.unl.pt",
+   "status": "unreachable",
+   "reason": "tls_chain_incomplete",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:51:01.167Z"
+  },
+  {
+   "town": "lisboa",
+   "region": "Lisboa e Vale do Tejo",
+   "name": "INESC-ID",
+   "type": "research",
+   "home": "https://www.inesc-id.pt/",
+   "host": "www.inesc-id.pt",
+   "status": "unreachable",
+   "reason": "tls_reset_or_handshake_fail",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:52:59.477Z"
+  },
+  {
+   "town": "lisboa",
+   "region": "Lisboa e Vale do Tejo",
+   "name": "Unicorn Factory Lisboa",
+   "type": "startup_hub",
+   "home": "https://unicornfactorylisboa.com/",
+   "host": "unicornfactorylisboa.com",
+   "status": "sitemap_only",
+   "reason": "no feed; sitemap named in robots.txt",
+   "method": "sitemap",
+   "feeds": [],
+   "sitemaps": [
+    "https://unicornfactorylisboa.com/sitemap_index.xml"
+   ],
+   "robots": {
+    "disallow_count": 1,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 12,
+   "probed_at": "2026-12-02T02:44:20.995Z"
+  },
+  {
+   "town": "lisboa",
+   "region": "Lisboa e Vale do Tejo",
+   "name": "Câmara Municipal de Lisboa",
+   "type": "council",
+   "home": "https://www.lisboa.pt/",
+   "host": "www.lisboa.pt",
+   "status": "blocked",
+   "reason": "bot challenge page",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": [
+     "amazonbot",
+     "applebot-extended",
+     "bytespider",
+     "ccbot",
+     "claudebot",
+     "diffbot",
+     "google-extended",
+     "gptbot",
+     "omgili",
+     "anthropic-ai",
+     "claude-web",
+     "cohere-ai",
+     "mistralai-training",
+     "meta-externalagent",
+     "googleother",
+     "baiduspider",
+     "petalbot",
+     "awariosmartbot",
+     "awariorssbot",
+     "google-cloudvertexbot",
+     "qualifiedbot",
+     "cotoyogi",
+     "icc-crawler",
+     "atlassian-bot",
+     "fishbot",
+     "borderxbot",
+     "navubot",
+     "semrushbot-swa",
+     "wardbot",
+     "magpie-crawler",
+     "kimibot",
+     "citibotsitecrawler"
+    ]
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:44:25.313Z"
+  },
+  {
+   "town": "lisboa",
+   "region": "Lisboa e Vale do Tejo",
+   "name": "Fundação Champalimaud",
+   "type": "research",
+   "home": "https://www.fchampalimaud.org/",
+   "host": "www.fchampalimaud.org",
+   "status": "usable_feed",
+   "reason": null,
+   "method": "rss",
+   "feeds": [
+    "https://www.fchampalimaud.org/rss.xml"
+   ],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 22,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:44:37.099Z"
+  },
+  {
+   "town": "lisboa",
+   "region": "Lisboa e Vale do Tejo",
+   "name": "ISCTE",
+   "type": "university",
+   "home": "https://www.iscte-iul.pt/",
+   "host": "www.iscte-iul.pt",
+   "status": "blocked",
+   "reason": "bot challenge page",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 2,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:44:51.044Z"
+  }
+ ]
+}

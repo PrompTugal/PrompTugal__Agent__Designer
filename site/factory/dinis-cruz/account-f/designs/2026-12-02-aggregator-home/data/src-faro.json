@@ -1,0 +1,100 @@
+{
+ "town": "faro",
+ "region": "Algarve",
+ "first_pass": "official and first-party sources only, no news organisations",
+ "sources": [
+  {
+   "name": "Universidade do Algarve",
+   "type": "university",
+   "home": "https://www.ualg.pt/",
+   "host": "www.ualg.pt",
+   "status": "no_feed",
+   "reason": "home page read; no RSS or Atom feed found, no sitemap in robots.txt",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 38,
+    "disallows_all": false,
+    "blocks_all_for": [
+     "ccbot",
+     "chatgpt-user",
+     "gptbot",
+     "google-extended",
+     "anthropic-ai",
+     "omgilibot",
+     "facebookbot",
+     "diffbot",
+     "bytespider",
+     "imagesiftbot",
+     "cohere-ai",
+     "semrushbot",
+     "semrushbot",
+     "ahrefsbot"
+    ]
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:43:53.915Z"
+  },
+  {
+   "name": "Câmara Municipal de Faro",
+   "type": "council",
+   "home": "https://www.cm-faro.pt/",
+   "host": "www.cm-faro.pt",
+   "status": "unreachable",
+   "reason": "tls_reset_or_handshake_fail",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:50:40.727Z"
+  },
+  {
+   "name": "CCDR Algarve",
+   "type": "regional_body",
+   "home": "https://www.ccdr-alg.pt/",
+   "host": "www.ccdr-alg.pt",
+   "status": "usable_feed",
+   "reason": null,
+   "method": "rss",
+   "feeds": [
+    "https://www.ccdr-alg.pt/rss.xml"
+   ],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 22,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 10,
+   "probed_at": "2026-12-02T02:43:51.638Z"
+  },
+  {
+   "name": "Região de Turismo do Algarve",
+   "type": "agency",
+   "home": "https://www.turismodoalgarve.pt/",
+   "host": "www.turismodoalgarve.pt",
+   "status": "unreachable",
+   "reason": "tls_reset_or_handshake_fail",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not read yet (for cl-6.rights)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:50:41.946Z"
+  }
+ ]
+}

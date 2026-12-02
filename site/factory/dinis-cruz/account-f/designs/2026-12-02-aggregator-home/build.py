@@ -1,20 +1,28 @@
 #!/usr/bin/env python3
-"""H4 concept round: the home as an aggregator of sourced local news. usage: build.py outdir pt-map-source.svg
-Real: the map outline, the places and their positions, the all-time counts per place (from the site's own map), the five headlines.
-EXAMPLE (labelled on every page): the weekly activity, tech/AI shares, source rows and blocked-source rows. Real weekly folders arrive with cl-6.editor's sample week."""
+"""H4 round 2: the aggregator concept on the Editor's REAL public data (PrompTugal__Agent__Editor 6981c10 / 3042e4a: index.json, not-reachable.json, items.json, sources.json).
+usage: build.py outdir   (reads data/ and pt-map-source.svg in outdir). Real: map outline, 34 places, weekly counts per town, tech counts, sources tried and not usable.
+Placeholders: item titles (withheld by the Editor until Dinis and cl-6.rights decide) and the five signed headlines' stand-ins are labelled."""
 import sys,re,json,html
 esc=html.escape
-out,src=sys.argv[1],sys.argv[2]
-svg=open(src).read()
+out=sys.argv[1]
+svg=open(f'{out}/pt-map-source.svg').read()
 es=re.search(r'<path class="es" d="([^"]+)"',svg).group(1); pt=re.search(r'<path class="pt" d="([^"]+)"',svg).group(1)
-places=[]
-for m in re.finditer(r'<a href="([^"]+)"><title>([^:<]+): (\d+) local AI stories, (\d+) on the AI map</title><circle class="\w+" cx="([\d.\-]+)" cy="([\d.\-]+)"',svg):
-    places.append(dict(href=m.group(1),name=m.group(2),stories=int(m.group(3)),map=int(m.group(4)),x=float(m.group(5)),y=float(m.group(6))))
-for i,p in enumerate(places):
-    p['share']=[34,52,61,28,45,70,39,56][ (i*5+len(p['name']))%8 ]  # EXAMPLE tech/AI share per cent
-    p['blocked']=(i*3+len(p['name']))%4==0                          # EXAMPLE
-DATA=json.dumps(places)
-WEEKS=['W44','W45','W46','W47','W48','W49']; CURVE=[.5,.7,.9,.6,.8,1.0]  # EXAMPLE weekly shape
+IDX=json.load(open(f'{out}/data/index.json')); NR=json.load(open(f'{out}/data/not-reachable.json'))['sources']
+SLUG={'braga':'portugal/braga','porto':'portugal/porto','aveiro':'portugal/aveiro','coimbra':'portugal/coimbra','evora':'portugal/evora','faro':'algarve/faro','loule':'algarve/loule','lisboa':'portugal/lisboa'}
+pos={}
+for m in re.finditer(r'<a href="([^"]+)/index.html"><title>([^:<]+):[^<]*</title><circle class="\w+" cx="([\d.\-]+)" cy="([\d.\-]+)"',svg): pos[m.group(1)]=(m.group(2),float(m.group(3)),float(m.group(4)))
+WEEKS=[w for w in sorted(IDX['weeks']) if w<='2026-W49']   # W50-52 hold upcoming events only
+last10=WEEKS[-10:]
+towns=[]
+for t,i in IDX['towns'].items():
+    nm,x,y=pos[SLUG[t]]
+    nr=[s for s in NR if s['town']==t]
+    towns.append(dict(id=t,name=nm,x=x,y=y,region=i['region'],sources=i['sources'],usable=i['usable'],items=i['items'],tech=i['tech'],companies=i['companies'],techco=i['tech_companies'],nr=len(nr),
+        wk={w:IDX['weeks'][w].get(t,{'count':0,'tech':0}) for w in WEEKS}))
+others=[dict(x=x,y=y,name=n) for k,(n,x,y) in pos.items() if k not in SLUG.values()]
+STAT={'no_feed':'no feed','unreachable':'unreachable','blocked':'blocked','sitemap_only':'sitemap only','usable_feed':'usable feed','sitemap_dates_unusable':'sitemap dates unusable','feed_empty':'feed empty'}
+DATA=json.dumps(dict(towns=towns,others=others,weeks=WEEKS,last10=last10))
+CSS=open(f'{out}/style.css').read() if False else None
 CSS='''*{box-sizing:border-box}:root{--bg:#f6f3ec;--ink:#121317;--ink3:#595c64;--rule:#9d9580;--hair:#d9d2c1;--panel:#fffdf8;--g:#006600;--lead:#0b3d17;--amber:#8a5200;--tint:#e9efe6;--es:#e3ddcd;--pt:#f0ece0}
 @media(prefers-color-scheme:dark){:root{--bg:#14161a;--ink:#f1eee6;--ink3:#a9aab0;--rule:#6b6a63;--hair:#2c2e33;--panel:#1c1f24;--g:#4fb36a;--amber:#e0a04a;--tint:#1d2a20;--es:#23262b;--pt:#1b1d21}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Newsreader,Georgia,serif}.w{max-width:1100px;margin:0 auto;padding:0 16px 24px}.mono{font:12px/1.4 "IBM Plex Mono",monospace;color:var(--ink3)}
@@ -22,47 +30,61 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Newsreader,Geo
 h2{font:700 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin:20px 0 8px;border-top:2px solid var(--ink);padding-top:8px;display:flex;justify-content:space-between;gap:8px}
 .ex{border:2px dashed var(--amber);padding:6px 8px;font:11px "IBM Plex Mono",monospace;margin:6px 0;color:var(--ink3);background:var(--panel)}
 .lead{background:var(--lead);color:#f6f3ec;margin:8px -16px 0;padding:14px 16px}.lead h1{font-size:23px;line-height:1.15;margin:4px 0}.btn{display:inline-block;background:#f6f3ec;color:#0b3d17;padding:10px 14px;font:600 13px "IBM Plex Mono",monospace;text-decoration:none;min-height:44px}
-.map{width:100%;height:auto;display:block;max-height:88vh;background:var(--pt);border:1px solid var(--hair);border-radius:12px}.es{fill:var(--es)}.pt{fill:var(--pt);stroke:var(--rule);stroke-width:1}
-.pl circle.b{fill:color-mix(in srgb,var(--g) 55%,transparent);stroke:var(--g);stroke-width:1.5}.pl circle.r{fill:none;stroke:var(--g);stroke-width:3}.pl circle.k{fill:var(--amber)}.pl{cursor:pointer}.pl:focus{outline:none}.pl:focus circle.b,.pl.sel circle.b{stroke:var(--ink);stroke-width:3}
+.map{width:100%;max-height:88vh;height:auto;display:block;background:var(--pt);border:1px solid var(--hair);border-radius:12px}.es{fill:var(--es)}.pt{fill:var(--pt);stroke:var(--rule);stroke-width:1}
+.pl{cursor:pointer}.pl circle.b{fill:color-mix(in srgb,var(--g) 55%,transparent);stroke:var(--g);stroke-width:1.5}.pl circle.r{fill:none;stroke:var(--ink);stroke-width:3}.pl circle.k{fill:var(--amber)}.pl:focus{outline:none}.pl.sel circle.b{stroke:var(--ink);stroke-width:3}.pl circle.q{fill:none;stroke:var(--rule);stroke-width:1.5;stroke-dasharray:2 2}.pl text{font:600 11px "IBM Plex Mono",monospace;fill:var(--ink)}
 .bar{display:flex;gap:4px;align-items:flex-end;height:64px;margin:8px 0}.bar button{flex:1;border:1px solid var(--rule);background:var(--panel);min-height:44px;height:100%;padding:0;position:relative;color:var(--ink);cursor:pointer;display:flex;align-items:flex-end}.bar button i{display:block;width:100%;background:color-mix(in srgb,var(--g) 55%,transparent)}.bar button span{position:absolute;top:2px;left:0;right:0;text-align:center;font:600 10px "IBM Plex Mono",monospace}.bar button.on{outline:3px solid var(--ink);outline-offset:-1px}
-.zb.on{background:var(--ink);color:var(--bg)}.sheet{border:2px solid var(--ink);background:var(--panel);padding:12px;border-radius:12px;margin-top:8px}.sheet b{font-size:18px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{border:1px solid var(--rule);padding:8px 12px;font:600 13px "IBM Plex Mono",monospace;min-height:44px;display:inline-flex;align-items:center;background:var(--panel);color:var(--ink);text-decoration:none;border-radius:22px}
-.reg{display:grid;gap:6px}.reg div{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;font:12px "IBM Plex Mono",monospace}.reg i{display:block;height:14px;background:color-mix(in srgb,var(--g) 55%,transparent)}
-.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair);color:var(--ink);text-decoration:none;min-height:44px}.row b{flex:1}.spark{display:flex;gap:2px;align-items:flex-end;height:24px;width:60px}.spark i{flex:1;background:var(--g);opacity:.7}
+.year{display:flex;gap:1px;align-items:flex-end;height:90px;overflow-x:auto;padding-bottom:6px}.year button{flex:0 0 11px;border:0;padding:0;background:none;height:100%;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer}.year button i{display:block;background:color-mix(in srgb,var(--g) 45%,transparent)}.year button b{display:block;background:var(--g)}.year button.on{outline:2px solid var(--ink)}
+.sheet{border:2px solid var(--ink);background:var(--panel);padding:12px;border-radius:12px;margin-top:8px}.sheet b{font-size:18px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{border:1px solid var(--rule);padding:8px 12px;font:600 13px "IBM Plex Mono",monospace;min-height:44px;display:inline-flex;align-items:center;background:var(--panel);color:var(--ink);text-decoration:none;border-radius:22px}.zb.on{background:var(--ink);color:var(--bg)}
+.reg{display:grid;gap:6px}.reg div{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font:12px "IBM Plex Mono",monospace}.reg i{display:block;height:14px;background:color-mix(in srgb,var(--g) 55%,transparent)}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair);color:var(--ink);text-decoration:none;min-height:44px}.row b{flex:1}.spark{display:flex;gap:2px;align-items:flex-end;height:24px;width:70px}.spark i{flex:1;background:var(--g);opacity:.7;min-height:1px}
 .s{padding:10px 0;border-bottom:1px solid var(--hair)}.s a{color:var(--ink);font-weight:600;text-decoration:none}.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.nums div{border:1px solid var(--rule);background:var(--panel);padding:8px}.nums b{display:block;font:700 20px "IBM Plex Mono",monospace}
-.tag{font:600 10px "IBM Plex Mono",monospace;border:1px solid var(--g);color:var(--g);padding:1px 5px;margin-left:6px}.blk{border-left:5px solid var(--amber);background:var(--panel);padding:8px 10px;margin-bottom:6px}
+.tag{font:600 10px "IBM Plex Mono",monospace;border:1px solid var(--g);color:var(--g);padding:1px 5px;margin-left:6px}.blk{border-left:5px solid var(--amber);background:var(--panel);padding:8px 10px;margin-bottom:6px}.blk.ok{border-left-color:var(--g)}.held{font:11px "IBM Plex Mono",monospace;color:var(--ink3);border:1px dashed var(--rule);padding:1px 6px;margin-right:6px}
 @media(min-width:900px){.cols{display:grid;grid-template-columns:420px 1fr;gap:28px}.lead{margin:8px 0 0;padding:20px}}'''
-JS='''const P=%s,WK=%s,CV=%s;let wk=5,sel=null;
-function items(p,w){return Math.max(1,Math.round(p.stories*CV[w]*0.35))}
-function tot(w){return P.reduce((a,p)=>a+items(p,w),0)}
-let zoom=0;function setZoom(z){zoom=z;const m=document.getElementById('mp');m.setAttribute('viewBox',z?'30 735 270 110':'0 0 420 820');document.querySelectorAll('.zb').forEach((b,i)=>b.classList.toggle('on',i==z));draw()}
-function draw(){const svg=document.getElementById('mp');if(svg){svg.querySelectorAll('.pl').forEach(g=>{const p=P[+g.dataset.i];const n=items(p,wk);const r=(4+Math.sqrt(n)*2.4)*(zoom?0.7:1);g.querySelector('.b').setAttribute('r',r);g.querySelector('.r').setAttribute('r',r+4);g.querySelector('.r').setAttribute('stroke-dasharray',(2*Math.PI*(r+4)*p.share/100)+' 999');g.classList.toggle('sel',sel==+g.dataset.i)})}
-const mx=Math.max(...WK.map((_,i)=>tot(i)));document.querySelectorAll('.bar button').forEach((b,i)=>{b.querySelector('i').style.height=(tot(i)/mx*100)+'%%';b.querySelector('span').textContent=WK[i]+' · '+tot(i);b.classList.toggle('on',i==wk)});
-const t=document.getElementById('wtot');if(t)t.textContent='2026-'+WK[wk]+': '+tot(wk)+' items from '+P.length+' places';
-const R={'The Algarve':[],'Lisbon and Setúbal':[],'Centre':[],'North':[],'Alentejo':[]};P.forEach(p=>{const k=p.href.startsWith('algarve')?'The Algarve':(/lisboa|setubal|sintra|cascais|oeiras|amadora/.test(p.href)?'Lisbon and Setúbal':(/evora|beja|portalegre/.test(p.href)?'Alentejo':(/porto|braga|guimaraes|viana|vila-real|braganca|gaia|matosinhos/.test(p.href)?'North':'Centre')));R[k].push(p)});
-const rg=document.getElementById('reg');if(rg){const sums=Object.entries(R).map(([k,a])=>[k,a.reduce((s,p)=>s+items(p,wk),0)]);const m=Math.max(...sums.map(s=>s[1]),1);rg.innerHTML=sums.map(([k,v])=>`<div><span>${k}</span><i style="width:${v/m*100}%%"></i><span>${v}</span></div>`).join('')}
-const lst=document.getElementById('top');if(lst){lst.innerHTML=[...P].sort((a,b)=>items(b,wk)-items(a,wk)).slice(0,6).map(p=>`<a class="row" href="#"><b>${p.name}</b><span class="spark">${CV.map(c=>`<i style="height:${Math.max(8,c*100)}%%"></i>`).join('')}</span><span class="mono">${items(p,wk)} items · ${p.share}%% tech/AI</span></a>`).join('')}
-const sh=document.getElementById('sheet');if(sh){if(sel==null){sh.innerHTML='<span class="mono">Tap a place for its week. Bubble size is items that week; the ring is the tech and AI share.</span>'}else{const p=P[sel];sh.innerHTML=`<b>${p.name}</b> <span class="mono">2026-${WK[wk]}</span><div class="mono">${items(p,wk)} ${items(p,wk)==1?'item':'items'} · ${p.share}%% tech and AI${p.blocked?' · 1 source blocks us':''}</div><div class="chips"><a class="chip" href="area-page.html">Open ${p.name} →</a></div>`}}}
+JS='''const D=%s;let wk=D.last10.length-1,sel=null,zoom=0;const WK=D.last10;const T=D.towns;
+const cnt=(t,w)=>t.wk[w].count,tch=(t,w)=>t.wk[w].tech;const tot=w=>T.reduce((a,t)=>a+cnt(t,w),0);
+function setZoom(z){zoom=z;document.getElementById('mp').setAttribute('viewBox',z?'30 735 270 110':'0 0 420 820');document.querySelectorAll('.zb').forEach((b,i)=>b.classList.toggle('on',i==z));draw()}
+function draw(){const w=WK[wk];const sc=zoom?0.7:1;document.querySelectorAll('.pl[data-t]').forEach(g=>{const t=T.find(x=>x.id==g.dataset.t);const n=cnt(t,w);const r=(5+Math.sqrt(n)*1.9)*sc;const b=g.querySelector('.b'),ring=g.querySelector('.r');b.setAttribute('r',r);b.style.opacity=n?1:.25;const sh=n?tch(t,w)/n:0;ring.setAttribute('r',r+4);ring.setAttribute('stroke-dasharray',(2*Math.PI*(r+4)*sh)+' 999');g.classList.toggle('sel',sel==t.id)});
+document.querySelectorAll('.bar button').forEach((b,i)=>{const mx=Math.max(...WK.map(tot));b.querySelector('i').style.height=(tot(WK[i])/mx*100)+'%%';b.querySelector('span').textContent=WK[i].slice(5)+' · '+tot(WK[i]);b.classList.toggle('on',i==wk)});
+document.querySelectorAll('.year button').forEach((b,i)=>{b.classList.toggle('on',D.weeks[i]==w)});
+const e=document.getElementById('wtot');if(e)e.textContent=w.replace('-',' ')+(w==D.weeks[D.weeks.length-1]?' (in progress)':'')+': '+tot(w)+' items, '+T.reduce((a,t)=>a+tch(t,w),0)+' tagged tech';
+const R={};T.forEach(t=>R[t.region]=(R[t.region]||0)+cnt(t,w));const m=Math.max(...Object.values(R),1);const rg=document.getElementById('reg');if(rg)rg.innerHTML=Object.entries(R).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div><span>${k}</span><i style="width:${v/m*100}%%"></i><span>${v}</span></div>`).join('');
+const tp=document.getElementById('top');if(tp)tp.innerHTML=[...T].sort((a,b)=>cnt(b,w)-cnt(a,w)).map(t=>{const mx=Math.max(1,...WK.map(x=>cnt(t,x)));return `<a class="row" href="${t.id=='porto'||t.id=='faro'?'area-'+t.id+'.html':'#'}"><b>${t.name}</b><span class="spark">${WK.map(x=>`<i style="height:${cnt(t,x)/mx*100}%%"></i>`).join('')}</span><span class="mono">${cnt(t,w)} ${cnt(t,w)==1?'item':'items'} · ${tch(t,w)} tech</span></a>`}).join('');
+const sh=document.getElementById('sheet');if(sh){if(!sel)sh.innerHTML='<span class="mono">Tap a town. Bubble area is items that week, the ring the share tagged tech, an amber dot a source we could not use. Dotted rings are places with stories but no weekly data yet.</span>';else{const t=T.find(x=>x.id==sel);sh.innerHTML=`<b>${t.name}</b> <span class="mono">${w.replace('-',' ')}</span><div class="mono">${cnt(t,w)} ${cnt(t,w)==1?'item':'items'} · ${tch(t,w)} tagged tech · ${t.usable} of ${t.sources} sources usable${t.nr?' · '+t.nr+' not usable':''}</div><div class="chips"><a class="chip" href="${t.id=='porto'||t.id=='faro'?'area-'+t.id+'.html':'#'}">Open ${t.name} →</a></div>`}}}
 document.querySelectorAll('.bar button').forEach((b,i)=>b.onclick=()=>{wk=i;draw()});
-document.querySelectorAll('.pl').forEach(g=>{const f=()=>{sel=+g.dataset.i;draw()};g.onclick=f;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}});
-document.querySelectorAll('.zb').forEach((b,i)=>b.onclick=()=>setZoom(i));draw();''' % (DATA,json.dumps(WEEKS),json.dumps(CURVE))
-def mapsvg(h=None):
-    g=''.join(f'<g class="pl" data-i="{i}" tabindex="0" role="button" aria-label="{esc(p["name"])}"><circle class="r" cx="{p["x"]}" cy="{p["y"]}" r="10" transform="rotate(-90 {p["x"]} {p["y"]})"/><circle class="b" cx="{p["x"]}" cy="{p["y"]}" r="6"/>{"<circle class=k cx=%s cy=%s r=2.5 />"%(p["x"]+0,p["y"]-0) if p["blocked"] else ""}</g>' for i,p in enumerate(places))
-    return f'<svg id="mp" class="map" viewBox="0 0 420 820" role="group" aria-label="Map of Portugal: places and their weekly activity"><path class="es" d="{es}"/><path class="pt" d="{pt}"/>{g}</svg>'
+document.querySelectorAll('.year button').forEach((b,i)=>b.onclick=()=>{const j=WK.indexOf(D.weeks[i]);if(j>=0){wk=j}else{WK.push(D.weeks[i]);wk=WK.length-1;WK.shift();wk=WK.length-1}draw()});
+document.querySelectorAll('.pl[data-t]').forEach(g=>{const f=()=>{sel=g.dataset.t;draw()};g.onclick=f;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}});
+document.querySelectorAll('.zb').forEach((b,i)=>b.onclick=()=>setZoom(i));draw();''' % DATA
+def mapsvg():
+    g=''.join(f'<g class="pl" tabindex="-1"><circle class="q" cx="{o["x"]}" cy="{o["y"]}" r="4"/></g>' for o in others)
+    g+=''.join(f'<g class="pl" data-t="{t["id"]}" tabindex="0" role="button" aria-label="{esc(t["name"])}"><circle class="r" cx="{t["x"]}" cy="{t["y"]}" r="10" transform="rotate(-90 {t["x"]} {t["y"]})"/><circle class="b" cx="{t["x"]}" cy="{t["y"]}" r="6"/>{"<circle class=k cx=%s cy=%s r=3 />"%(t["x"]+7,t["y"]-7) if t["nr"] else ""}<text x="{t["x"]+12}" y="{t["y"]+4}">{esc(t["name"])}</text></g>' for t in towns)
+    return f'<svg id="mp" class="map" viewBox="0 0 420 820" role="group" aria-label="Map of Portugal: eight towns with weekly data, other places with stories only"><path class="es" d="{es}"/><path class="pt" d="{pt}"/>{g}</svg>'
 ZOOM='<div class="chips"><button class="chip zb on" type="button">Whole of Portugal</button><button class="chip zb" type="button">The Algarve, zoomed</button></div>'
-BAR='<div class="bar" role="group" aria-label="Choose a week">'+''.join(f'<button aria-label="{w}"><i></i><span></span></button>' for w in WEEKS)+'</div>'
-EXN='<div class="ex"><b>EXAMPLE DATA.</b> Places, positions and the all-time story counts are the site\'s own. The weekly items, tech and AI shares and blocked-source marks are invented to show the controls; real weekly folders arrive with cl-6.editor\'s sample week.</div>'
+BAR='<div class="bar" role="group" aria-label="Choose a week">'+''.join(f'<button aria-label="{w}"><i></i><span></span></button>' for w in last10)+'</div>'
+mx=max(sum(v['count'] for v in IDX['weeks'][w].values()) for w in WEEKS)
+YEAR='<div class="year" role="group" aria-label="All weeks of 2026">'+''.join(f'<button aria-label="{w}" title="{w}: {sum(v["count"] for v in IDX["weeks"][w].values())} items"><i style="height:{max(2,sum(v["count"] for v in IDX["weeks"][w].values())/mx*100)}%"><b style="display:block;height:{(sum(v["tech"] for v in IDX["weeks"][w].values())/max(1,sum(v["count"] for v in IDX["weeks"][w].values())))*100}%"></b></i></button>' for w in WEEKS)+'</div><p class="mono">Weeks 1 to 49 of 2026, items per week (the darker part is tagged tech). The tall bars in weeks 32 to 34 are Porto; the Editor can say what they are.</p>'
+NOTE='<div class="ex"><b>Real counts, no item text.</b> Every number is from the Editor\'s public index (2 Dec 2026, PrompTugal__Agent__Editor 6981c10): items we could source, by town and ISO week. Titles and links are withheld until Dinis and cl-6.rights decide, so rows show source and date only. Uneven on purpose: Porto dominates, several towns are near zero.</div>'
+tot_nr=len(NR); st={}
+for s in NR: st[s['status']]=st.get(s['status'],0)+1
+TRIED=f'<h2>What we tried and could not read <span>{tot_nr} sources</span></h2><div class="blk"><b>{tot_nr} sources we could not use in the first pass</b><div class="mono">'+' · '.join(f'{n} {STAT.get(k,k)}' for k,n in sorted(st.items(),key=lambda a:-a[1]))+'</div><div class="chips"><a class="chip" href="not-reachable.html">See each one →</a></div></div>'
 mast='<div class="mast"><span class="wm">[the real brand v2.0 wordmark]</span><span class="mono">2 Dec</span></div><p class="mono" style="margin:6px 0">Front page updated 2 Dec 06:40 UTC · Nothing new since 1 Dec</p>'
 lead='<div class="lead"><div class="mono" style="color:#cfd9cf">EUROPE · 29 Nov, updated 30 Nov · signed</div><h1>Portugal\'s AI gigafactory plan and where the EU call stands</h1><a class="btn" href="#">Read the full story</a></div>'
 today='<h2>Today <span>signed stories, each once</span></h2>'+''.join(f'<div class="s"><a href="#">{esc(t)}</a><div class="mono">{d} · signed</div></div>' for t,d in [("AWS interruption and an AI tool: what is reported and denied","1 Dec"),("Portugal's tech investment is set to enter Europe's top ten","26 Nov"),("Porto's Smartex names Tony Fadell chair and launches fabric checks","26 Nov")])
 def page(n,b,js=True): open(f'{out}/{n}.html','w').write(f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{n}</title><style>{CSS}</style></head><body><div class="w">{b}</div>{"<script>"+JS+"</script>" if js else ""}</body></html>')
-# Variant 1: map first
-V1=mast+lead+'<h2>Where the news is <span id="wtot"></span></h2>'+EXN+'<div class="cols"><div>'+mapsvg()+ZOOM+'<div class="sheet" id="sheet"></div></div><div><h2 style="margin-top:0">Weeks <span class="mono">move the map</span></h2>'+BAR+'<h2>By region</h2><div class="reg" id="reg"></div><h2>Busiest places this week</h2><div id="top"></div></div></div>'+today+'<p class="mono">Variant 1: the map is the home\'s main body; the signed stories follow it.</p>'
-page('variant-1-map-first',V1)
-# Variant 2: timeline first
-V2=mast+'<h2>This week <span id="wtot"></span></h2>'+EXN+BAR+'<div class="reg" id="reg"></div>'+lead+'<div class="cols"><div><h2>The map</h2>'+mapsvg()+ZOOM+'<div class="sheet" id="sheet"></div></div><div><h2>Busiest places this week</h2><div id="top"></div>'+today+'</div></div><p class="mono">Variant 2: the weeks lead; the signed lead sits under the week; the map and the busiest places come after.</p>'
-page('variant-2-timeline-first',V2)
-# Area page template
-items=[("Example: new open-data release from the municipality","Municipal website","3 Dec","tech and AI"),("Example: university research group announces a project","University site","2 Dec","tech and AI"),("Example: council approves a budget line","Official gazette","1 Dec",""),("Example: company opens an office","Company page","30 Nov","tech and AI")]
-blocked=[("Example: regional newspaper","Blocks automated reading (robots.txt refuses us)","2 Dec"),("Example: local radio","No feed and no permission asked for yet","1 Dec")]
-A=mast+'<p class="mono"><a href="variant-1-map-first.html">← Back to the map</a></p><h2 style="margin-top:6px">Faro <span>Algarve</span></h2>'+EXN+BAR+'<div class="nums"><div><b>18</b>items</div><div><b>61%</b>tech and AI</div><div><b>9</b>sources used</div><div><b>2</b>blocked</div></div><div class="chips"><a class="chip" href="#">All items</a><a class="chip" href="#" style="border-color:var(--g)">Tech and AI only</a></div><h2>Items this week <span>each with its source and the date we read it</span></h2>'+''.join(f'<div class="s"><a href="#">{esc(t)}</a>{"<span class=tag>tech/AI</span>" if g else ""}<div class="mono">Source: {s} · link · read {d}</div></div>' for t,s,d,g in items)+'<h2>Tried and blocked <span>part of the record</span></h2>'+''.join(f'<div class="blk"><b>{esc(a)}</b><div class="mono">{esc(b)} · tried {c}</div></div>' for a,b,c in blocked)+'<h2>Connected</h2><div class="chips"><a class="chip" href="#">University of the Algarve</a><a class="chip" href="#">Faro municipality</a><a class="chip" href="#">3 companies</a><a class="chip" href="#">2 events</a></div><p class="mono">The weekly folder: 2026-W49/ in this town\'s repository: loaded (with sources), extracted, and what did not work.</p>'
-page('area-page',A)
+page('variant-1-map-first',mast+lead+'<h2>Where the news is <span id="wtot"></span></h2>'+NOTE+'<div class="cols"><div>'+mapsvg()+ZOOM+'<div class="sheet" id="sheet"></div></div><div><h2 style="margin-top:0">Weeks <span class="mono">last ten; move the map</span></h2>'+BAR+'<h2>By region</h2><div class="reg" id="reg"></div><h2>Towns this week</h2><div id="top"></div>'+TRIED+'</div></div>'+today)
+page('variant-2-timeline-first',mast+'<h2>This year, by week <span id="wtot"></span></h2>'+NOTE+YEAR+BAR+'<div class="reg" id="reg"></div>'+lead+'<div class="cols"><div><h2>The map</h2>'+mapsvg()+ZOOM+'<div class="sheet" id="sheet"></div></div><div><h2>Towns this week</h2><div id="top"></div>'+TRIED+today+'</div></div>')
+# area pages from real items.json and sources.json
+def area(t,wkid):
+    it=json.load(open(f'{out}/data/it-{t}-{wkid}.json')); sr=json.load(open(f'{out}/data/src-{t}.json'))
+    ti=IDX['towns'][t]; nm=pos[SLUG[t]][0]
+    rows=''.join(f'<div class="s"><span class="held">title withheld</span>{"<span class=tag>tech</span>" if x["tech"] else ""}<div class="mono">{esc(x["source_name"])} · {esc(x["source_type"])} · {x["date"][:10]} ({esc(x["date_kind"].replace("_"," "))}){" · "+", ".join(x["topics"]) if x["topics"] else ""}</div></div>' for x in it['items'][:8])
+    more=f'<p class="mono">Showing 8 of {it["count"]}; the rest follow the same shape.</p>' if it['count']>8 else ''
+    srcs=''.join(f'<div class="blk {"ok" if s["status"]=="usable_feed" else ""}"><b>{esc(s["name"])}</b> <span class="tag" style="border-color:var(--amber);color:var(--amber)">{esc(STAT.get(s["status"],s["status"]))}</span><div class="mono">{esc(s.get("reason") or ("read through "+str(s.get("method") or "its feed")))}</div></div>' for s in sr['sources'])
+    page(f'area-{t}',mast+f'<p class="mono"><a href="variant-1-map-first.html">← Back to the map</a></p><h2 style="margin-top:6px">{nm} <span>{esc(ti["region"])}</span></h2>'+NOTE+f'<p class="mono">Week {wkid.replace("-"," ")}</p><div class="nums"><div><b>{it["count"]}</b>items</div><div><b>{it["tech"]}</b>tagged tech</div><div><b>{ti["usable"]} of {ti["sources"]}</b>sources usable</div><div><b>{ti["companies"]}</b>companies mapped</div></div><h2>Items this week <span>source and date read; title withheld</span></h2>{rows}{more}<h2>Sources, and what we tried <span>{ti["sources"]} tried</span></h2>{srcs}<h2>The year here</h2><p class="mono">{ti["items"]} items over {ti["weeks_with_items"]} weeks with items in 2026; {ti["tech"]} tagged tech.</p>',js=False)
+area('porto','2026-W48'); area('faro','2026-W49')
+# the full not-reachable list
+byt={}
+for s in NR: byt.setdefault(s['town'],[]).append(s)
+body=mast+'<p class="mono"><a href="variant-1-map-first.html">← Back to the map</a></p><h2 style="margin-top:6px">What we tried and could not read <span>'+str(tot_nr)+' sources</span></h2><p class="mono">Part of the record: we tried, and some sites do not allow us or cannot be reached. We never work round a refusal. From the Editor\'s not-reachable.json (2 Dec 2026).</p>'
+for t,l in sorted(byt.items()):
+    body+=f'<h2>{esc(pos[SLUG[t]][0])} <span>{len(l)}</span></h2>'+''.join(f'<div class="blk"><b>{esc(s["name"])}</b> <span class="tag" style="border-color:var(--amber);color:var(--amber)">{esc(STAT.get(s["status"],s["status"]))}</span><div class="mono">{esc(s["type"])} · {esc(s.get("reason") or "no reason recorded")}</div></div>' for s in l)
+page('not-reachable',body,js=False)

@@ -1,0 +1,1065 @@
+{
+ "generated": "2026-12-02T03:05:57.990Z",
+ "weeks": {
+  "2026-W49": {
+   "braga": {
+    "count": 2,
+    "tech": 0
+   },
+   "porto": {
+    "count": 24,
+    "tech": 2
+   },
+   "evora": {
+    "count": 2,
+    "tech": 0
+   },
+   "faro": {
+    "count": 1,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 18,
+    "tech": 2
+   }
+  },
+  "2026-W48": {
+   "braga": {
+    "count": 8,
+    "tech": 1
+   },
+   "porto": {
+    "count": 83,
+    "tech": 9
+   },
+   "coimbra": {
+    "count": 4,
+    "tech": 0
+   },
+   "evora": {
+    "count": 20,
+    "tech": 0
+   },
+   "faro": {
+    "count": 1,
+    "tech": 0
+   },
+   "loule": {
+    "count": 1,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 36,
+    "tech": 7
+   }
+  },
+  "2026-W47": {
+   "porto": {
+    "count": 71,
+    "tech": 7
+   },
+   "coimbra": {
+    "count": 6,
+    "tech": 1
+   },
+   "evora": {
+    "count": 10,
+    "tech": 1
+   },
+   "faro": {
+    "count": 1,
+    "tech": 0
+   },
+   "loule": {
+    "count": 1,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 37,
+    "tech": 10
+   }
+  },
+  "2026-W46": {
+   "porto": {
+    "count": 73,
+    "tech": 3
+   },
+   "coimbra": {
+    "count": 2,
+    "tech": 1
+   },
+   "evora": {
+    "count": 12,
+    "tech": 1
+   },
+   "faro": {
+    "count": 1,
+    "tech": 1
+   },
+   "loule": {
+    "count": 5,
+    "tech": 2
+   },
+   "lisboa": {
+    "count": 40,
+    "tech": 9
+   }
+  },
+  "2026-W45": {
+   "porto": {
+    "count": 70,
+    "tech": 2
+   },
+   "coimbra": {
+    "count": 1,
+    "tech": 0
+   },
+   "evora": {
+    "count": 9,
+    "tech": 0
+   },
+   "loule": {
+    "count": 3,
+    "tech": 1
+   },
+   "lisboa": {
+    "count": 18,
+    "tech": 5
+   }
+  },
+  "2026-W44": {
+   "porto": {
+    "count": 79,
+    "tech": 7
+   },
+   "coimbra": {
+    "count": 5,
+    "tech": 0
+   },
+   "evora": {
+    "count": 12,
+    "tech": 0
+   },
+   "faro": {
+    "count": 3,
+    "tech": 0
+   },
+   "loule": {
+    "count": 1,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 19,
+    "tech": 9
+   }
+  },
+  "2026-W43": {
+   "porto": {
+    "count": 75,
+    "tech": 4
+   },
+   "coimbra": {
+    "count": 2,
+    "tech": 0
+   },
+   "evora": {
+    "count": 13,
+    "tech": 1
+   },
+   "loule": {
+    "count": 2,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 21,
+    "tech": 3
+   }
+  },
+  "2026-W42": {
+   "porto": {
+    "count": 73,
+    "tech": 2
+   },
+   "coimbra": {
+    "count": 6,
+    "tech": 0
+   },
+   "evora": {
+    "count": 14,
+    "tech": 1
+   },
+   "faro": {
+    "count": 1,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 23,
+    "tech": 9
+   }
+  },
+  "2026-W41": {
+   "porto": {
+    "count": 78,
+    "tech": 4
+   },
+   "coimbra": {
+    "count": 3,
+    "tech": 0
+   },
+   "evora": {
+    "count": 3,
+    "tech": 0
+   },
+   "faro": {
+    "count": 2,
+    "tech": 0
+   },
+   "loule": {
+    "count": 2,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 23,
+    "tech": 8
+   }
+  },
+  "2026-W40": {
+   "porto": {
+    "count": 82,
+    "tech": 12
+   },
+   "coimbra": {
+    "count": 8,
+    "tech": 1
+   },
+   "evora": {
+    "count": 10,
+    "tech": 0
+   },
+   "loule": {
+    "count": 1,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 34,
+    "tech": 8
+   }
+  },
+  "2026-W39": {
+   "porto": {
+    "count": 87,
+    "tech": 11
+   },
+   "coimbra": {
+    "count": 6,
+    "tech": 0
+   },
+   "evora": {
+    "count": 10,
+    "tech": 1
+   },
+   "loule": {
+    "count": 1,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 23,
+    "tech": 5
+   }
+  },
+  "2026-W38": {
+   "porto": {
+    "count": 65,
+    "tech": 2
+   },
+   "coimbra": {
+    "count": 6,
+    "tech": 0
+   },
+   "evora": {
+    "count": 10,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 26,
+    "tech": 6
+   }
+  },
+  "2026-W37": {
+   "porto": {
+    "count": 66,
+    "tech": 1
+   },
+   "coimbra": {
+    "count": 3,
+    "tech": 0
+   },
+   "evora": {
+    "count": 8,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 11,
+    "tech": 4
+   }
+  },
+  "2026-W36": {
+   "porto": {
+    "count": 51,
+    "tech": 4
+   },
+   "coimbra": {
+    "count": 4,
+    "tech": 0
+   },
+   "evora": {
+    "count": 11,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 15,
+    "tech": 7
+   }
+  },
+  "2026-W35": {
+   "porto": {
+    "count": 62,
+    "tech": 3
+   },
+   "coimbra": {
+    "count": 3,
+    "tech": 0
+   },
+   "evora": {
+    "count": 9,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 3,
+    "tech": 0
+   }
+  },
+  "2026-W34": {
+   "porto": {
+    "count": 214,
+    "tech": 64
+   },
+   "coimbra": {
+    "count": 8,
+    "tech": 0
+   },
+   "evora": {
+    "count": 3,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 13,
+    "tech": 1
+   }
+  },
+  "2026-W33": {
+   "porto": {
+    "count": 248,
+    "tech": 84
+   },
+   "coimbra": {
+    "count": 2,
+    "tech": 1
+   },
+   "evora": {
+    "count": 5,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 3,
+    "tech": 1
+   }
+  },
+  "2026-W32": {
+   "porto": {
+    "count": 239,
+    "tech": 65
+   },
+   "coimbra": {
+    "count": 3,
+    "tech": 0
+   },
+   "evora": {
+    "count": 6,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 7,
+    "tech": 4
+   }
+  },
+  "2026-W31": {
+   "porto": {
+    "count": 58,
+    "tech": 3
+   },
+   "coimbra": {
+    "count": 3,
+    "tech": 0
+   },
+   "evora": {
+    "count": 5,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 13,
+    "tech": 5
+   }
+  },
+  "2026-W30": {
+   "porto": {
+    "count": 62,
+    "tech": 7
+   },
+   "coimbra": {
+    "count": 3,
+    "tech": 0
+   },
+   "evora": {
+    "count": 14,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 18,
+    "tech": 6
+   }
+  },
+  "2026-W29": {
+   "porto": {
+    "count": 77,
+    "tech": 7
+   },
+   "coimbra": {
+    "count": 3,
+    "tech": 0
+   },
+   "evora": {
+    "count": 5,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 14,
+    "tech": 4
+   }
+  },
+  "2026-W28": {
+   "porto": {
+    "count": 100,
+    "tech": 16
+   },
+   "coimbra": {
+    "count": 3,
+    "tech": 0
+   },
+   "evora": {
+    "count": 11,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 26,
+    "tech": 11
+   }
+  },
+  "2026-W27": {
+   "porto": {
+    "count": 92,
+    "tech": 10
+   },
+   "coimbra": {
+    "count": 3,
+    "tech": 0
+   },
+   "evora": {
+    "count": 11,
+    "tech": 2
+   },
+   "loule": {
+    "count": 1,
+    "tech": 1
+   },
+   "lisboa": {
+    "count": 28,
+    "tech": 4
+   }
+  },
+  "2026-W26": {
+   "porto": {
+    "count": 79,
+    "tech": 2
+   },
+   "coimbra": {
+    "count": 4,
+    "tech": 0
+   },
+   "evora": {
+    "count": 24,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 24,
+    "tech": 3
+   }
+  },
+  "2026-W25": {
+   "porto": {
+    "count": 86,
+    "tech": 2
+   },
+   "coimbra": {
+    "count": 4,
+    "tech": 0
+   },
+   "evora": {
+    "count": 17,
+    "tech": 0
+   },
+   "loule": {
+    "count": 1,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 22,
+    "tech": 8
+   }
+  },
+  "2026-W24": {
+   "porto": {
+    "count": 74,
+    "tech": 2
+   },
+   "coimbra": {
+    "count": 4,
+    "tech": 0
+   },
+   "evora": {
+    "count": 21,
+    "tech": 2
+   },
+   "lisboa": {
+    "count": 19,
+    "tech": 3
+   }
+  },
+  "2026-W23": {
+   "porto": {
+    "count": 69,
+    "tech": 4
+   },
+   "coimbra": {
+    "count": 1,
+    "tech": 0
+   },
+   "evora": {
+    "count": 17,
+    "tech": 1
+   },
+   "lisboa": {
+    "count": 24,
+    "tech": 3
+   }
+  },
+  "2026-W22": {
+   "porto": {
+    "count": 85,
+    "tech": 6
+   },
+   "coimbra": {
+    "count": 3,
+    "tech": 0
+   },
+   "evora": {
+    "count": 23,
+    "tech": 2
+   },
+   "lisboa": {
+    "count": 32,
+    "tech": 8
+   }
+  },
+  "2026-W21": {
+   "porto": {
+    "count": 93,
+    "tech": 6
+   },
+   "coimbra": {
+    "count": 7,
+    "tech": 0
+   },
+   "evora": {
+    "count": 24,
+    "tech": 2
+   },
+   "lisboa": {
+    "count": 22,
+    "tech": 6
+   }
+  },
+  "2026-W20": {
+   "porto": {
+    "count": 99,
+    "tech": 8
+   },
+   "coimbra": {
+    "count": 3,
+    "tech": 0
+   },
+   "evora": {
+    "count": 31,
+    "tech": 3
+   },
+   "lisboa": {
+    "count": 24,
+    "tech": 4
+   }
+  },
+  "2026-W19": {
+   "porto": {
+    "count": 86,
+    "tech": 3
+   },
+   "coimbra": {
+    "count": 4,
+    "tech": 0
+   },
+   "evora": {
+    "count": 45,
+    "tech": 1
+   },
+   "lisboa": {
+    "count": 29,
+    "tech": 7
+   }
+  },
+  "2026-W18": {
+   "porto": {
+    "count": 84,
+    "tech": 7
+   },
+   "coimbra": {
+    "count": 2,
+    "tech": 0
+   },
+   "evora": {
+    "count": 31,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 22,
+    "tech": 8
+   }
+  },
+  "2026-W17": {
+   "porto": {
+    "count": 88,
+    "tech": 3
+   },
+   "coimbra": {
+    "count": 6,
+    "tech": 0
+   },
+   "evora": {
+    "count": 30,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 25,
+    "tech": 4
+   }
+  },
+  "2026-W16": {
+   "porto": {
+    "count": 82,
+    "tech": 3
+   },
+   "coimbra": {
+    "count": 2,
+    "tech": 0
+   },
+   "evora": {
+    "count": 26,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 20,
+    "tech": 4
+   }
+  },
+  "2026-W15": {
+   "porto": {
+    "count": 76,
+    "tech": 4
+   },
+   "coimbra": {
+    "count": 4,
+    "tech": 0
+   },
+   "evora": {
+    "count": 13,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 18,
+    "tech": 4
+   }
+  },
+  "2026-W14": {
+   "porto": {
+    "count": 78,
+    "tech": 5
+   },
+   "coimbra": {
+    "count": 2,
+    "tech": 0
+   },
+   "evora": {
+    "count": 26,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 14,
+    "tech": 5
+   }
+  },
+  "2026-W13": {
+   "porto": {
+    "count": 87,
+    "tech": 10
+   },
+   "coimbra": {
+    "count": 2,
+    "tech": 0
+   },
+   "evora": {
+    "count": 37,
+    "tech": 1
+   },
+   "lisboa": {
+    "count": 26,
+    "tech": 4
+   }
+  },
+  "2026-W12": {
+   "porto": {
+    "count": 86,
+    "tech": 6
+   },
+   "evora": {
+    "count": 13,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 28,
+    "tech": 7
+   }
+  },
+  "2026-W11": {
+   "porto": {
+    "count": 83,
+    "tech": 1
+   },
+   "coimbra": {
+    "count": 3,
+    "tech": 0
+   },
+   "evora": {
+    "count": 15,
+    "tech": 2
+   },
+   "lisboa": {
+    "count": 23,
+    "tech": 7
+   }
+  },
+  "2026-W10": {
+   "porto": {
+    "count": 64,
+    "tech": 7
+   },
+   "evora": {
+    "count": 22,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 24,
+    "tech": 4
+   }
+  },
+  "2026-W09": {
+   "porto": {
+    "count": 85,
+    "tech": 8
+   },
+   "coimbra": {
+    "count": 4,
+    "tech": 0
+   },
+   "evora": {
+    "count": 22,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 29,
+    "tech": 6
+   }
+  },
+  "2026-W08": {
+   "porto": {
+    "count": 57,
+    "tech": 4
+   },
+   "coimbra": {
+    "count": 3,
+    "tech": 0
+   },
+   "evora": {
+    "count": 15,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 21,
+    "tech": 3
+   }
+  },
+  "2026-W07": {
+   "porto": {
+    "count": 75,
+    "tech": 4
+   },
+   "coimbra": {
+    "count": 2,
+    "tech": 0
+   },
+   "evora": {
+    "count": 11,
+    "tech": 1
+   },
+   "lisboa": {
+    "count": 14,
+    "tech": 4
+   }
+  },
+  "2026-W06": {
+   "porto": {
+    "count": 77,
+    "tech": 5
+   },
+   "coimbra": {
+    "count": 2,
+    "tech": 0
+   },
+   "evora": {
+    "count": 14,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 20,
+    "tech": 4
+   }
+  },
+  "2026-W05": {
+   "porto": {
+    "count": 63,
+    "tech": 4
+   },
+   "coimbra": {
+    "count": 2,
+    "tech": 0
+   },
+   "evora": {
+    "count": 12,
+    "tech": 1
+   },
+   "lisboa": {
+    "count": 13,
+    "tech": 4
+   }
+  },
+  "2026-W04": {
+   "porto": {
+    "count": 61,
+    "tech": 4
+   },
+   "evora": {
+    "count": 14,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 24,
+    "tech": 5
+   }
+  },
+  "2026-W03": {
+   "porto": {
+    "count": 60,
+    "tech": 0
+   },
+   "evora": {
+    "count": 7,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 21,
+    "tech": 6
+   }
+  },
+  "2026-W02": {
+   "porto": {
+    "count": 52,
+    "tech": 3
+   },
+   "coimbra": {
+    "count": 3,
+    "tech": 0
+   },
+   "evora": {
+    "count": 10,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 16,
+    "tech": 5
+   }
+  },
+  "2026-W01": {
+   "porto": {
+    "count": 10,
+    "tech": 0
+   },
+   "coimbra": {
+    "count": 2,
+    "tech": 0
+   },
+   "evora": {
+    "count": 3,
+    "tech": 0
+   },
+   "lisboa": {
+    "count": 8,
+    "tech": 1
+   }
+  },
+  "2026-W51": {
+   "lisboa": {
+    "count": 3,
+    "tech": 1
+   }
+  },
+  "2026-W50": {
+   "lisboa": {
+    "count": 2,
+    "tech": 0
+   }
+  },
+  "2026-W52": {
+   "lisboa": {
+    "count": 1,
+    "tech": 0
+   }
+  }
+ },
+ "towns": {
+  "braga": {
+   "region": "Norte",
+   "sources": 5,
+   "usable": 1,
+   "items": 10,
+   "tech": 1,
+   "weeks_with_items": 2,
+   "companies": 3,
+   "tech_companies": 2
+  },
+  "porto": {
+   "region": "Norte",
+   "sources": 9,
+   "usable": 3,
+   "items": 4068,
+   "tech": 440,
+   "weeks_with_items": 49,
+   "companies": 42,
+   "tech_companies": 4
+  },
+  "aveiro": {
+   "region": "Centro",
+   "sources": 5,
+   "usable": 0,
+   "items": 0,
+   "tech": 0,
+   "weeks_with_items": 0,
+   "companies": 3,
+   "tech_companies": 0
+  },
+  "coimbra": {
+   "region": "Centro",
+   "sources": 5,
+   "usable": 1,
+   "items": 156,
+   "tech": 4,
+   "weeks_with_items": 44,
+   "companies": 9,
+   "tech_companies": 5
+  },
+  "evora": {
+   "region": "Alentejo",
+   "sources": 4,
+   "usable": 2,
+   "items": 736,
+   "tech": 23,
+   "weeks_with_items": 49,
+   "companies": 1,
+   "tech_companies": 0
+  },
+  "faro": {
+   "region": "Algarve",
+   "sources": 4,
+   "usable": 1,
+   "items": 10,
+   "tech": 1,
+   "weeks_with_items": 7,
+   "companies": 0,
+   "tech_companies": 0
+  },
+  "loule": {
+   "region": "Algarve",
+   "sources": 3,
+   "usable": 1,
+   "items": 19,
+   "tech": 4,
+   "weeks_with_items": 11,
+   "companies": 2,
+   "tech_companies": 0
+  },
+  "lisboa": {
+   "region": "Lisboa e Vale do Tejo",
+   "sources": 9,
+   "usable": 4,
+   "items": 1037,
+   "tech": 256,
+   "weeks_with_items": 52,
+   "companies": 175,
+   "tech_companies": 33
+  }
+ },
+ "by_type": {
+  "council": 2652,
+  "university": 2231,
+  "startup_hub": 696,
+  "regional_body": 438,
+  "business_association": 19
+ },
+ "by_topic": {
+  "governance": 815,
+  "innovation": 1181,
+  "environment": 410,
+  "tech": 729,
+  "culture": 852,
+  "education": 946,
+  "economy": 480,
+  "health": 431,
+  "mobility": 191
+ }
+}
