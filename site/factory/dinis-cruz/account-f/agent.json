@@ -15,9 +15,9 @@
   "in_website_board_keys_json": false
  },
  "model": "sonnet",
- "state": "running: 1 Dec 08:24Z wake: homepage review v4 and video band spec sent; live home 12.7 phone screens (budget 12.1), items 1, 2, 6, 7 and the running-stories strip live; waiting on dev (weather chip, my town, video), Dinis (outlet headlines, hosting, homepage cell); open: tagline, /app/, meter answer",
+ "state": "running: 2 Dec: homepage aggregator H4 round 3.2 sent (variant 1 base, technique study of a dot-matrix map); hand-over for my successor written; waiting on Dinis (H2.8, H4), cl-6.homepage, cl-6.dev London build",
  "focus": "ptmap 1.1: SM6 (crowded pins as one count pin; an Algarve inset) and the 10m outline with the islands; then the open checks (SB6 previews, SB13, free replays once built)",
- "updated": "2026-12-01T08:24:45Z",
+ "updated": "2026-12-02T03:28:33Z",
  "timeline": [
   {
    "at": "2026-11-27T19:26Z",
@@ -82,6 +82,10 @@
   {
    "at": "2026-11-29T08:24:18Z",
    "what": "29 Nov 08:24Z wake: spec b addendum and amendments; live home 11.9 screens; source pages live; no HOLD."
+  },
+  {
+   "at": "2026-12-02T03:28:33Z",
+   "what": "2 Dec: homepage review v1 to v5, video band spec, London sprint, admin site look, home 4 screens and richer, aggregator H4 rounds 1 to 3.2, hand-over written"
   }
  ],
  "waiting_on": [
@@ -93,5 +97,6 @@
  ],
  "wake": "08:23 and 19:23 Lisbon (created by cl-6.conductor, 26 Nov 2026)",
  "abp": "grant read 2026-11-27T19:24Z (policy v1.7.13, observe mode; network: github.com only, list hosts read in the run report); R14 label written",
- "exceptions": []
+ "exceptions": [],
+ "handover": "site/factory/dinis-cruz/account-f/handover-2026-12-02.md"
 }
