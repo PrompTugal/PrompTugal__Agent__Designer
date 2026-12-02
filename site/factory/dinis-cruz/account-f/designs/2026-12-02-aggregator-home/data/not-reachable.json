@@ -1,6 +1,6 @@
 {
- "about": "every source we tried and could not use in the first pass, with the reason, the date and how we tried; the record that we tried",
- "generated": "2026-12-02T03:16:46.615Z",
+ "about": "every source we tried and could not use in the first pass (no items for 2026), with the reason, the date and how we tried; counted_as is refused_us (refused or blocked) or no_route (everything else); sources that yielded items are not here (see each sources.json, counted_as used)",
+ "generated": "2026-12-02T03:35:42.546Z",
  "sources": [
   {
    "town": "braga",
@@ -21,7 +21,8 @@
    },
    "terms": "D (connection reset: a refusal; not worked round); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:48:22.188Z"
+   "probed_at": "2026-12-02T02:48:22.188Z",
+   "counted_as": "refused_us"
   },
   {
    "town": "braga",
@@ -65,7 +66,8 @@
    },
    "terms": "D (robots.txt bars Claude and Anthropic agents); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:42:22.745Z"
+   "probed_at": "2026-12-02T02:42:22.745Z",
+   "counted_as": "refused_us"
   },
   {
    "town": "braga",
@@ -86,7 +88,8 @@
    },
    "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:42:31.196Z"
+   "probed_at": "2026-12-02T02:42:31.196Z",
+   "counted_as": "no_route"
   },
   {
    "town": "braga",
@@ -107,7 +110,8 @@
    },
    "terms": "C (link only; terms bar commercial reproduction); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:42:28.682Z"
+   "probed_at": "2026-12-02T02:42:28.682Z",
+   "counted_as": "no_route"
   },
   {
    "town": "porto",
@@ -176,7 +180,8 @@
    },
    "terms": "D (blocked; not worked round); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:42:24.298Z"
+   "probed_at": "2026-12-02T02:42:24.298Z",
+   "counted_as": "refused_us"
   },
   {
    "town": "porto",
@@ -251,7 +256,8 @@
    },
    "terms": "D (robots.txt disallows ClaudeBot, anthropic-ai, Claude-Web; do not use what was read); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:42:30.836Z"
+   "probed_at": "2026-12-02T02:42:30.836Z",
+   "counted_as": "refused_us"
   },
   {
    "town": "porto",
@@ -284,7 +290,8 @@
    },
    "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:42:39.388Z"
+   "probed_at": "2026-12-02T02:42:39.388Z",
+   "counted_as": "no_route"
   },
   {
    "town": "porto",
@@ -307,7 +314,8 @@
    },
    "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:42:30.951Z"
+   "probed_at": "2026-12-02T02:42:30.951Z",
+   "counted_as": "no_route"
   },
   {
    "town": "porto",
@@ -330,31 +338,8 @@
    },
    "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:42:37.194Z"
-  },
-  {
-   "town": "porto",
-   "region": "Norte",
-   "name": "Câmara Municipal do Porto",
-   "type": "council",
-   "home": "https://www.porto.pt/",
-   "host": "www.porto.pt",
-   "status": "sitemap_only",
-   "reason": "no feed; sitemap named in robots.txt",
-   "method": "sitemap",
-   "feeds": [],
-   "sitemaps": [
-    "https://porto.pt/pt/sitemap.xml",
-    "https://porto.pt/en/sitemap.xml"
-   ],
-   "robots": {
-    "disallow_count": 2,
-    "disallows_all": false,
-    "blocks_all_for": []
-   },
-   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
-   "items_2026": 2157,
-   "probed_at": "2026-12-02T02:43:30.172Z"
+   "probed_at": "2026-12-02T02:42:37.194Z",
+   "counted_as": "no_route"
   },
   {
    "town": "porto",
@@ -375,7 +360,8 @@
    },
    "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:42:48.664Z"
+   "probed_at": "2026-12-02T02:42:48.664Z",
+   "counted_as": "no_route"
   },
   {
    "town": "porto",
@@ -396,7 +382,8 @@
    },
    "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:43:07.323Z"
+   "probed_at": "2026-12-02T02:43:07.323Z",
+   "counted_as": "no_route"
   },
   {
    "town": "porto",
@@ -417,7 +404,8 @@
    },
    "terms": "fault (incomplete TLS chain): retry later with the honest agent, never ignoring the TLS error; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:53:46.624Z"
+   "probed_at": "2026-12-02T02:53:46.624Z",
+   "counted_as": "no_route"
   },
   {
    "town": "aveiro",
@@ -440,7 +428,8 @@
    },
    "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:43:00.137Z"
+   "probed_at": "2026-12-02T02:43:00.137Z",
+   "counted_as": "no_route"
   },
   {
    "town": "aveiro",
@@ -463,7 +452,8 @@
    },
    "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:42:57.843Z"
+   "probed_at": "2026-12-02T02:42:57.843Z",
+   "counted_as": "no_route"
   },
   {
    "town": "aveiro",
@@ -484,7 +474,8 @@
    },
    "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:43:07.200Z"
+   "probed_at": "2026-12-02T02:43:07.200Z",
+   "counted_as": "no_route"
   },
   {
    "town": "aveiro",
@@ -505,7 +496,8 @@
    },
    "terms": "B+ (journalistic use with \"Source: pci.pt\"); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:43:06.259Z"
+   "probed_at": "2026-12-02T02:43:06.259Z",
+   "counted_as": "no_route"
   },
   {
    "town": "aveiro",
@@ -526,7 +518,8 @@
    },
    "terms": "fault (server error): retry later; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:48:21.941Z"
+   "probed_at": "2026-12-02T02:48:21.941Z",
+   "counted_as": "no_route"
   },
   {
    "town": "coimbra",
@@ -547,7 +540,8 @@
    },
    "terms": "D (blocked; not worked round); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:43:11.233Z"
+   "probed_at": "2026-12-02T02:43:11.233Z",
+   "counted_as": "refused_us"
   },
   {
    "town": "coimbra",
@@ -574,7 +568,8 @@
    },
    "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:43:20.514Z"
+   "probed_at": "2026-12-02T02:43:20.514Z",
+   "counted_as": "no_route"
   },
   {
    "town": "coimbra",
@@ -595,7 +590,8 @@
    },
    "terms": "D (blocked; not worked round); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:43:18.179Z"
+   "probed_at": "2026-12-02T02:43:18.179Z",
+   "counted_as": "refused_us"
   },
   {
    "town": "coimbra",
@@ -616,7 +612,8 @@
    },
    "terms": "D (blocked; not worked round); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:44:23.097Z"
+   "probed_at": "2026-12-02T02:44:23.097Z",
+   "counted_as": "refused_us"
   },
   {
    "town": "evora",
@@ -637,7 +634,8 @@
    },
    "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:43:40.329Z"
+   "probed_at": "2026-12-02T02:43:40.329Z",
+   "counted_as": "no_route"
   },
   {
    "town": "evora",
@@ -661,7 +659,8 @@
    },
    "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:43:47.287Z"
+   "probed_at": "2026-12-02T02:43:47.287Z",
+   "counted_as": "no_route"
   },
   {
    "town": "faro",
@@ -697,7 +696,8 @@
    },
    "terms": "D (robots.txt bars Anthropic agents); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:43:53.915Z"
+   "probed_at": "2026-12-02T02:43:53.915Z",
+   "counted_as": "refused_us"
   },
   {
    "town": "faro",
@@ -718,7 +718,8 @@
    },
    "terms": "not ruled yet",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:50:40.727Z"
+   "probed_at": "2026-12-02T02:50:40.727Z",
+   "counted_as": "no_route"
   },
   {
    "town": "faro",
@@ -739,7 +740,8 @@
    },
    "terms": "not ruled yet",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:50:41.946Z"
+   "probed_at": "2026-12-02T02:50:41.946Z",
+   "counted_as": "no_route"
   },
   {
    "town": "loule",
@@ -760,7 +762,8 @@
    },
    "terms": "not ruled yet",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:53:21.324Z"
+   "probed_at": "2026-12-02T02:53:21.324Z",
+   "counted_as": "no_route"
   },
   {
    "town": "loule",
@@ -781,7 +784,8 @@
    },
    "terms": "not ruled yet",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:53:16.949Z"
+   "probed_at": "2026-12-02T02:53:16.949Z",
+   "counted_as": "no_route"
   },
   {
    "town": "lisboa",
@@ -802,7 +806,8 @@
    },
    "terms": "not ruled yet",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:51:01.167Z"
+   "probed_at": "2026-12-02T02:51:01.167Z",
+   "counted_as": "no_route"
   },
   {
    "town": "lisboa",
@@ -823,30 +828,8 @@
    },
    "terms": "not ruled yet",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:52:59.477Z"
-  },
-  {
-   "town": "lisboa",
-   "region": "Lisboa e Vale do Tejo",
-   "name": "Unicorn Factory Lisboa",
-   "type": "startup_hub",
-   "home": "https://unicornfactorylisboa.com/",
-   "host": "unicornfactorylisboa.com",
-   "status": "sitemap_only",
-   "reason": "no feed; sitemap named in robots.txt",
-   "method": "sitemap",
-   "feeds": [],
-   "sitemaps": [
-    "https://unicornfactorylisboa.com/sitemap_index.xml"
-   ],
-   "robots": {
-    "disallow_count": 1,
-    "disallows_all": false,
-    "blocks_all_for": []
-   },
-   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
-   "items_2026": 12,
-   "probed_at": "2026-12-02T02:44:20.995Z"
+   "probed_at": "2026-12-02T02:52:59.477Z",
+   "counted_as": "no_route"
   },
   {
    "town": "lisboa",
@@ -900,7 +883,8 @@
    },
    "terms": "D (robots.txt bars Claude and Anthropic agents); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:44:25.313Z"
+   "probed_at": "2026-12-02T02:44:25.313Z",
+   "counted_as": "refused_us"
   },
   {
    "town": "lisboa",
@@ -923,7 +907,8 @@
    },
    "terms": "not ruled yet",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:44:37.099Z"
+   "probed_at": "2026-12-02T02:44:37.099Z",
+   "counted_as": "no_route"
   },
   {
    "town": "lisboa",
@@ -944,7 +929,8 @@
    },
    "terms": "not ruled yet",
    "items_2026": 0,
-   "probed_at": "2026-12-02T02:44:51.044Z"
+   "probed_at": "2026-12-02T02:44:51.044Z",
+   "counted_as": "refused_us"
   }
  ]
 }
