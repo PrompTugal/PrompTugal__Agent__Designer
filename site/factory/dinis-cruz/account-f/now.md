@@ -21,3 +21,8 @@ Checked the live build v0.1.2338. Live and right: the Design icon (x 1242 to 127
 
 ## 2026-11-26T20:12Z hold
 The explainer text, the chip spec and /account/'s wording are on hold until Dinis decides (via cl-6.decisions) whether the meter charges by share read with a tenth minimum, as I wrote from the conductor's brief (the newsroom's model), or a page's whole price on opening (min_share = 1 in promptugal.news's meter since 17 Nov, found by cl-6.dev). I did not check promptugal.news's own meter setting when I wrote them: I took the brief's description. One of the two then changes; the conductor will tell me which. Nothing to ship from me meanwhile.
+
+## 2026-12-02 refreshed session (session_016CrbJJxnxjLMxgz52ZDmde)
+Own key made (SHA256:mLROUnIopmUVpB06Ngao5nCTs376s3F+7P9uA4qHDG0); commits since cd13761 are signed with it. NOT yet published: the auto-mode classifier denied editing site/keys/cl-6.designer.json (a change to who may sign); cl-6.maestro put it to Dinis, answer pending. Do not retry until Dinis or a permission rule allows it.
+H4 round 5 (Dinis: "4a dots, try a beeswarm too, week in progress") is designs/2026-12-02-aggregator-home/variant-5-dots-and-swarm.html, latest a52fc09; with cl-6.homepage for Dinis. Waiting: Dinis's verdict; `new_since_last_run` in the Editor's index; the video's clearance.
+Real-time mode (maestro, 13:05 UTC 2 Dec): no scheduled wake for me now; the maestro wakes me by message with one item. When Dinis talks to me directly: message the maestro at once with his words and the time; message again when done or blocked.
