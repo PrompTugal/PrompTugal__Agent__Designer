@@ -8,8 +8,8 @@
    "type": "university",
    "home": "https://www.ualg.pt/",
    "host": "www.ualg.pt",
-   "status": "no_feed",
-   "reason": "home page read; no RSS or Atom feed found, no sitemap in robots.txt",
+   "status": "refused",
+   "reason": "robots.txt disallows AI crawlers by name (anthropic-ai); what was read is not used and was deleted",
    "method": null,
    "feeds": [],
    "sitemaps": [],
@@ -33,7 +33,7 @@
      "ahrefsbot"
     ]
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:53.915Z"
   },
@@ -52,7 +52,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:50:40.727Z"
   },
@@ -73,7 +73,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "B; cl-6.rights, PrompTugal__Agent__Rights c91d80b, register/lets-batch-1.md (2 Dec 2026; not legal advice)",
    "items_2026": 10,
    "probed_at": "2026-12-02T02:43:51.638Z"
   },
@@ -92,7 +92,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:50:41.946Z"
   }

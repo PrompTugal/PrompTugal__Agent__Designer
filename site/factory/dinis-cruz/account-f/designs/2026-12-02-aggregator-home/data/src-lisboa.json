@@ -1,0 +1,227 @@
+{
+ "town": "lisboa",
+ "region": "Lisboa e Vale do Tejo",
+ "first_pass": "official and first-party sources only, no news organisations",
+ "sources": [
+  {
+   "name": "Universidade de Lisboa",
+   "type": "university",
+   "home": "https://www.ulisboa.pt/",
+   "host": "www.ulisboa.pt",
+   "status": "usable_feed",
+   "reason": null,
+   "method": "rss",
+   "feeds": [
+    "https://www.ulisboa.pt/rss.xml"
+   ],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 36,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "B+ (journalistic use, credit www.ulisboa.pt; crawl-delay 10 s); cl-6.rights, PrompTugal__Agent__Rights c91d80b, register/lets-batch-1.md (2 Dec 2026; not legal advice)",
+   "items_2026": 30,
+   "probed_at": "2026-12-02T02:44:21.403Z"
+  },
+  {
+   "name": "Instituto Superior Técnico",
+   "type": "university",
+   "home": "https://tecnico.ulisboa.pt/",
+   "host": "tecnico.ulisboa.pt",
+   "status": "usable_feed",
+   "reason": null,
+   "method": "rss (paged back through the year)",
+   "feeds": [
+    "https://tecnico.ulisboa.pt/pt/feed/",
+    "https://tecnico.ulisboa.pt/feed/",
+    "https://tecnico.ulisboa.pt/noticias/feed/"
+   ],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 4,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "C (link only; written request needed); cl-6.rights, PrompTugal__Agent__Rights c91d80b, register/lets-batch-1.md (2 Dec 2026; not legal advice)",
+   "items_2026": 818,
+   "probed_at": "2026-12-02T02:44:08.973Z"
+  },
+  {
+   "name": "Universidade NOVA de Lisboa",
+   "type": "university",
+   "home": "https://www.unl.pt/",
+   "host": "www.unl.pt",
+   "status": "unreachable",
+   "reason": "tls_chain_incomplete",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not ruled yet",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:51:01.167Z"
+  },
+  {
+   "name": "INESC-ID",
+   "type": "research",
+   "home": "https://www.inesc-id.pt/",
+   "host": "www.inesc-id.pt",
+   "status": "unreachable",
+   "reason": "tls_reset_or_handshake_fail",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not ruled yet",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:52:59.477Z"
+  },
+  {
+   "name": "Unicorn Factory Lisboa",
+   "type": "startup_hub",
+   "home": "https://unicornfactorylisboa.com/",
+   "host": "unicornfactorylisboa.com",
+   "status": "sitemap_only",
+   "reason": "no feed; sitemap named in robots.txt",
+   "method": "sitemap",
+   "feeds": [],
+   "sitemaps": [
+    "https://unicornfactorylisboa.com/sitemap_index.xml"
+   ],
+   "robots": {
+    "disallow_count": 1,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "B; cl-6.rights, PrompTugal__Agent__Rights c91d80b, register/lets-batch-1.md (2 Dec 2026; not legal advice)",
+   "items_2026": 12,
+   "probed_at": "2026-12-02T02:44:20.995Z"
+  },
+  {
+   "name": "Câmara Municipal de Lisboa",
+   "type": "council",
+   "home": "https://www.lisboa.pt/",
+   "host": "www.lisboa.pt",
+   "status": "refused",
+   "reason": "robots.txt disallows AI crawlers by name (claudebot, anthropic-ai, claude-web); what was read is not used and was deleted",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 0,
+    "disallows_all": false,
+    "blocks_all_for": [
+     "amazonbot",
+     "applebot-extended",
+     "bytespider",
+     "ccbot",
+     "claudebot",
+     "diffbot",
+     "google-extended",
+     "gptbot",
+     "omgili",
+     "anthropic-ai",
+     "claude-web",
+     "cohere-ai",
+     "mistralai-training",
+     "meta-externalagent",
+     "googleother",
+     "baiduspider",
+     "petalbot",
+     "awariosmartbot",
+     "awariorssbot",
+     "google-cloudvertexbot",
+     "qualifiedbot",
+     "cotoyogi",
+     "icc-crawler",
+     "atlassian-bot",
+     "fishbot",
+     "borderxbot",
+     "navubot",
+     "semrushbot-swa",
+     "wardbot",
+     "magpie-crawler",
+     "kimibot",
+     "citibotsitecrawler"
+    ]
+   },
+   "terms": "not ruled yet",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:44:25.313Z"
+  },
+  {
+   "name": "Fundação Champalimaud",
+   "type": "research",
+   "home": "https://www.fchampalimaud.org/",
+   "host": "www.fchampalimaud.org",
+   "status": "usable_feed",
+   "reason": null,
+   "method": "rss",
+   "feeds": [
+    "https://www.fchampalimaud.org/rss.xml"
+   ],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 22,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not ruled yet",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:44:37.099Z"
+  },
+  {
+   "name": "CCDR LVT",
+   "type": "regional_body",
+   "home": "https://www.ccdr-lvt.pt/",
+   "host": "www.ccdr-lvt.pt",
+   "status": "usable_feed",
+   "reason": null,
+   "method": "rss (paged back through the year)",
+   "feeds": [
+    "https://www.ccdr-lvt.pt/feed/",
+    "https://www.ccdr-lvt.pt/comments/feed/",
+    "https://www.ccdr-lvt.pt/news/feed/"
+   ],
+   "sitemaps": [
+    "https://www.ccdr-lvt.pt/sitemap_index.xml"
+   ],
+   "robots": {
+    "disallow_count": 1,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "B; cl-6.rights, PrompTugal__Agent__Rights c91d80b, register/lets-batch-1.md (2 Dec 2026; not legal advice)",
+   "items_2026": 177,
+   "probed_at": "2026-12-02T02:44:46.982Z"
+  },
+  {
+   "name": "ISCTE",
+   "type": "university",
+   "home": "https://www.iscte-iul.pt/",
+   "host": "www.iscte-iul.pt",
+   "status": "blocked",
+   "reason": "bot challenge page",
+   "method": null,
+   "feeds": [],
+   "sitemaps": [],
+   "robots": {
+    "disallow_count": 2,
+    "disallows_all": false,
+    "blocks_all_for": []
+   },
+   "terms": "not ruled yet",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:44:51.044Z"
+  }
+ ]
+}

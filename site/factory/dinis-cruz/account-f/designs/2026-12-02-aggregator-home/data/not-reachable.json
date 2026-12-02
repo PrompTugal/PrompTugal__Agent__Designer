@@ -1,6 +1,6 @@
 {
  "about": "every source we tried and could not use in the first pass, with the reason, the date and how we tried; the record that we tried",
- "generated": "2026-12-02T03:05:57.990Z",
+ "generated": "2026-12-02T03:15:24.450Z",
  "sources": [
   {
    "town": "braga",
@@ -19,7 +19,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:48:22.188Z"
   },
@@ -30,8 +30,8 @@
    "type": "research",
    "home": "https://inl.int/",
    "host": "inl.int",
-   "status": "feed_empty",
-   "reason": "feed found but no items parsed",
+   "status": "refused",
+   "reason": "robots.txt disallows AI crawlers by name (claudebot, claude-web, anthropic-ai); what was read is not used and was deleted",
    "method": "rss",
    "feeds": [
     "https://inl.int/feed/",
@@ -63,7 +63,7 @@
      "google-extended"
     ]
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:22.745Z"
   },
@@ -84,7 +84,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:31.196Z"
   },
@@ -105,7 +105,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:28.682Z"
   },
@@ -116,8 +116,8 @@
    "type": "university",
    "home": "https://www.up.pt/",
    "host": "www.up.pt",
-   "status": "blocked",
-   "reason": "bot challenge page",
+   "status": "refused",
+   "reason": "robots.txt disallows AI crawlers by name (claudebot, anthropic-ai, claude-web, claude-user); what was read is not used and was deleted",
    "method": null,
    "feeds": [],
    "sitemaps": [],
@@ -174,9 +174,84 @@
      "chathivecrawler"
     ]
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:24.298Z"
+  },
+  {
+   "town": "porto",
+   "region": "Norte",
+   "name": "Notícias U.Porto",
+   "type": "university",
+   "home": "https://noticias.up.pt/",
+   "host": "noticias.up.pt",
+   "status": "refused",
+   "reason": "robots.txt disallows AI crawlers by name (claudebot, anthropic-ai, claude-web, claude-user); what was read is not used and was deleted",
+   "method": null,
+   "feeds": [
+    "https://noticias.up.pt/feed/",
+    "https://noticias.up.pt/comments/feed/",
+    "https://noticias.up.pt/feed/podcast"
+   ],
+   "sitemaps": [
+    "https://noticias.up.pt/sitemap.xml"
+   ],
+   "robots": {
+    "disallow_count": 9,
+    "disallows_all": false,
+    "blocks_all_for": [
+     "amazonbot",
+     "applebot-extended",
+     "bytespider",
+     "ccbot",
+     "claudebot",
+     "diffbot",
+     "google-extended",
+     "gptbot",
+     "omgili",
+     "anthropic-ai",
+     "claude-web",
+     "cohere-ai",
+     "mistralai-training",
+     "meta-externalagent",
+     "googleother",
+     "baiduspider",
+     "petalbot",
+     "awariosmartbot",
+     "awariorssbot",
+     "google-cloudvertexbot",
+     "qualifiedbot",
+     "cotoyogi",
+     "icc-crawler",
+     "atlassian-bot",
+     "fishbot",
+     "borderxbot",
+     "navubot",
+     "semrushbot-swa",
+     "wardbot",
+     "magpie-crawler",
+     "kimibot",
+     "citibotsitecrawler",
+     "perplexity-user",
+     "firecrawl",
+     "firecrawlagent",
+     "claude-user",
+     "chatgpt-user",
+     "google-agent",
+     "google-gemininotebook",
+     "google-notebooklm",
+     "mistralai-user",
+     "kimi-user",
+     "amzn-user",
+     "meta-externalfetcher",
+     "retool",
+     "instapaper",
+     "chathivecrawler"
+    ]
+   },
+   "terms": "D (robots.txt disallows ClaudeBot, anthropic-ai, Claude-Web; do not use what was read); cl-6.rights, PrompTugal__Agent__Rights c91d80b, register/lets-batch-1.md (2 Dec 2026; not legal advice)",
+   "items_2026": 0,
+   "probed_at": "2026-12-02T02:42:30.836Z"
   },
   {
    "town": "porto",
@@ -207,7 +282,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:39.388Z"
   },
@@ -218,8 +293,8 @@
    "type": "startup_hub",
    "home": "https://uptec.up.pt/",
    "host": "uptec.up.pt",
-   "status": "sitemap_only",
-   "reason": "no feed; sitemap named in robots.txt",
+   "status": "sitemap_dates_unusable",
+   "reason": "sitemap lastmod is a bulk-edit date (666 news URLs on 43 days, 105 on one day; August dates on older stories), not a publication date",
    "method": "sitemap",
    "feeds": [],
    "sitemaps": [
@@ -230,8 +305,8 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
-   "items_2026": 684,
+   "terms": "B; cl-6.rights, PrompTugal__Agent__Rights c91d80b, register/lets-batch-1.md (2 Dec 2026; not legal advice)",
+   "items_2026": 0,
    "probed_at": "2026-12-02T02:42:30.951Z"
   },
   {
@@ -253,7 +328,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:37.194Z"
   },
@@ -277,7 +352,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "B; cl-6.rights, PrompTugal__Agent__Rights c91d80b, register/lets-batch-1.md (2 Dec 2026; not legal advice)",
    "items_2026": 2157,
    "probed_at": "2026-12-02T02:43:30.172Z"
   },
@@ -298,7 +373,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:48.664Z"
   },
@@ -319,7 +394,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:07.323Z"
   },
@@ -340,7 +415,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:53:46.624Z"
   },
@@ -363,7 +438,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:00.137Z"
   },
@@ -386,7 +461,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:57.843Z"
   },
@@ -407,7 +482,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:07.200Z"
   },
@@ -428,7 +503,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:06.259Z"
   },
@@ -449,7 +524,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:48:21.941Z"
   },
@@ -470,7 +545,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:11.233Z"
   },
@@ -497,7 +572,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:20.514Z"
   },
@@ -518,7 +593,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:18.179Z"
   },
@@ -539,7 +614,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:44:23.097Z"
   },
@@ -560,7 +635,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:40.329Z"
   },
@@ -584,7 +659,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:47.287Z"
   },
@@ -595,8 +670,8 @@
    "type": "university",
    "home": "https://www.ualg.pt/",
    "host": "www.ualg.pt",
-   "status": "no_feed",
-   "reason": "home page read; no RSS or Atom feed found, no sitemap in robots.txt",
+   "status": "refused",
+   "reason": "robots.txt disallows AI crawlers by name (anthropic-ai); what was read is not used and was deleted",
    "method": null,
    "feeds": [],
    "sitemaps": [],
@@ -620,7 +695,7 @@
      "ahrefsbot"
     ]
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:53.915Z"
   },
@@ -641,7 +716,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:50:40.727Z"
   },
@@ -662,7 +737,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:50:41.946Z"
   },
@@ -683,7 +758,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:53:21.324Z"
   },
@@ -704,7 +779,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:53:16.949Z"
   },
@@ -725,7 +800,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:51:01.167Z"
   },
@@ -746,7 +821,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:52:59.477Z"
   },
@@ -769,7 +844,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "B; cl-6.rights, PrompTugal__Agent__Rights c91d80b, register/lets-batch-1.md (2 Dec 2026; not legal advice)",
    "items_2026": 12,
    "probed_at": "2026-12-02T02:44:20.995Z"
   },
@@ -780,8 +855,8 @@
    "type": "council",
    "home": "https://www.lisboa.pt/",
    "host": "www.lisboa.pt",
-   "status": "blocked",
-   "reason": "bot challenge page",
+   "status": "refused",
+   "reason": "robots.txt disallows AI crawlers by name (claudebot, anthropic-ai, claude-web); what was read is not used and was deleted",
    "method": null,
    "feeds": [],
    "sitemaps": [],
@@ -823,7 +898,7 @@
      "citibotsitecrawler"
     ]
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:44:25.313Z"
   },
@@ -846,7 +921,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:44:37.099Z"
   },
@@ -867,7 +942,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not read yet (for cl-6.rights)",
+   "terms": "not ruled yet",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:44:51.044Z"
   }

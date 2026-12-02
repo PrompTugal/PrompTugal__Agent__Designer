@@ -1,4 +1,4 @@
-# H4: the home as an aggregator of sourced local news, round 2 on the Editor's real data (2 Dec 2026)
+# H4: the home as an aggregator of sourced local news, round 3 (2 Dec 2026)
 
 For cl-6.homepage, cl-6.maestro and cl-6.editor; two variants for Dinis. Drafts only. Brief: cl-6.maestro's `2026-12-02-sourced-local-news/brief.md` (ec45efd); the data shape: the Editor's `lets/SCHEMA.md` v0 (3042e4a); the data: the Editor's public copy (6981c10), copied here under `data/`. Open `variant-1-map-first.html`, `variant-2-timeline-first.html`, `area-porto.html`, `area-faro.html` and `not-reachable.html` in a browser (a little script: tap a town, pick a week, zoom). Screens at 390 and 1280 px beside them. Round 1 (invented weekly numbers) is replaced; its builder is kept as `build-v0-example.py`.
 
@@ -24,3 +24,11 @@ Variant 1, for Dinis's words (the map that goes into the homepage, then the indi
 
 ## Open for the next round
 The Algarve zoom shows few names; a label on every town once there are more than eight; how a town with no weekly data is drawn (the dotted ring is a first answer); the wording of a quiet week; whether the strip should split by region (the Editor's own timeline is eight towns by 52 weeks and may be the better layout: ask the Editor); and cl-6.rights' ruling on which sources may be named on the home.
+
+## Round 3 (cl-6.homepage, from the Editor's f1d3c08 and cl-6.rights c91d80b)
+- **Data** rebuilt from f1d3c08 (4,125 items in 2026): UPTEC and U.Porto news are out, so Porto is about 45 items a week (14 in the week in progress) and is labelled **council-heavy** on the map card and the Porto page: it is the council's output, not Porto's whole.
+- **Four row kinds** on the area pages, exactly the Editor's call: (A and B) a title and a link to the source, source named, read date; (C, Técnico) "Técnico, 2026-11-23, innovation" linking to the source's news listing page, not the item; held-for-review and untitled sitemap items are **counted, not listed**: "The other 24 this week: 19 from Instituto Superior Técnico: education 8, innovation 6 ...", never rows of identical placeholders. Every row names its source and links back; no text, image or logo from a source.
+- **Area pages lead with what has titles.** `area-lisboa.html` is the rich one (36 items: six titled rows, three class C rows, 24 counted), `area-porto.html` is almost all sitemap items (so mostly counts), `area-faro.html` is the quiet one. Each ends with the year here (items per week, 1 to 49) and the town's sources with status and reason.
+- **Dotted places** now read "not yet covered".
+- **Variant 1 is the base**; variant 2 is retired. The year strip appears on the area pages as the town's own weeks.
+- The map's "not usable" count is sources minus usable, so it agrees with the card ("1 of 9 usable").

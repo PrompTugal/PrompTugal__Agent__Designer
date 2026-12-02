@@ -1,0 +1,630 @@
+{
+ "town": "lisboa",
+ "week": "2026-W48",
+ "count": 36,
+ "tech": 7,
+ "note": "titles shown as fact-pointers for rights class A and B sources (cl-6.rights c91d80b), cut before a named performer or private person; titles that may name a person are held for review; class C and unruled sources show no title or URL; id is the first 16 hex of the sha256 of the URL",
+ "items": [
+  {
+   "id": "2248c5565539db3d",
+   "title_held": "rights class C",
+   "date": "2026-11-23T12:09:03.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Campus e Comunidade",
+    "Notícias",
+    "Encontro dos Embaixadores e Embaixadoras dos Valores Orientadores do Técnico",
+    "Rede de Embaixadores dos Valores Orientadores do Técnico",
+    "Técnico Innovation Center",
+    "Valores Orientadores"
+   ],
+   "topics": [
+    "innovation"
+   ],
+   "tech": false
+  },
+  {
+   "id": "3caf4aa0b77e5186",
+   "title_held": "rights class C",
+   "date": "2026-11-23T16:42:53.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Campus e Comunidade",
+    "Notícias",
+    "Associação dos Estudantes do Instituto Superior Técnico (AEIST)",
+    "Camerata de Estudantes do Instituto Superior Técnico (CEIST)",
+    "Tomada de Posse",
+    "Tuna Universitária do Instituto Superior Técnico"
+   ],
+   "topics": [
+    "education"
+   ],
+   "tech": false
+  },
+  {
+   "id": "5f4a2290c6df2ad3",
+   "title_held": "rights class C",
+   "date": "2026-11-23T16:46:47.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Candidaturas",
+    "Notícias",
+    "Colégio Polar e de Ambientes Extremos (POLAR2E)",
+    "Prémio ULisboa-Colégio POLAR2E",
+    "Universidade de Lisboa"
+   ],
+   "topics": [
+    "innovation",
+    "education",
+    "environment"
+   ],
+   "tech": false
+  },
+  {
+   "id": "dc04e2542432ff92",
+   "title_held": "rights class C",
+   "date": "2026-11-24T00:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Eventos",
+    "Centro para a Inovação em Território. Urbanismo e Arquitetura (CiTUA)",
+    "Qualidade Habitacional e Reuso do Edificado"
+   ],
+   "topics": [
+    "innovation"
+   ],
+   "tech": false
+  },
+  {
+   "id": "40554554dbe06ddd",
+   "title_held": "rights class C",
+   "date": "2026-11-24T00:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Eventos"
+   ],
+   "topics": [
+    "tech"
+   ],
+   "tech": true
+  },
+  {
+   "id": "4cf8f2594394e77e",
+   "title_held": "rights class C",
+   "date": "2026-11-24T00:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Eventos",
+    "Alumni Talks",
+    "Career Center",
+    "Edição Núcleos de Estudantes"
+   ],
+   "topics": [
+    "education"
+   ],
+   "tech": false
+  },
+  {
+   "id": "9b970ec75ab638f6",
+   "title_held": "rights class C",
+   "date": "2026-11-24T00:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Eventos",
+    "\"Dos Micróbios às Aves: A Importância das Ómicas na Biotecnologia Moderna\"",
+    "C²TN - Centro de Ciências e Tecnologias Nucleares",
+    "Seminário da Academia C²TN"
+   ],
+   "topics": [
+    "tech",
+    "innovation"
+   ],
+   "tech": true
+  },
+  {
+   "id": "7b3df2cd74e4116a",
+   "title_held": "may name a person; held for review",
+   "url": "https://www.ulisboa.pt/noticia/professora-margarida-d-amaral-distinguida-com-premio-internacional-na-area-da-fibrose",
+   "date": "2026-11-24T12:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "www.ulisboa.pt",
+   "source_name": "Universidade de Lisboa",
+   "source_type": "university",
+   "topics": [
+    "innovation"
+   ],
+   "tech": false
+  },
+  {
+   "id": "f9f1ded25ad1817b",
+   "title_held": "may name a person; held for review",
+   "url": "https://www.ulisboa.pt/noticia/estudante-do-tecnico-ulisboa-alcanca-o-podio-na-17a-edicao-do-fraunhofer-portugal-challenge",
+   "date": "2026-11-24T12:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "www.ulisboa.pt",
+   "source_name": "Universidade de Lisboa",
+   "source_type": "university",
+   "topics": [
+    "education"
+   ],
+   "tech": false
+  },
+  {
+   "id": "0c926f617d5b5cdb",
+   "title_held": "may name a person; held for review",
+   "url": "https://www.ulisboa.pt/noticia/da-universidade-ao-mercado-ulisboa-em-destaque-no-next-big-idea",
+   "date": "2026-11-24T12:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "www.ulisboa.pt",
+   "source_name": "Universidade de Lisboa",
+   "source_type": "university",
+   "topics": [],
+   "tech": false
+  },
+  {
+   "id": "883288ebe448e1a6",
+   "title": "ULisboa assinala o Dia Nacional da Cultura Científica 2026",
+   "url": "https://www.ulisboa.pt/noticia/ulisboa-assinala-o-dia-nacional-da-cultura-cientifica-2026",
+   "date": "2026-11-24T12:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "www.ulisboa.pt",
+   "source_name": "Universidade de Lisboa",
+   "source_type": "university",
+   "topics": [
+    "culture"
+   ],
+   "tech": false
+  },
+  {
+   "id": "bd674e6ca2269cf7",
+   "title_held": "rights class C",
+   "date": "2026-11-24T15:30:06.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Campus e Comunidade",
+    "Notícias",
+    "Conselho Pedagógico Programa Contigo+",
+    "Licenciatura em Engenharia Geral (GENI)"
+   ],
+   "topics": [
+    "education"
+   ],
+   "tech": false
+  },
+  {
+   "id": "01e92860756bdf17",
+   "title_held": "rights class C",
+   "date": "2026-11-25T00:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Eventos",
+    "Biblioteca do Instituto Superior Técnico (BIST)",
+    "Política da FCT e Repositório Institucional”",
+    "Programa Literacias",
+    "“Publicar em Acesso Aberto: Acordos Transformativos"
+   ],
+   "topics": [],
+   "tech": false
+  },
+  {
+   "id": "49d104476fb907f9",
+   "title_held": "rights class C",
+   "date": "2026-11-25T00:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Eventos",
+    "Alumni Talks",
+    "Career Center",
+    "Edição Especial PhD"
+   ],
+   "topics": [],
+   "tech": false
+  },
+  {
+   "id": "5106a16e9989092c",
+   "title_held": "no title (sitemap)",
+   "url": "https://unicornfactorylisboa.com/thematic-programs/",
+   "title_pending": true,
+   "date": "2026-11-25T09:39:24.000Z",
+   "date_kind": "sitemap_lastmod",
+   "source": "unicornfactorylisboa.com",
+   "source_name": "Unicorn Factory Lisboa",
+   "source_type": "startup_hub",
+   "topics": [],
+   "tech": false
+  },
+  {
+   "id": "7927d5b29bd18c19",
+   "title_held": "no title (sitemap)",
+   "url": "https://unicornfactorylisboa.com/education/",
+   "title_pending": true,
+   "date": "2026-11-25T09:49:19.000Z",
+   "date_kind": "sitemap_lastmod",
+   "source": "unicornfactorylisboa.com",
+   "source_name": "Unicorn Factory Lisboa",
+   "source_type": "startup_hub",
+   "topics": [
+    "education"
+   ],
+   "tech": false
+  },
+  {
+   "id": "9f5ccb63f535031b",
+   "title_held": "no title (sitemap)",
+   "url": "https://unicornfactorylisboa.com/incubation/",
+   "title_pending": true,
+   "date": "2026-11-25T09:51:05.000Z",
+   "date_kind": "sitemap_lastmod",
+   "source": "unicornfactorylisboa.com",
+   "source_name": "Unicorn Factory Lisboa",
+   "source_type": "startup_hub",
+   "topics": [],
+   "tech": false
+  },
+  {
+   "id": "0491a4498f933128",
+   "title_held": "rights class C",
+   "date": "2026-11-25T10:00:19.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Campus e Comunidade",
+    "Notícias",
+    "European Ranking of Engineering Programs (EngiRank)"
+   ],
+   "topics": [],
+   "tech": false
+  },
+  {
+   "id": "7259f517eb528377",
+   "title_held": "rights class C",
+   "date": "2026-11-25T11:43:06.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Ciência e Tecnologia",
+    "Notícias",
+    "Empresas",
+    "Inovação Pedagógica",
+    "Mestrados (2.º Ciclo)",
+    "projetos Capstone",
+    "Transferência de Tecnologia"
+   ],
+   "topics": [
+    "tech",
+    "innovation",
+    "education",
+    "economy"
+   ],
+   "tech": true
+  },
+  {
+   "id": "b259b7920f98690e",
+   "title": "ULisboa é a universidade mais empreendedora do país pelo segundo ano consecutivo",
+   "url": "https://www.ulisboa.pt/noticia/ulisboa-e-universidade-mais-empreendedora-do-pais-pelo-segundo-ano-consecutivo",
+   "date": "2026-11-25T12:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "www.ulisboa.pt",
+   "source_name": "Universidade de Lisboa",
+   "source_type": "university",
+   "topics": [
+    "innovation"
+   ],
+   "tech": false
+  },
+  {
+   "id": "aa0f2238433b4016",
+   "title": "Faculdade de Medicina Dentária da ULisboa inaugura Cidade Digital",
+   "url": "https://www.ulisboa.pt/noticia/faculdade-de-medicina-dentaria-da-ulisboa-inaugura-cidade-digital",
+   "date": "2026-11-25T12:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "www.ulisboa.pt",
+   "source_name": "Universidade de Lisboa",
+   "source_type": "university",
+   "topics": [
+    "tech",
+    "health"
+   ],
+   "tech": true
+  },
+  {
+   "id": "7eab4db7b2b2a800",
+   "title": "CCDR LVT presente na Assembleia Geral da CRPM que debateu a segurança energética europeia",
+   "url": "https://www.ccdr-lvt.pt/2026/11/ccdr-lvt-presente-na-assembleia-geral-da-crpm-que-debateu-a-seguranca-energetica-europeia/",
+   "date": "2026-11-25T14:02:29.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "www.ccdr-lvt.pt",
+   "source_name": "CCDR LVT",
+   "source_type": "regional_body",
+   "categories": [
+    "News",
+    "Cooperação",
+    "Presidência LVT"
+   ],
+   "topics": [
+    "governance"
+   ],
+   "tech": false
+  },
+  {
+   "id": "57e64ef841fe46cd",
+   "title_held": "rights class C",
+   "date": "2026-11-25T15:23:23.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Campus e Comunidade",
+    "Notícias",
+    "Grupo de Lasers e Plasmas (GoLP)",
+    "Instituto de Plasmas e Fusão Nuclear (IPFN)",
+    "Programa ATHENS"
+   ],
+   "topics": [
+    "education"
+   ],
+   "tech": false
+  },
+  {
+   "id": "e71a8fa6e20f9847",
+   "title_held": "rights class C",
+   "date": "2026-11-25T15:40:23.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Campus e Comunidade",
+    "Notícias",
+    "JUNITEC - Júnior Empresas do Instituto Superior Técnico",
+    "Licenciatura em Engenharia Eletrotécnica e de Computadores"
+   ],
+   "topics": [
+    "tech",
+    "education",
+    "economy"
+   ],
+   "tech": true
+  },
+  {
+   "id": "c19d71a1ccde2497",
+   "title_held": "may name a person; held for review",
+   "url": "https://www.ccdr-lvt.pt/2026/11/ccdr-lvt-marca-presenca-na-reabertura-do-museu-nacional-de-arte-antiga/",
+   "date": "2026-11-25T17:05:10.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "www.ccdr-lvt.pt",
+   "source_name": "CCDR LVT",
+   "source_type": "regional_body",
+   "categories": [
+    "News"
+   ],
+   "topics": [
+    "culture",
+    "governance"
+   ],
+   "tech": false
+  },
+  {
+   "id": "bf64147d7d14bed8",
+   "title_held": "rights class C",
+   "date": "2026-11-26T00:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Eventos",
+    "Ciclo de Seminários em Políticas Públicas para a Energia",
+    "Departamento de Engenharia Eletrotécnica e de Computadores",
+    "“Revisitando o Trilema Energético: Dados e dogmas na nova fase da energia”"
+   ],
+   "topics": [
+    "tech",
+    "environment"
+   ],
+   "tech": true
+  },
+  {
+   "id": "d829f8f73b2ae92b",
+   "title_held": "rights class C",
+   "date": "2026-11-26T00:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Eventos"
+   ],
+   "topics": [
+    "health"
+   ],
+   "tech": false
+  },
+  {
+   "id": "8e520d33e444cf48",
+   "title_held": "rights class C",
+   "date": "2026-11-26T00:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Eventos",
+    "Centro para a Inovação em Território Urbanismo e Arquitetura (CiTUA)",
+    "Seminários mensais CiTUA",
+    "VitaC",
+    "“Metabolismo aeroportuário: um marco para integrar a descarbonização e a economia circular no planejamento ambiental dos aeroportos”"
+   ],
+   "topics": [
+    "innovation",
+    "environment",
+    "mobility",
+    "economy"
+   ],
+   "tech": false
+  },
+  {
+   "id": "a5f562775980d6ac",
+   "title_held": "rights class C",
+   "date": "2026-11-26T00:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Eventos",
+    "Associação do Pessoal do Instituto Superior Técnico (APIST)",
+    "Grupo de Cantares Tradicionais do Técnico",
+    "Magusto de São Martinho",
+    "Tuna Mista do Instituto Superior Técnico (TMIST)",
+    "Tuna Universitária do Instituto Superior Técnico (TUIST)"
+   ],
+   "topics": [],
+   "tech": false
+  },
+  {
+   "id": "7fa4baff59ac721d",
+   "title_held": "may name a person; held for review",
+   "url": "https://www.ulisboa.pt/noticia/estudante-do-tecnico-ulisboa-desenvolve-aplicacao-para-analise-de-jogos-de-futsal-em-tempo",
+   "date": "2026-11-26T12:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "www.ulisboa.pt",
+   "source_name": "Universidade de Lisboa",
+   "source_type": "university",
+   "topics": [
+    "education"
+   ],
+   "tech": false
+  },
+  {
+   "id": "4fe4db6e976a5358",
+   "title_held": "may name a person; held for review",
+   "url": "https://www.ulisboa.pt/noticia/premio-universidade-de-lisboa-atribuido-marcelo-rebelo-de-sousa",
+   "date": "2026-11-26T12:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "www.ulisboa.pt",
+   "source_name": "Universidade de Lisboa",
+   "source_type": "university",
+   "topics": [
+    "innovation"
+   ],
+   "tech": false
+  },
+  {
+   "id": "0037be83d1ac9d5f",
+   "title": "Sintra acolhe a 3.ª reunião da Comissão Consultiva do PROT LOVT",
+   "url": "https://www.ccdr-lvt.pt/2026/11/sintra-acolhe-a-3-a-reuniao-da-comissao-consultiva-do-prot-lovt/",
+   "date": "2026-11-26T12:07:17.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "www.ccdr-lvt.pt",
+   "source_name": "CCDR LVT",
+   "source_type": "regional_body",
+   "categories": [
+    "News",
+    "PROT LOVT",
+    "Presidência LVT"
+   ],
+   "topics": [],
+   "tech": false
+  },
+  {
+   "id": "31f97b7c8cc07749",
+   "title": "Universidade de Lisboa distinguida pela Fundação Carlos III",
+   "url": "https://www.ulisboa.pt/noticia/universidade-de-lisboa-distinguida-pela-fundacao-carlos-iii",
+   "date": "2026-11-27T12:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "www.ulisboa.pt",
+   "source_name": "Universidade de Lisboa",
+   "source_type": "university",
+   "topics": [],
+   "tech": false
+  },
+  {
+   "id": "ab442dcf21ef364b",
+   "title": "19 Escolas, 19 Ajudas: Campanha de Natal Solidária",
+   "url": "https://www.ulisboa.pt/noticia/19-escolas-19-ajudas-campanha-de-natal-solidaria",
+   "date": "2026-11-27T12:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "www.ulisboa.pt",
+   "source_name": "Universidade de Lisboa",
+   "source_type": "university",
+   "topics": [],
+   "tech": false
+  },
+  {
+   "id": "f32fb4cf4f593ccd",
+   "title_held": "rights class C",
+   "date": "2026-11-27T12:05:53.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "tecnico.ulisboa.pt",
+   "source_name": "Instituto Superior Técnico",
+   "source_type": "university",
+   "categories": [
+    "Campus e Comunidade",
+    "Notícias",
+    "Engenharia Física Tecnológica",
+    "Ensino Secundário",
+    "Escola Avançada de Física",
+    "Física",
+    "Instituto de Engenharia de Sistemas e Computadores – Microsistemas e Nanotecnologias (INESC MN)",
+    "Náboj",
+    "Náboj Física",
+    "Programa Atlas"
+   ],
+   "topics": [
+    "tech",
+    "education"
+   ],
+   "tech": true
+  },
+  {
+   "id": "6aaf4757fade63d4",
+   "title": "Alumnights ULisboa reúne comunidade da Faculdade de Medicina no Pavilhão de Portugal",
+   "url": "https://www.ulisboa.pt/noticia/alumnights-ulisboa-reune-comunidade-da-faculdade-de-medicina-no-pavilhao-de-portugal",
+   "date": "2026-11-29T12:00:00.000Z",
+   "date_kind": "feed_pubdate",
+   "source": "www.ulisboa.pt",
+   "source_name": "Universidade de Lisboa",
+   "source_type": "university",
+   "topics": [
+    "health"
+   ],
+   "tech": false
+  }
+ ]
+}

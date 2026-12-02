@@ -17,10 +17,16 @@ towns=[]
 for t,i in IDX['towns'].items():
     nm,x,y=pos[SLUG[t]]
     nr=[s for s in NR if s['town']==t]
-    towns.append(dict(id=t,name=nm,x=x,y=y,region=i['region'],sources=i['sources'],usable=i['usable'],items=i['items'],tech=i['tech'],companies=i['companies'],techco=i['tech_companies'],nr=len(nr),
+    towns.append(dict(id=t,name=nm,x=x,y=y,region=i['region'],sources=i['sources'],usable=i['usable'],items=i['items'],tech=i['tech'],companies=i['companies'],techco=i['tech_companies'],nr=i['sources']-i['usable'],
         wk={w:IDX['weeks'][w].get(t,{'count':0,'tech':0}) for w in WEEKS}))
 others=[dict(x=x,y=y,name=n) for k,(n,x,y) in pos.items() if k not in SLUG.values()]
 STAT={'no_feed':'no feed','unreachable':'unreachable','blocked':'blocked','sitemap_only':'sitemap only','usable_feed':'usable feed','sitemap_dates_unusable':'sitemap dates unusable','feed_empty':'feed empty'}
+HEAVY={}
+for t,w in [('porto','2026-W48'),('lisboa','2026-W48'),('faro','2026-W49')]:
+    its=json.load(open(f'{out}/data/it-{t}-{w}.json'))['items']; c={}
+    for x in its: c[x['source_type']]=c.get(x['source_type'],0)+1
+    if its and max(c.values())/len(its)>=.8: HEAVY[t]=max(c,key=c.get)
+for t in towns: t['heavy']=HEAVY.get(t['id'])
 DATA=json.dumps(dict(towns=towns,others=others,weeks=WEEKS,last10=last10))
 CSS=open(f'{out}/style.css').read() if False else None
 CSS='''*{box-sizing:border-box}:root{--bg:#f6f3ec;--ink:#121317;--ink3:#595c64;--rule:#9d9580;--hair:#d9d2c1;--panel:#fffdf8;--g:#006600;--lead:#0b3d17;--amber:#8a5200;--tint:#e9efe6;--es:#e3ddcd;--pt:#f0ece0}
@@ -48,8 +54,8 @@ document.querySelectorAll('.bar button').forEach((b,i)=>{const mx=Math.max(...WK
 document.querySelectorAll('.year button').forEach((b,i)=>{b.classList.toggle('on',D.weeks[i]==w)});
 const e=document.getElementById('wtot');if(e)e.textContent=w.replace('-',' ')+(w==D.weeks[D.weeks.length-1]?' (in progress)':'')+': '+tot(w)+' items, '+T.reduce((a,t)=>a+tch(t,w),0)+' tagged tech';
 const R={};T.forEach(t=>R[t.region]=(R[t.region]||0)+cnt(t,w));const m=Math.max(...Object.values(R),1);const rg=document.getElementById('reg');if(rg)rg.innerHTML=Object.entries(R).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div><span>${k}</span><i style="width:${v/m*100}%%"></i><span>${v}</span></div>`).join('');
-const tp=document.getElementById('top');if(tp)tp.innerHTML=[...T].sort((a,b)=>cnt(b,w)-cnt(a,w)).map(t=>{const mx=Math.max(1,...WK.map(x=>cnt(t,x)));return `<a class="row" href="${t.id=='porto'||t.id=='faro'?'area-'+t.id+'.html':'#'}"><b>${t.name}</b><span class="spark">${WK.map(x=>`<i style="height:${cnt(t,x)/mx*100}%%"></i>`).join('')}</span><span class="mono">${cnt(t,w)} ${cnt(t,w)==1?'item':'items'} · ${tch(t,w)} tech</span></a>`}).join('');
-const sh=document.getElementById('sheet');if(sh){if(!sel)sh.innerHTML='<span class="mono">Tap a town. Bubble area is items that week, the ring the share tagged tech, an amber dot a source we could not use. Dotted rings are places with stories but no weekly data yet.</span>';else{const t=T.find(x=>x.id==sel);sh.innerHTML=`<b>${t.name}</b> <span class="mono">${w.replace('-',' ')}</span><div class="mono">${cnt(t,w)} ${cnt(t,w)==1?'item':'items'} · ${tch(t,w)} tagged tech · ${t.usable} of ${t.sources} sources usable${t.nr?' · '+t.nr+' not usable':''}</div><div class="chips"><a class="chip" href="${t.id=='porto'||t.id=='faro'?'area-'+t.id+'.html':'#'}">Open ${t.name} →</a></div>`}}}
+const tp=document.getElementById('top');if(tp)tp.innerHTML=[...T].sort((a,b)=>cnt(b,w)-cnt(a,w)).map(t=>{const mx=Math.max(1,...WK.map(x=>cnt(t,x)));return `<a class="row" href="${['porto','faro','lisboa'].includes(t.id)?'area-'+t.id+'.html':'#'}"><b>${t.name}</b><span class="spark">${WK.map(x=>`<i style="height:${cnt(t,x)/mx*100}%%"></i>`).join('')}</span><span class="mono">${cnt(t,w)} ${cnt(t,w)==1?'item':'items'} · ${tch(t,w)} tech</span></a>`}).join('');
+const sh=document.getElementById('sheet');if(sh){if(!sel)sh.innerHTML='<span class="mono">Tap a town. Bubble area is items that week, the ring the share tagged tech, an amber dot a source we could not use. Dotted rings are places not yet covered.</span>';else{const t=T.find(x=>x.id==sel);sh.innerHTML=`<b>${t.name}</b> <span class="mono">${w.replace('-',' ')}</span><div class="mono">${cnt(t,w)} ${cnt(t,w)==1?'item':'items'} · ${tch(t,w)} tagged tech · ${t.usable} of ${t.sources} sources usable${t.nr?' · '+t.nr+' not usable':''}</div>${t.heavy?`<div class="mono">${t.heavy[0].toUpperCase()+t.heavy.slice(1).replace('_',' ')}-heavy: mostly one kind of source, not ${t.name}'s whole output.</div>`:''}<div class="chips"><a class="chip" href="${['porto','faro','lisboa'].includes(t.id)?'area-'+t.id+'.html':'#'}">Open ${t.name} →</a></div>`}}}
 document.querySelectorAll('.bar button').forEach((b,i)=>b.onclick=()=>{wk=i;draw()});
 document.querySelectorAll('.year button').forEach((b,i)=>b.onclick=()=>{const j=WK.indexOf(D.weeks[i]);if(j>=0){wk=j}else{WK.push(D.weeks[i]);wk=WK.length-1;WK.shift();wk=WK.length-1}draw()});
 document.querySelectorAll('.pl[data-t]').forEach(g=>{const f=()=>{sel=g.dataset.t;draw()};g.onclick=f;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}});
@@ -62,7 +68,7 @@ ZOOM='<div class="chips"><button class="chip zb on" type="button">Whole of Portu
 BAR='<div class="bar" role="group" aria-label="Choose a week">'+''.join(f'<button aria-label="{w}"><i></i><span></span></button>' for w in last10)+'</div>'
 mx=max(sum(v['count'] for v in IDX['weeks'][w].values()) for w in WEEKS)
 YEAR='<div class="year" role="group" aria-label="All weeks of 2026">'+''.join(f'<button aria-label="{w}" title="{w}: {sum(v["count"] for v in IDX["weeks"][w].values())} items"><i style="height:{max(2,sum(v["count"] for v in IDX["weeks"][w].values())/mx*100)}%"><b style="display:block;height:{(sum(v["tech"] for v in IDX["weeks"][w].values())/max(1,sum(v["count"] for v in IDX["weeks"][w].values())))*100}%"></b></i></button>' for w in WEEKS)+'</div><p class="mono">Weeks 1 to 49 of 2026, items per week (the darker part is tagged tech). The tall bars in weeks 32 to 34 are Porto; the Editor can say what they are.</p>'
-NOTE='<div class="ex"><b>Real counts, no item text.</b> Every number is from the Editor\'s public index (2 Dec 2026, PrompTugal__Agent__Editor 6981c10): items we could source, by town and ISO week. Titles and links are withheld until Dinis and cl-6.rights decide, so rows show source and date only. Uneven on purpose: Porto dominates, several towns are near zero.</div>'
+NOTE='<div class="ex"><b>Real counts and rows, on the Editor\'s rules.</b> Numbers are from the Editor\'s public index (2 Dec 2026, PrompTugal__Agent__Editor f1d3c08). A row shows a title and link only where cl-6.rights allows it (classes A and B, c91d80b); a class C source shows its name, date and topics and links to its news listing page; every other item is counted, not listed. Uneven on purpose: Porto is council-heavy, several towns are near zero.</div>'
 tot_nr=len(NR); st={}
 for s in NR: st[s['status']]=st.get(s['status'],0)+1
 TRIED=f'<h2>What we tried and could not read <span>{tot_nr} sources</span></h2><div class="blk"><b>{tot_nr} sources we could not use in the first pass</b><div class="mono">'+' · '.join(f'{n} {STAT.get(k,k)}' for k,n in sorted(st.items(),key=lambda a:-a[1]))+'</div><div class="chips"><a class="chip" href="not-reachable.html">See each one →</a></div></div>'
@@ -71,16 +77,46 @@ lead='<div class="lead"><div class="mono" style="color:#cfd9cf">EUROPE · 29 Nov
 today='<h2>Today <span>signed stories, each once</span></h2>'+''.join(f'<div class="s"><a href="#">{esc(t)}</a><div class="mono">{d} · signed</div></div>' for t,d in [("AWS interruption and an AI tool: what is reported and denied","1 Dec"),("Portugal's tech investment is set to enter Europe's top ten","26 Nov"),("Porto's Smartex names Tony Fadell chair and launches fabric checks","26 Nov")])
 def page(n,b,js=True): open(f'{out}/{n}.html','w').write(f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{n}</title><style>{CSS}</style></head><body><div class="w">{b}</div>{"<script>"+JS+"</script>" if js else ""}</body></html>')
 page('variant-1-map-first',mast+lead+'<h2>Where the news is <span id="wtot"></span></h2>'+NOTE+'<div class="cols"><div>'+mapsvg()+ZOOM+'<div class="sheet" id="sheet"></div></div><div><h2 style="margin-top:0">Weeks <span class="mono">last ten; move the map</span></h2>'+BAR+'<h2>By region</h2><div class="reg" id="reg"></div><h2>Towns this week</h2><div id="top"></div>'+TRIED+'</div></div>'+today)
-page('variant-2-timeline-first',mast+'<h2>This year, by week <span id="wtot"></span></h2>'+NOTE+YEAR+BAR+'<div class="reg" id="reg"></div>'+lead+'<div class="cols"><div><h2>The map</h2>'+mapsvg()+ZOOM+'<div class="sheet" id="sheet"></div></div><div><h2>Towns this week</h2><div id="top"></div>'+TRIED+today+'</div></div>')
-# area pages from real items.json and sources.json
+#page('variant-2-timeline-first',mast+'<h2>This year, by week <span id="wtot"></span></h2>'+NOTE+YEAR+BAR+'<div class="reg" id="reg"></div>'+lead+'<div class="cols"><div><h2>The map</h2>'+mapsvg()+ZOOM+'<div class="sheet" id="sheet"></div></div><div><h2>Towns this week</h2><div id="top"></div>'+TRIED+today+'</div></div>')
+# area pages from real items.json and sources.json: four row kinds (cl-6.rights c91d80b, the Editor's call)
+def kind(x):
+    if x.get('title') and x.get('url'): return 'titled'
+    if x.get('title_held')=='rights class C' or (not x.get('url') and x.get('title_held')): return 'classc'
+    if 'person' in str(x.get('title_held')): return 'held'
+    return 'untitled'
 def area(t,wkid):
     it=json.load(open(f'{out}/data/it-{t}-{wkid}.json')); sr=json.load(open(f'{out}/data/src-{t}.json'))
-    ti=IDX['towns'][t]; nm=pos[SLUG[t]][0]
-    rows=''.join(f'<div class="s"><span class="held">title withheld</span>{"<span class=tag>tech</span>" if x["tech"] else ""}<div class="mono">{esc(x["source_name"])} · {esc(x["source_type"])} · {x["date"][:10]} ({esc(x["date_kind"].replace("_"," "))}){" · "+", ".join(x["topics"]) if x["topics"] else ""}</div></div>' for x in it['items'][:8])
-    more=f'<p class="mono">Showing 8 of {it["count"]}; the rest follow the same shape.</p>' if it['count']>8 else ''
+    ti=IDX['towns'][t]; nm=pos[SLUG[t]][0]; its=it['items']
+    home={s['name']:s['home'] for s in sr['sources']}
+    groups={'titled':[],'classc':[],'held':[],'untitled':[]}
+    for x in its: groups[kind(x)].append(x)
+    def meta(x): return f'{esc(x["source_name"])} · {x["date"][:10]}'+(' · '+esc(', '.join((x.get('categories') or x.get('topics') or [])[:3])) if (x.get('categories') or x.get('topics')) else '')
+    rows=''
+    for x in groups['titled'][:6]: rows+=f'<div class="s"><a href="{esc(x["url"])}">{esc(x["title"])}</a>{"<span class=tag>tech</span>" if x["tech"] else ""}<div class="mono">{meta(x)} · read {esc((x.get("read_at") or x["date"])[:10])} · link to the source</div></div>'
+    for x in groups['classc'][:3]:
+        tp=', '.join(x.get('topics') or []) or 'no topic'
+        rows+=f'<div class="s"><a href="{esc(home.get(x["source_name"],"#"))}">{esc(x["source_name"].replace("Instituto Superior ",""))}, {x["date"][:10]}, {esc(tp)}</a><div class="mono">Link only: goes to the source\'s news listing page, not the item (rights class C)</div></div>'
+    shown=min(6,len(groups['titled']))+min(3,len(groups['classc']))
+    rest=[x for x in its]; import collections
+    cnt=collections.Counter(); 
+    for x in its: cnt[(x['source_name'])]+=1
+    left=len(its)-shown
+    more=''
+    if left>0:
+        bysrc=[]
+        for sname,n in cnt.most_common():
+            tp=collections.Counter(tt for x in its if x['source_name']==sname for tt in (x.get('topics') or ['no topic']))
+            bysrc.append(f'<li>{n} from {esc(sname)}: '+', '.join(f'{k} {v}' for k,v in tp.most_common(4))+'</li>')
+        more=f'<h2>The other {left} this week <span>counts, not rows</span></h2><ul style="margin:0;padding-left:18px" class="mono">'+''.join(bysrc)+'</ul>'
+    tc={}
+    for x in its: tc[x['source_type']]=tc.get(x['source_type'],0)+1
+    heavy=''
+    if its and max(tc.values())/len(its)>=.8:
+        k=max(tc,key=tc.get); heavy=f'<div class="ex"><b>{esc(k.replace("_"," ").capitalize())}-heavy.</b> {tc[k]} of this week\'s {len(its)} items come from one kind of source ({esc(k)}). This is that source\'s output, not {nm}\'s whole.</div>'
     srcs=''.join(f'<div class="blk {"ok" if s["status"]=="usable_feed" else ""}"><b>{esc(s["name"])}</b> <span class="tag" style="border-color:var(--amber);color:var(--amber)">{esc(STAT.get(s["status"],s["status"]))}</span><div class="mono">{esc(s.get("reason") or ("read through "+str(s.get("method") or "its feed")))}</div></div>' for s in sr['sources'])
-    page(f'area-{t}',mast+f'<p class="mono"><a href="variant-1-map-first.html">← Back to the map</a></p><h2 style="margin-top:6px">{nm} <span>{esc(ti["region"])}</span></h2>'+NOTE+f'<p class="mono">Week {wkid.replace("-"," ")}</p><div class="nums"><div><b>{it["count"]}</b>items</div><div><b>{it["tech"]}</b>tagged tech</div><div><b>{ti["usable"]} of {ti["sources"]}</b>sources usable</div><div><b>{ti["companies"]}</b>companies mapped</div></div><h2>Items this week <span>source and date read; title withheld</span></h2>{rows}{more}<h2>Sources, and what we tried <span>{ti["sources"]} tried</span></h2>{srcs}<h2>The year here</h2><p class="mono">{ti["items"]} items over {ti["weeks_with_items"]} weeks with items in 2026; {ti["tech"]} tagged tech.</p>',js=False)
-area('porto','2026-W48'); area('faro','2026-W49')
+    ys=''.join(f'<i style="flex:0 0 11px;display:inline-block;height:{max(2,IDX["weeks"][w].get(t,{"count":0})["count"]/max(1,max(IDX["weeks"][x].get(t,{"count":0})["count"] for x in WEEKS))*60)}px;background:color-mix(in srgb,var(--g) 55%,transparent);margin-right:1px;vertical-align:bottom"></i>' for w in WEEKS)
+    page(f'area-{t}',mast+f'<p class="mono"><a href="variant-1-map-first.html">← Back to the map</a></p><h2 style="margin-top:6px">{nm} <span>{esc(ti["region"])}</span></h2>'+NOTE+f'<p class="mono">Week {wkid.replace("-"," ")}</p><div class="nums"><div><b>{it["count"]}</b>items</div><div><b>{it["tech"]}</b>tagged tech</div><div><b>{ti["usable"]} of {ti["sources"]}</b>sources usable</div><div><b>{ti["companies"]}</b>companies mapped</div></div>{heavy}<h2>This week <span>what has titles first</span></h2>{rows or "<p class=mono>Nothing with a title or a link this week.</p>"}{more}<h2>The year here <span>{ti["items"]} items, {ti["weeks_with_items"]} weeks</span></h2><div style="overflow-x:auto;white-space:nowrap;height:70px;display:flex;align-items:flex-end">{ys}</div><p class="mono">Items per week, weeks 1 to 49 of 2026.</p><h2>Sources, and what we tried <span>{ti["sources"]} tried</span></h2>{srcs}',js=False)
+area('lisboa','2026-W48'); area('porto','2026-W48'); area('faro','2026-W49')
 # the full not-reachable list
 byt={}
 for s in NR: byt.setdefault(s['town'],[]).append(s)
