@@ -13,7 +13,9 @@ WEEKS=[w for w in sorted(IDX['weeks']) if w<='2026-W49']; L=WEEKS[-10:]
 towns=[dict(id=t,name=pos[SLUG[t]][0],x=pos[SLUG[t]][1],y=pos[SLUG[t]][2],usable=i['usable'],sources=i['sources'],wk={w:IDX['weeks'][w].get(t,{'count':0,'tech':0}) for w in L}) for t,i in IDX['towns'].items()]
 NR={}
 for x in json.load(open(f'{out}/data/not-reachable.json'))['sources']:
-    a=NR.setdefault(x['town'],[0,0]); a[0 if x['status'] in('refused','blocked') else 1]+= (x['status']!='usable_feed')
+    a=NR.setdefault(x['town'],[0,0]); 
+    if x['status'] in('refused','blocked'): a[0]+=1
+    elif x['items_2026']==0: a[1]+=1
 for t in towns: t['refused'],t['noroute']=NR.get(t['id'],[0,0])
 DATA=json.dumps(dict(towns=towns,weeks=L,last=WEEKS[-1]))
 CSS='''*{box-sizing:border-box}:root{--bg:#f6f3ec;--ink:#121317;--ink3:#595c64;--rule:#9d9580;--hair:#d9d2c1;--panel:#fffdf8;--g:#006600;--amber:#8a5200}
