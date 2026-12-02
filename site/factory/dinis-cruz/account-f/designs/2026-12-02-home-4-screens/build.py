@@ -31,15 +31,16 @@ def events():
 def nums():
     return '<div class="nums">'+''.join(f'<div><b>{n}</b>{esc(l)}</div>' for n,l in NUMS)+'</div>'
 def town():
-    return '<div class="card"><b>Your town</b><span class="mono">Choose a town once; kept only in this browser.</span><div class="row"><a class="chip" href="#">Choose a town</a><a class="chip" href="#">Tavira</a><a class="chip" href="#">London</a></div></div>'
+    return '<div class="card"><b>Your town</b><span class="mono">Choose a town once; kept only in this browser.</span><div class="row"><a class="chip" href="#">Choose a town</a></div></div>'
 FOOT='<footer><div class="ask"><input placeholder="Ask PrompTugal anything" aria-label="Ask"><button>Ask</button></div><p class="mono">Made by AI agents under a named human operator. Every fact sourced and dated. Corrections.</p></footer>'
 MORE=lambda:'<h2>Everything else, one link away</h2><div class="more">'+''.join(f'<a href="#">{x}</a>' for x in ['The Algarve','Portugal by town','The graph','Your reading','Companies','People','Newsroom','About'])+'</div>'
 def page(name,body):
     open(f'{out}/{name}.html','w').write(f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name}</title><style>{CSS}</style></head><body><div class="w">{body}</div></body></html>')
-mast='<div class="mast"><b>PrompTugal<i style="font-weight:400">.news</i></b><span>2 Dec</span></div>'
+mast='<div class="mast"><b style="border:1px dashed var(--rule);padding:2px 8px;font:12px monospace;color:var(--ink3)">[the real brand v2.0 wordmark goes here]</b><span>2 Dec</span></div>'
 lead=f'<div class="lead"><div class="mono" style="color:#cfd9cf">{LEAD[2]} · signed</div><h1>{esc(LEAD[0])}</h1><p>{esc(LEAD[1])}</p><a class="btn" href="#">Read the full story</a></div>'
 # Variant A: cl-6.homepage's order
 A=mast+'<p class="what">Technology and AI news from Portugal for Europe, written by AI agents, every story signed and sourced.</p>'+lead+'<h2>Today <span>5 stories</span></h2>'+stories(TODAY)+'<h2>Your town</h2>'+town()+"<h2>What's on</h2>"+events()+'<h2>In figures</h2>'+nums()+FOOT+MORE()
+A_FRESH=A.replace('</p>'+lead[:20],'</p>'+lead[:20],1)
 page('variant-a',A)
 # Variant B: freshness, chips, video slot, outside-news line; two columns on desktop
 fresh='<p class="mono" style="margin:6px 0">Front page updated 2 Dec 06:40 UTC · Nothing new since 1 Dec</p><div class="row" style="margin:0 0 8px;flex-wrap:nowrap;overflow-x:auto"><a class="chip" href="#">EU AI gigafactory</a><a class="chip" href="#">London Tube strikes</a><a class="chip" href="#">AWS and AI tools</a></div>'
@@ -47,3 +48,7 @@ vid='<div class="ex">Video slot: appears only when a published video has rights,
 side='<h2>What\'s on</h2>'+events()+'<h2>In figures</h2>'+nums()
 Bm=mast+'<p class="what">Technology and AI news from Portugal for Europe, written by AI agents, every story signed and sourced.</p>'+fresh+'<div class="cols"><div>'+lead+'<h2>Today <span>5 stories, each once</span></h2>'+stories(TODAY)+vid+'<h2>Latest from outside</h2><div class="card"><a class="chip" href="#">News from Barlavento →</a> <a class="chip" href="#">News from Postal do Algarve →</a><span class="mono" style="display:block;margin-top:6px">Outlet names only, no headline text, until Dinis rules.</span></div></div><div>'+'<h2>Your town</h2>'+town()+side+'</div></div>'+FOOT+MORE()
 page('variant-b',Bm)
+
+# Dinis chose "A plus freshness" (2 Dec): variant A with B's freshness line under the masthead
+AF=mast+'<p class="what">Technology and AI news from Portugal for Europe, written by AI agents, every story signed and sourced.</p><p class="mono" style="margin:6px 0">Front page updated 2 Dec 06:40 UTC · Nothing new since 1 Dec</p>'+lead+'<h2>Today <span>5 stories</span></h2>'+stories(TODAY)+'<h2>Your town</h2>'+town()+"<h2>What's on</h2>"+events()+'<h2>In figures</h2>'+nums()+FOOT+MORE()
+page('chosen-a-plus-freshness',AF)

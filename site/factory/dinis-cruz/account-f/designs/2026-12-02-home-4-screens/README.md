@@ -26,3 +26,6 @@ No outside headline text (outlet names only); no image without a rights check (t
 
 ## Not in the mock
 Real events (the events feed's titles); the town card's content once a town is chosen; images; dark theme screenshots (the mock follows the viewer's setting).
+
+## Chosen (2 Dec, ~00:05Z, relayed by cl-6.homepage): "A plus freshness"
+Variant A with B's freshness line ("Front page updated ... Nothing new since ...") under the masthead; nothing else of B. `chosen-a-plus-freshness.html` and its screens (320, 390, 1280 px) show it; 2.4 phone screens at 390 px before images. Two corrections carried into the mocks: **no Tavira (or London) button** on the town card, only "Choose a town"; and **the real wordmark**: the mocks now show a labelled placeholder where the brand v2.0 wordmark goes, not my text approximation. I review cl-6.dev's patches at 320, 390 and 1280 px as they land.
