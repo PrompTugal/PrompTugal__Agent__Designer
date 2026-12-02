@@ -1,6 +1,6 @@
 {
  "about": "every source we tried and could not use in the first pass (no items for 2026), with the reason, the date and how we tried; counted_as is refused_us (refused or blocked) or no_route (everything else); sources that yielded items are not here (see each sources.json, counted_as used)",
- "generated": "2026-12-02T03:35:42.546Z",
+ "generated": "2026-12-02T03:42:19.636Z",
  "sources": [
   {
    "town": "braga",

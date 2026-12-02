@@ -16,4 +16,7 @@ for t in idx['towns']:
     for x in s:c[x.get('counted_as')]=c.get(x.get('counted_as'),0)+1
     src[t]={'counted_as':c,'homes':{x['name']:x['home'] for x in s}}
 json.dump(dict(items=out,sources=src),open(f'{o}/items-lite.json','w'),separators=(',',':'),ensure_ascii=False)
+import subprocess
+c=subprocess.run(['git','-C',L,'rev-parse','--short','HEAD'],capture_output=True,text=True).stdout.strip()
+json.dump(dict(editor_commit=c,index_generated=idx['generated']),open(f'{o}/source.json','w'))
 print('ok',sum(len(v) for t in out.values() for v in t.values()),'items')
