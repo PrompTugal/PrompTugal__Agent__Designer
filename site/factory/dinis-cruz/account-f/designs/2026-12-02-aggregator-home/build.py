@@ -105,17 +105,18 @@ def area(t,wkid):
     for x in groups['titled'][:6]: rows+=f'<div class="s"><a href="{esc(x["url"])}">{esc(x["title"])}</a>{"<span class=tag>tech</span>" if x["tech"] else ""}<div class="mono">{meta(x)} · read {esc((x.get("read_at") or x["date"])[:10])} · link to the source</div></div>'
     for x in groups['classc'][:3]:
         tp=', '.join(x.get('topics') or []) or 'no topic'
-        rows+=f'<div class="s"><a href="{esc(home.get(x["source_name"],"#"))}">{esc(x["source_name"].replace("Instituto Superior ",""))}, {x["date"][:10]}, {esc(tp)}</a><div class="mono">Link only: goes to the source\'s news listing page, not the item (rights class C)</div></div>'
+        rows+=f'<div class="s"><a href="{esc(home.get(x["source_name"],"#"))}">{esc(x["source_name"])}, {x["date"][:10]}, {esc(tp)}</a><div class="mono">Link only: goes to the source\'s news listing page, not the item (rights class C)</div></div>'
     shown=min(6,len(groups['titled']))+min(3,len(groups['classc']))
-    rest=[x for x in its]; import collections
-    cnt=collections.Counter(); 
-    for x in its: cnt[(x['source_name'])]+=1
-    left=len(its)-shown
+    import collections
+    shown_ids={id(x) for x in groups['titled'][:6]}|{id(x) for x in groups['classc'][:3]}
+    rest=[x for x in its if id(x) not in shown_ids]
+    cnt=collections.Counter(x['source_name'] for x in rest)
+    left=len(rest)
     more=''
     if left>0:
         bysrc=[]
         for sname,n in cnt.most_common():
-            tp=collections.Counter(tt for x in its if x['source_name']==sname for tt in (x.get('topics') or ['no topic']))
+            tp=collections.Counter(tt for x in rest if x['source_name']==sname for tt in (x.get('topics') or ['no topic']))
             bysrc.append(f'<li>{n} from {esc(sname)}: '+', '.join(f'{k} {v}' for k,v in tp.most_common(4))+'</li>')
         more=f'<h2>The other {left} this week <span>counts, not rows</span></h2><ul style="margin:0;padding-left:18px" class="mono">'+''.join(bysrc)+'</ul>'
     tc={}
@@ -125,7 +126,7 @@ def area(t,wkid):
         k=max(tc,key=tc.get); heavy=f'<div class="ex"><b>{esc(k.replace("_"," ").capitalize())}-heavy.</b> {tc[k]} of this week\'s {len(its)} items come from one kind of source ({esc(k)}). This is that source\'s output, not {nm}\'s whole.</div>'
     srcs=''.join(f'<div class="blk {"ok" if s["status"]=="usable_feed" else ""}"><b>{esc(s["name"])}</b> <span class="tag" style="border-color:var(--amber);color:var(--amber)">{esc(STAT.get(s["status"],s["status"]))}</span><div class="mono">{esc(s.get("reason") or ("read through "+str(s.get("method") or "its feed")))}</div></div>' for s in sr['sources'])
     ys=''.join(f'<i style="flex:0 0 11px;display:inline-block;height:{max(2,IDX["weeks"][w].get(t,{"count":0})["count"]/max(1,max(IDX["weeks"][x].get(t,{"count":0})["count"] for x in WEEKS))*60)}px;background:color-mix(in srgb,var(--g) 55%,transparent);margin-right:1px;vertical-align:bottom"></i>' for w in WEEKS)
-    page(f'area-{t}',mast+f'<p class="mono"><a href="variant-1-map-first.html">← Back to the map</a></p><h2 style="margin-top:6px">{nm} <span>{esc(ti["region"])}</span></h2>'+NOTE+f'<p class="mono">Week {wkid.replace("-"," ")}</p><div class="nums"><div><b>{it["count"]}</b>items</div><div><b>{it["tech"]}</b>tech (keyword tag)</div><div><b>{ti["usable"]} of {ti["sources"]}</b>sources usable</div><div><b>{ti["companies"]}</b>companies mapped</div></div>{heavy}<h2>This week <span>what has titles first</span></h2>{rows or "<p class=mono>Nothing with a title or a link this week.</p>"}{more}<h2>The year here <span>{ti["items"]} items, {ti["weeks_with_items"]} weeks</span></h2><div style="overflow-x:auto;white-space:nowrap;height:70px;display:flex;align-items:flex-end">{ys}</div><p class="mono">Items per week, weeks 1 to 49 of 2026.</p><h2>Sources, and what we tried <span>{ti["sources"]} tried</span></h2>{srcs}',js=False)
+    page(f'area-{t}',mast+f'<p class="mono"><a href="variant-1-map-first.html">← Back to the map</a></p><h2 style="margin-top:6px">{nm} <span>{esc(ti["region"])}</span></h2>'+NOTE+f'<p class="mono">Week {wkid.replace("-"," ")}</p><div class="nums"><div><b>{it["count"]}</b>items</div><div><b>{it["tech"]}</b>tech (keyword tag)</div><div><b>{ti["usable"]} of {ti["sources"]}</b>sources usable</div><div><b>{ti["companies"]}</b>companies mapped</div></div>{heavy}<h2>This week <span>what has titles first</span></h2>{rows or "<p class=mono>Nothing with a title or a link this week.</p>"}{more}<h2>The year here <span>{ti["items"]} items, {sum(1 for w in WEEKS if IDX['weeks'][w].get(t,{'count':0})['count']>0)} of {len(WEEKS)} weeks so far</span></h2><div style="overflow-x:auto;white-space:nowrap;height:70px;display:flex;align-items:flex-end">{ys}</div><p class="mono">Items per week, weeks 1 to 49 of 2026.</p><h2>Sources, and what we tried <span>{ti["sources"]} tried</span></h2>{srcs}',js=False)
 area('lisboa','2026-W48'); area('porto','2026-W48'); area('faro','2026-W49')
 # the full not-reachable list
 byt={}

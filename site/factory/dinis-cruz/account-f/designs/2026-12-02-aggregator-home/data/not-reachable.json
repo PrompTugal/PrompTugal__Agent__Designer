@@ -1,6 +1,6 @@
 {
  "about": "every source we tried and could not use in the first pass, with the reason, the date and how we tried; the record that we tried",
- "generated": "2026-12-02T03:15:24.450Z",
+ "generated": "2026-12-02T03:16:46.615Z",
  "sources": [
   {
    "town": "braga",
@@ -9,7 +9,7 @@
    "type": "university",
    "home": "https://www.uminho.pt/",
    "host": "www.uminho.pt",
-   "status": "no_feed",
+   "status": "refused",
    "reason": "home page read; no RSS or Atom feed found, no sitemap in robots.txt",
    "method": null,
    "feeds": [],
@@ -19,7 +19,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "D (connection reset: a refusal; not worked round); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:48:22.188Z"
   },
@@ -63,7 +63,7 @@
      "google-extended"
     ]
    },
-   "terms": "not ruled yet",
+   "terms": "D (robots.txt bars Claude and Anthropic agents); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:22.745Z"
   },
@@ -84,7 +84,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:31.196Z"
   },
@@ -105,7 +105,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "C (link only; terms bar commercial reproduction); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:28.682Z"
   },
@@ -174,7 +174,7 @@
      "chathivecrawler"
     ]
    },
-   "terms": "not ruled yet",
+   "terms": "D (blocked; not worked round); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:24.298Z"
   },
@@ -249,7 +249,7 @@
      "chathivecrawler"
     ]
    },
-   "terms": "D (robots.txt disallows ClaudeBot, anthropic-ai, Claude-Web; do not use what was read); cl-6.rights, PrompTugal__Agent__Rights c91d80b, register/lets-batch-1.md (2 Dec 2026; not legal advice)",
+   "terms": "D (robots.txt disallows ClaudeBot, anthropic-ai, Claude-Web; do not use what was read); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:30.836Z"
   },
@@ -282,7 +282,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:39.388Z"
   },
@@ -305,7 +305,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "B; cl-6.rights, PrompTugal__Agent__Rights c91d80b, register/lets-batch-1.md (2 Dec 2026; not legal advice)",
+   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:30.951Z"
   },
@@ -328,7 +328,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:37.194Z"
   },
@@ -352,7 +352,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "B; cl-6.rights, PrompTugal__Agent__Rights c91d80b, register/lets-batch-1.md (2 Dec 2026; not legal advice)",
+   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 2157,
    "probed_at": "2026-12-02T02:43:30.172Z"
   },
@@ -373,7 +373,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:48.664Z"
   },
@@ -394,7 +394,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:07.323Z"
   },
@@ -415,7 +415,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "fault (incomplete TLS chain): retry later with the honest agent, never ignoring the TLS error; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:53:46.624Z"
   },
@@ -438,7 +438,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:00.137Z"
   },
@@ -461,7 +461,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:42:57.843Z"
   },
@@ -482,7 +482,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:07.200Z"
   },
@@ -503,7 +503,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "B+ (journalistic use with \"Source: pci.pt\"); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:06.259Z"
   },
@@ -524,7 +524,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "fault (server error): retry later; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:48:21.941Z"
   },
@@ -535,7 +535,7 @@
    "type": "university",
    "home": "https://www.uc.pt/",
    "host": "www.uc.pt",
-   "status": "blocked",
+   "status": "refused",
    "reason": "HTTP 403 to our requests",
    "method": null,
    "feeds": [],
@@ -545,7 +545,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "D (blocked; not worked round); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:11.233Z"
   },
@@ -572,7 +572,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:20.514Z"
   },
@@ -583,7 +583,7 @@
    "type": "council",
    "home": "https://www.cm-coimbra.pt/",
    "host": "www.cm-coimbra.pt",
-   "status": "blocked",
+   "status": "refused",
    "reason": "HTTP 403 to our requests",
    "method": null,
    "feeds": [],
@@ -593,7 +593,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "D (blocked; not worked round); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:18.179Z"
   },
@@ -604,7 +604,7 @@
    "type": "regional_body",
    "home": "https://www.ccdrc.pt/",
    "host": "www.ccdrc.pt",
-   "status": "blocked",
+   "status": "refused",
    "reason": "bot challenge page",
    "method": null,
    "feeds": [],
@@ -614,7 +614,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "D (blocked; not worked round); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:44:23.097Z"
   },
@@ -635,7 +635,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:40.329Z"
   },
@@ -659,7 +659,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "not ruled yet",
+   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:47.287Z"
   },
@@ -695,7 +695,7 @@
      "ahrefsbot"
     ]
    },
-   "terms": "not ruled yet",
+   "terms": "D (robots.txt bars Anthropic agents); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:53.915Z"
   },
@@ -844,7 +844,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "B; cl-6.rights, PrompTugal__Agent__Rights c91d80b, register/lets-batch-1.md (2 Dec 2026; not legal advice)",
+   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 12,
    "probed_at": "2026-12-02T02:44:20.995Z"
   },
@@ -898,7 +898,7 @@
      "citibotsitecrawler"
     ]
    },
-   "terms": "not ruled yet",
+   "terms": "D (robots.txt bars Claude and Anthropic agents); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:44:25.313Z"
   },

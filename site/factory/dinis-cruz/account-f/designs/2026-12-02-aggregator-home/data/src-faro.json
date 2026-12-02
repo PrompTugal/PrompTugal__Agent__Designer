@@ -33,7 +33,7 @@
      "ahrefsbot"
     ]
    },
-   "terms": "not ruled yet",
+   "terms": "D (robots.txt bars Anthropic agents); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 0,
    "probed_at": "2026-12-02T02:43:53.915Z"
   },
@@ -73,7 +73,7 @@
     "disallows_all": false,
     "blocks_all_for": []
    },
-   "terms": "B; cl-6.rights, PrompTugal__Agent__Rights c91d80b, register/lets-batch-1.md (2 Dec 2026; not legal advice)",
+   "terms": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
    "items_2026": 10,
    "probed_at": "2026-12-02T02:43:51.638Z"
   },
