@@ -11,6 +11,10 @@ pos={}
 for m in re.finditer(r'<a href="([^"]+)/index.html"><title>([^:<]+):[^<]*</title><circle class="\w+" cx="([\d.\-]+)" cy="([\d.\-]+)"',svg): pos[m.group(1)]=(m.group(2),float(m.group(3)),float(m.group(4)))
 WEEKS=[w for w in sorted(IDX['weeks']) if w<='2026-W49']; L=WEEKS[-10:]
 towns=[dict(id=t,name=pos[SLUG[t]][0],x=pos[SLUG[t]][1],y=pos[SLUG[t]][2],usable=i['usable'],sources=i['sources'],wk={w:IDX['weeks'][w].get(t,{'count':0,'tech':0}) for w in L}) for t,i in IDX['towns'].items()]
+NR={}
+for x in json.load(open(f'{out}/data/not-reachable.json'))['sources']:
+    a=NR.setdefault(x['town'],[0,0]); a[0 if x['status'] in('refused','blocked') else 1]+= (x['status']!='usable_feed')
+for t in towns: t['refused'],t['noroute']=NR.get(t['id'],[0,0])
 DATA=json.dumps(dict(towns=towns,weeks=L,last=WEEKS[-1]))
 CSS='''*{box-sizing:border-box}:root{--bg:#f6f3ec;--ink:#121317;--ink3:#595c64;--rule:#9d9580;--hair:#d9d2c1;--panel:#fffdf8;--g:#006600;--amber:#8a5200}
 @media(prefers-color-scheme:dark){:root{--bg:#14161a;--ink:#f1eee6;--ink3:#a9aab0;--rule:#6b6a63;--hair:#2c2e33;--panel:#1c1f24;--g:#4fb36a;--amber:#e0a04a}}
@@ -44,19 +48,22 @@ function ui(){const mx=Math.max(...W.map(tot));document.querySelectorAll('.bar b
  const w=W[wk],last=wk==W.length-1;document.getElementById('wtot').textContent=w.replace('-',' ')+(last?' (in progress)':'')+': '+tot(w)+' items';
  document.querySelectorAll('.chip[data-f]').forEach(c=>c.classList.toggle('on',(c.dataset.f=='1')==fresh));
  const ranked=[...T].sort((a,b)=>cnt(b,w)-cnt(a,w));const top=ranked.filter(t=>cnt(t,w)>0).slice(0,3).map(t=>t.name+' '+cnt(t,w)).join(', ');
- const near=T.filter(t=>W.reduce((a,x)=>a+cnt(t,x),0)<20).map(t=>t.name+' ('+t.usable+' of '+t.sources+' sources usable)').join('; ');
+ const near=T.filter(t=>W.reduce((a,x)=>a+cnt(t,x),0)<20).map(t=>t.name+' ('+t.usable+' of '+t.sources+' sources usable; '+t.refused+' refused us, '+t.noroute+' no route)').join('; ');
  document.getElementById('read').innerHTML='<b>This week, most: '+top+'.</b> <span class="mono">Items are what the town\\'s institutions published, counted, not read.</span>';
  document.getElementById('near').innerHTML='<b>Near empty over these ten weeks (fewer than 20 items):</b> '+near+'.<div class="mono">Said plainly: it is where we could not read the institutions, not where nothing happens.</div>';
  if(reduce)frame(performance.now())}
 document.querySelectorAll('.bar button').forEach((b,i)=>b.onclick=()=>{wk=i;ui()});document.querySelectorAll('.chip[data-f]').forEach(c=>c.onclick=()=>{fresh=c.dataset.f=='1';if(fresh)wk=W.length-1;ui()});
 window.addEventListener('resize',()=>{if(reduce)frame(performance.now())});ui();requestAnimationFrame(frame);''' % (DATA,json.dumps(pt))
-mast='<div class="mast"><span class="wm">[the real brand v2.0 wordmark]</span><span class="mono">2 Dec</span></div><p class="mono" style="margin:6px 0">Front page updated 2 Dec 06:40 UTC · Nothing new since 1 Dec</p>'
+mast='<div class="mast"><span class="wm">[the real brand v2.0 wordmark]</span><span class="mono">2 Dec</span></div><p class="mono" style="margin:6px 0">Front page updated [build time placeholder] · Data: Editor index of 2 Dec 03:16 UTC</p>'
 BAR='<div class="bar" role="group" aria-label="Choose a week">'+''.join(f'<button aria-label="{w}"><i></i><span></span></button>' for w in L)+'</div>'
 FRESH='<div class="chips" role="group" aria-label="View"><button class="chip on" data-f="0" type="button">Pick a week</button><button class="chip" data-f="1" type="button">Fresh this week</button></div>'
+LEG='<div class="ex"><b>Reading the map.</b> Ring radius is the week (newest outermost), never the amount; thickness is that week\'s item count. Dots: one per item. Counts are what institutions published, not what happened.</div>'
+UP='<h2>Coming up <span class="mono">next week</span></h2><div class="ex">Placeholder, no real events yet: each line will be source, date and topics (mostly Técnico events, class C), linking to Técnico\'s own events listing, not the item.</div><div class="near"><span class="mono">Fresh this week shows the week in progress, with a small "new since the last run" count once the Editor\'s index carries it.</span></div>'
 VID='<h2>Video <span class="mono">a place for the showreel</span></h2><div class="video"><div class="poster"><div class="play">▶</div><div class="lab">Synthetic presenters · voice made by AI</div></div><div class="t"><b>PrompTugal.news showreel</b><div class="mono">85.7 s · 17 scenes · plays in the Studio\'s own player, never YouTube. Poster only until the video is cleared (rights, captions, transcript); the newsreels follow it as a row of past videos.</div></div></div><div class="ex">Placeholder: no media is loaded here. The title and length are those of the live draft.</div>'
 NOTE='<div class="ex"><b>Real weekly counts, no item text.</b> Every figure comes from the Editor\'s public index (f1d3c08 to 8fa9577): items by town and ISO week, last ten weeks. One dot or ring is a count, not an item you can open. The week in progress is marked.</div>'
 def page(n,mode,tech,note):
-    body=mast+f'<h2>What local institutions published <span id="wtot"></span></h2>'+NOTE+f'<div class="ex"><b>Technique borrowed from the showreel:</b> {tech}</div><div class="cols"><div><canvas id="cv" class="cv" role="img" aria-label="Map of Portugal: {note}"></canvas></div><div>{FRESH}{BAR}<p id="read"></p><div class="near" id="near"></div>{VID}</div></div>'
+    LEG_,UP_=LEG,UP
+    body=mast+f'<h2>What local institutions published <span id="wtot"></span></h2>'+NOTE+f'<div class="ex"><b>Technique borrowed from the showreel:</b> {tech}</div><div class="cols"><div><canvas id="cv" class="cv" role="img" aria-label="Map of Portugal: {note}"></canvas></div><div>{FRESH}{BAR}<p id="read"></p>{LEG_}{UP_}<div class="near" id="near"></div>{VID}</div></div>'
     open(f'{out}/{n}.html','w').write(f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{n}</title><style>{CSS}</style></head><body data-mode="{mode}"><div class="w">{body}</div><script>{JS}</script></body></html>')
 page('variant-4a-item-dots','dots','the dot-matrix coast and the additive glow (each item is a glowing dot); the week is a scrubbable time value; a still frame under reduced motion.','a glowing dot for each item, clustered round its town')
 page('variant-4b-ripples','rings','the dot-matrix coast, the additive glow and a slow pulse on the chosen week; the week is a scrubbable time value; a still frame under reduced motion.','one ring per week round each town, the newest outermost')
