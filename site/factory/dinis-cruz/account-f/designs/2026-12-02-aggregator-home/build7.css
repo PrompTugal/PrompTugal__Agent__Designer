@@ -19,3 +19,4 @@ button.st.mini{display:flex;width:100%;border-radius:10px;margin:6px 0;font:600 
 .promo{border:1px solid var(--hair);border-radius:10px;background:var(--panel);overflow:hidden;margin:26px 0 0}@media(min-width:900px){.promo{margin:0}}.poster img{display:block;width:100%;height:auto}.pt{padding:10px 12px}
 .vb{font:600 13px "IBM Plex Mono",monospace;min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:22px;margin:8px 0}.vb:disabled{opacity:.55}
 .ex{border:2px dashed var(--amber);padding:6px 8px;font:11px "IBM Plex Mono",monospace;margin:6px 0;color:var(--ink3);background:var(--panel)}.how{margin:12px 0;font:13px "IBM Plex Mono",monospace}
+@media(max-width:639px){.card.compact{padding:6px 10px;margin:0 0 6px;border-radius:8px;border-top-width:3px}.card.compact h3{font-size:16px;margin:2px 0}.card.compact summary{min-height:36px}.card.compact .meta{font-size:11px}.card.compact p.mono{margin:2px 0}}
