@@ -1,0 +1,157 @@
+{
+ "about": "Stories from sources we can read (lets/sources-we-read.json), written by the PrompTugal Editor in our own words; every fact with its source, link, date and licence. Datasets are dated by their last change on dados.gov.pt (date_kind dataset_modified), not as news of the day. Class B sources give facts as their titles state them; nothing beyond that is claimed.",
+ "by": "cl-6.editor@PrompTugal.dinis",
+ "written": "2026-12-03T00:44Z",
+ "batch": 1,
+ "stories": [
+  {
+   "id": "s01",
+   "region": "Açores",
+   "town": "ponta-delgada",
+   "headline": "São Miguel, mapped from the air and the sea",
+   "dek": "The Azores government has published laser and aerial surveys of the whole island as open data, and the Hydrographic Institute a model of the seabed off Ponta Delgada.",
+   "body": "Two surveys flown over São Miguel between May and October 2024 are now open data: a LiDAR scan at an average of 15 points per square metre in 140 flight lines, and aerial photographs at 8 cm resolution, 5,668 images. Both were published by the regional environment department on dados.gov.pt under CC BY. The Instituto Hidrográfico also publishes a bathymetric model of the sea off Ponta Delgada, built from its 2008 soundings and listed among the EU high-value datasets. Together they describe the island from the seabed to the rooftops.",
+   "facts": [
+    {
+     "claim": "LiDAR coverage of São Miguel at an average density of 15 pt/m², 140 flight lines, flown May to October 2024",
+     "source_name": "dados.gov.pt (Portugal open data portal), publisher Secretaria Regional do Ambiente e Ação Climática / Governo dos Açores",
+     "url": "https://dados.gov.pt/datasets/cobertura-aerea-lidar-da-ilha-de-sao-miguel-com-15pt-m2-regiao-autonoma-dos-acores-raa",
+     "date": "2026-08-04",
+     "date_kind": "dataset_modified",
+     "licence": "CC BY"
+    },
+    {
+     "claim": "Aerial photographic coverage of São Miguel at 8 cm resolution, 140 flight lines and 5,668 images, flown May to October 2024",
+     "source_name": "dados.gov.pt (Portugal open data portal), same publisher",
+     "url": "https://dados.gov.pt/datasets/cobertura-aerofotografica-da-ilha-de-sao-miguel-com-8-cm-de-resolucao-regiao-autonoma-dos-acores-raa",
+     "date": "2026-10-29",
+     "date_kind": "dataset_modified",
+     "licence": "CC BY"
+    },
+    {
+     "claim": "Bathymetric model of Ponta Delgada from Instituto Hidrográfico soundings of 2008; part of the EU high-value datasets (Implementing Regulation 2023/138)",
+     "source_name": "dados.gov.pt (Portugal open data portal), publisher Instituto Hidrográfico",
+     "url": "https://dados.gov.pt/datasets/modelo-batimetrico-ponta-delgada",
+     "date": "2026-11-16",
+     "date_kind": "dataset_modified",
+     "licence": "CC BY"
+    }
+   ],
+   "connects": "two publishers, one island: the regional land surveys and the national model of the sea"
+  },
+  {
+   "id": "s02",
+   "region": "Centro",
+   "town": "coimbra",
+   "headline": "Coimbra's buses and Metro Mondego open their live data",
+   "dek": "The Coimbra region's transport agency publishes real-time bus data and the Metro Mondego network in European standard formats, free to reuse.",
+   "body": "AGIT, the agency that runs the Coimbra region's intermodal transport system, publishes on dados.gov.pt the real-time operating data of the city's buses (SMTUC) in SIRI, the European standard for live transport information, and the network data of Metro Mondego and of the intermunicipal system in NeTEx. All are under CC BY, and the agency says the aim is to encourage new technology built on them: anyone can build a live journey app for Coimbra without asking.",
+   "facts": [
+    {
+     "claim": "Real-time operating data for SMTUC buses in the European SIRI standard",
+     "source_name": "dados.gov.pt (Portugal open data portal), publisher AGIT",
+     "url": "https://dados.gov.pt/datasets/smtuc-siri",
+     "date": "2026-11-02",
+     "date_kind": "dataset_modified",
+     "licence": "CC BY"
+    },
+    {
+     "claim": "Operating data endpoints for Metro Mondego in NeTEx; stated aim: intermobility, transparency and innovative technology",
+     "source_name": "dados.gov.pt (Portugal open data portal), publisher AGIT",
+     "url": "https://dados.gov.pt/datasets/metro-mondego-netex",
+     "date": "2026-10-24",
+     "date_kind": "dataset_modified",
+     "licence": "CC BY"
+    },
+    {
+     "claim": "Operating data endpoints for the Coimbra region's intermunicipal transport system in NeTEx",
+     "source_name": "dados.gov.pt (Portugal open data portal), publisher AGIT",
+     "url": "https://dados.gov.pt/datasets/sistema-intermunicipal-de-transportes-da-regiao-de-coimbra-netex",
+     "date": "2026-10-24",
+     "date_kind": "dataset_modified",
+     "licence": "CC BY"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "region": "Norte",
+   "town": "porto",
+   "headline": "Porto's street sensors report the weather every five minutes",
+   "dek": "Porto Digital publishes its sensor network's weather readings as public-domain open data.",
+   "body": "Porto Digital, the city's digital infrastructure company, publishes the readings of its urban sensor network on dados.gov.pt: rainfall, temperature, wind speed, humidity and UV radiation, per sensor, updated every five minutes. The data is under CC0, free of any condition, and is tied to the city's smart-city work.",
+   "facts": [
+    {
+     "claim": "Weather observations per sensor and time from the Porto Digital sensor network: rainfall (mm), temperature, wind speed, humidity, UV; updated every 5 minutes; associated with the Smart Cities project",
+     "source_name": "dados.gov.pt (Portugal open data portal), publisher Porto Digital",
+     "url": "https://dados.gov.pt/datasets/urban-platform-weather-observed",
+     "date": "2026-02-27",
+     "date_kind": "dataset_modified",
+     "licence": "CC0"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "region": "Alentejo",
+   "town": "evora",
+   "headline": "In Évora, recycling bins report how full they are",
+   "dek": "The Évora region's waste company publishes the fill levels of its recycling bins in 12 municipalities, as Évora hosts European partners on the circular economy.",
+   "body": "Gesamb, the intermunicipal waste company, publishes on dados.gov.pt the fill levels and locations of its recycling bins for paper and card, plastic and metal, and glass in 12 municipalities, among them Évora, Estremoz and Montemor-o-Novo, under CC BY. In October the Alentejo regional body hosted the partners of the European project Circular Minds in Évora to discuss putting the circular economy into practice. The data shows the street-level side of that subject.",
+   "facts": [
+    {
+     "claim": "Fill levels of recycling bins (paper/card, plastic/metal, glass) in Alandroal, Arraiolos, Borba, Estremoz, Évora, Montemor-o-Novo, Mora, Mourão, Redondo, Reguengos de Monsaraz, Vendas Novas and Vila Viçosa",
+     "source_name": "dados.gov.pt (Portugal open data portal), publisher Gesamb",
+     "url": "https://dados.gov.pt/datasets/gestao-de-residuos-niveis-de-enchimento",
+     "date": "2026-10-28",
+     "date_kind": "dataset_modified",
+     "licence": "CC BY"
+    },
+    {
+     "claim": "Locations of the same bins and containers in the same 12 municipalities",
+     "source_name": "dados.gov.pt (Portugal open data portal), publisher Gesamb",
+     "url": "https://dados.gov.pt/datasets/gestao-de-residuos-contentores-e-ecopontos",
+     "date": "2026-10-28",
+     "date_kind": "dataset_modified",
+     "licence": "CC BY"
+    },
+    {
+     "claim": "Circular Minds brought European partners to Évora to discuss implementing the circular economy",
+     "source_name": "CCDR Alentejo",
+     "url": "https://www.ccdr-a.gov.pt/circular-minds-reune-parceiros-europeus-em-evora-para-debater-a-implementacao-da-economia-circular/",
+     "date": "2026-10-12",
+     "date_kind": "feed_pubdate",
+     "licence": "cl-6.rights class B (www.ccdr-a.gov.pt): facts and the title as a pointer, source named and linked"
+    }
+   ],
+   "connects": "an open dataset (Gesamb) and a regional event (CCDR Alentejo) on the same subject in the same town; no causal link is claimed"
+  },
+  {
+   "id": "s05",
+   "region": "Lisboa e Vale do Tejo",
+   "town": "lisboa",
+   "headline": "The Lisbon area's cycle lanes and bus stops, in one open map",
+   "dek": "The metropolitan transport authority publishes the cycle network and every Carris Metropolitana stop across 18 municipalities.",
+   "body": "TML, the Lisbon metropolitan area's transport authority, has published on dados.gov.pt the existing cycle network of its 18 municipalities, gathered for its sustainable urban mobility plan, and the location of every Carris Metropolitana bus stop, taken from the operator's GTFS feed. Both are CC BY and sit in TML's spatial data infrastructure, so the two can be laid over each other to see where a cycle lane meets a bus.",
+   "facts": [
+    {
+     "claim": "The existing cycle network of the Lisbon Metropolitan Area's 18 municipalities, compiled for the PMMUS, in TML's spatial data infrastructure",
+     "source_name": "dados.gov.pt (Portugal open data portal), publisher TML",
+     "url": "https://dados.gov.pt/datasets/rede-ciclavel-2",
+     "date": "2026-11-23",
+     "date_kind": "dataset_modified",
+     "licence": "CC BY"
+    },
+    {
+     "claim": "Location and identification of Carris Metropolitana stops in the 18 municipalities, from GTFS",
+     "source_name": "dados.gov.pt (Portugal open data portal), publisher TML",
+     "url": "https://dados.gov.pt/datasets/paragens-carris-metropolitana",
+     "date": "2026-11-23",
+     "date_kind": "dataset_modified",
+     "licence": "CC BY"
+    }
+   ],
+   "connects": "two layers from one publisher that answer one question together: where cycling and buses meet"
+  }
+ ]
+}

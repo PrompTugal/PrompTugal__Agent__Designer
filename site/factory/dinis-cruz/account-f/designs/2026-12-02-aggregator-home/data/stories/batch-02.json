@@ -1,0 +1,139 @@
+{
+ "about": "Stories from sources we can read (lets/sources-we-read.json), written by the PrompTugal Editor in our own words; every fact with its source, link, date and licence. Datasets are dated by their last change on dados.gov.pt (date_kind dataset_modified), not as news of the day. Class B sources give facts as their titles state them; nothing beyond that is claimed.",
+ "by": "cl-6.editor@PrompTugal.dinis",
+ "written": "2026-12-03T00:44Z",
+ "batch": 2,
+ "stories": [
+  {
+   "id": "s06",
+   "region": "Algarve",
+   "town": "faro",
+   "headline": "The Algarve's regional body puts the water cycle on the digital agenda",
+   "dek": "CCDR Algarve announced a conference on digitalising the water cycle in the region, alongside the new EEA Grants green programme.",
+   "body": "On 11 November CCDR Algarve, the regional coordination body, announced a conference on the digitalisation of the water cycle in the Algarve. It sits alongside its notices on the European Economic Area (EEA) Grants for 2021 to 2028, whose Green Transition programme it presented on 30 November after a roadshow in October.",
+   "facts": [
+    {
+     "claim": "Conference: Digitalisation of the Water Cycle in the Algarve",
+     "source_name": "CCDR Algarve",
+     "url": "https://www.ccdr-alg.pt/site/info/conferencia-digitalizacao-do-ciclo-da-agua-no-algarve",
+     "date": "2026-11-11",
+     "date_kind": "feed_pubdate",
+     "licence": "cl-6.rights class B (www.ccdr-alg.pt): facts and the title as a pointer, source named and linked"
+    },
+    {
+     "claim": "Green Transition programme, EEA Grants 2021 to 2028",
+     "source_name": "CCDR Algarve",
+     "url": "https://www.ccdr-alg.pt/site/info/programa-transicao-verde-eea-grants-2021-2028",
+     "date": "2026-11-30",
+     "date_kind": "feed_pubdate",
+     "licence": "cl-6.rights class B (www.ccdr-alg.pt): facts and the title as a pointer, source named and linked"
+    },
+    {
+     "claim": "EEA Grants Roadshow 2026",
+     "source_name": "CCDR Algarve",
+     "url": "https://www.ccdr-alg.pt/site/info/eea-grants-roadshow-2026",
+     "date": "2026-10-08",
+     "date_kind": "feed_pubdate",
+     "licence": "cl-6.rights class B (www.ccdr-alg.pt): facts and the title as a pointer, source named and linked"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "region": "Algarve",
+   "town": "faro",
+   "headline": "EEA Grants reach the south: the Algarve and the Alentejo open the 2021 to 2028 cycle",
+   "dek": "Both southern regional bodies presented the new cycle of the EEA Grants this autumn.",
+   "body": "CCDR Alentejo hosted a presentation of the new 2021 to 2028 cycle of the EEA Grants on 30 October; CCDR Algarve ran an EEA Grants roadshow in October and published the Green Transition programme on 30 November. Two regional bodies, one funding stream, in the same weeks.",
+   "facts": [
+    {
+     "claim": "CCDR Alentejo hosted the presentation session of the new EEA Grants 2021 to 2028 cycle",
+     "source_name": "CCDR Alentejo",
+     "url": "https://www.ccdr-a.gov.pt/ccdr-alentejo-acolheu-sessao-de-apresentacao-do-novo-ciclo-eea-grants-2021-2028/",
+     "date": "2026-10-30",
+     "date_kind": "feed_pubdate",
+     "licence": "cl-6.rights class B (www.ccdr-a.gov.pt): facts and the title as a pointer, source named and linked"
+    },
+    {
+     "claim": "EEA Grants Roadshow 2026",
+     "source_name": "CCDR Algarve",
+     "url": "https://www.ccdr-alg.pt/site/info/eea-grants-roadshow-2026",
+     "date": "2026-10-08",
+     "date_kind": "feed_pubdate",
+     "licence": "cl-6.rights class B (www.ccdr-alg.pt): facts and the title as a pointer, source named and linked"
+    },
+    {
+     "claim": "Green Transition programme, EEA Grants 2021 to 2028",
+     "source_name": "CCDR Algarve",
+     "url": "https://www.ccdr-alg.pt/site/info/programa-transicao-verde-eea-grants-2021-2028",
+     "date": "2026-11-30",
+     "date_kind": "feed_pubdate",
+     "licence": "cl-6.rights class B (www.ccdr-alg.pt): facts and the title as a pointer, source named and linked"
+    }
+   ],
+   "connects": "two regions, one funding programme, the same weeks"
+  },
+  {
+   "id": "s08",
+   "region": "Madeira",
+   "town": "funchal",
+   "headline": "Funchal's research map: a university, a tech institute and a science park",
+   "dek": "Wikidata lists 40 organisations with headquarters in Funchal; its research side is small but specific.",
+   "body": "On Wikidata, the open knowledge base, 40 organisations with a stated industry have their headquarters in Funchal. Among those listed as research institutes or universities are the Universidade da Madeira, the Madeira Interactive Technologies Institute and Madeira Tecnopolo, alongside the botanical garden's research side and a centre for Atlantic history. It is a first map, not a census: Wikidata covers only what volunteers have recorded.",
+   "facts": [
+    {
+     "claim": "40 organisations with headquarters in Funchal and a stated industry, including Universidade da Madeira (university), Madeira Interactive Technologies Institute (research institute), Madeira Tecnopolo (research institute), Jardim Botânico da Madeira (research institute) and Centro de Estudos de História do Atlântico (research institute)",
+     "source_name": "Wikidata (CC0), organisations with headquarters in the municipality and a stated industry, as read by cl-6.reader on 2 Dec 2026 (PrompTugal__Agent__Reader ccca606)",
+     "url": "https://query.wikidata.org/",
+     "date": "2026-12-02",
+     "date_kind": "read_date",
+     "licence": "CC0"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "region": "Norte",
+   "town": "braga",
+   "headline": "Braga's tech map, from the university to a software house",
+   "dek": "Wikidata lists 42 organisations in Braga; its tech and research side includes the University of Minho and a software company.",
+   "body": "Of the 42 organisations Wikidata lists with headquarters in Braga, the tech and research side includes the Universidade do Minho, the Universidade Politécnica do Cávado e do Ave (as Wikidata labels it), the software company Keep Solutions and research units such as QuantaLab and lab2pt. Braga council also publishes its own news feed, which we read for facts and titles.",
+   "facts": [
+    {
+     "claim": "42 organisations with headquarters in Braga and a stated industry, including Universidade do Minho, Universidade Politécnica do Cávado e do Ave (universities), Keep Solutions (software industry), QuantaLab and lab2pt (research institutes)",
+     "source_name": "Wikidata (CC0), organisations with headquarters in the municipality and a stated industry, as read by cl-6.reader on 2 Dec 2026 (PrompTugal__Agent__Reader ccca606)",
+     "url": "https://query.wikidata.org/",
+     "date": "2026-12-02",
+     "date_kind": "read_date",
+     "licence": "CC0"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "region": "Centro",
+   "town": "coimbra",
+   "headline": "Coimbra Polytechnic turns to AI in the classroom, at home and with Brazil",
+   "dek": "Two November notices from the Polytechnic University of Coimbra: an AI project for migrant pupils, and AI initiatives with a Brazilian institution.",
+   "body": "The Polytechnic University of Coimbra (UPCoimbra) reported on 17 November that a project presented by one of its lecturers uses artificial intelligence to support migrant pupils in the classroom, and on 12 November that it had run initiatives on artificial intelligence with a Brazilian institution. Both are its own announcements.",
+   "facts": [
+    {
+     "claim": "A project presented by a UPCoimbra lecturer uses artificial intelligence to support migrant pupils in the classroom",
+     "source_name": "Politécnico de Coimbra",
+     "url": "https://www.ipc.pt/artigos/projeto-apresentado-por-docente-da-upcoimbra-utiliza-inteligencia-artificial-para-apoiar-alunos-migrantes-na-sala-de-aula/",
+     "date": "2026-11-17",
+     "date_kind": "feed_pubdate",
+     "licence": "cl-6.rights class B (www.ipc.pt): facts and the title as a pointer, source named and linked"
+    },
+    {
+     "claim": "UPCoimbra ran initiatives on artificial intelligence in collaboration with a Brazilian institution",
+     "source_name": "Politécnico de Coimbra",
+     "url": "https://www.ipc.pt/artigos/upcoimbra-promoveu-iniciativas-dedicadas-a-inteligencia-artificial-em-colaboracao-com-instituicao-brasileira/",
+     "date": "2026-11-12",
+     "date_kind": "feed_pubdate",
+     "licence": "cl-6.rights class B (www.ipc.pt): facts and the title as a pointer, source named and linked"
+    }
+   ]
+  }
+ ]
+}
