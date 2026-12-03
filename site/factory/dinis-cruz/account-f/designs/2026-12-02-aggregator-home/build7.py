@@ -10,18 +10,18 @@ SLUG={'braga':'portugal/braga','porto':'portugal/porto','coimbra':'portugal/coim
 pos={}
 for m in re.finditer(r'<a href="([^"]+)/index.html"><title>([^:<]+):[^<]*</title><circle class="\w+" cx="([\d.\-]+)" cy="([\d.\-]+)"',svg): pos[m.group(1)]=(m.group(2),float(m.group(3)),float(m.group(4)))
 TOWN={t:dict(name=pos[s][0],x=pos[s][1],y=pos[s][2]) for t,s in SLUG.items()}
-TOWN['funchal']=dict(name='Funchal',x=75,y=66,inset='Madeira');TOWN['ponta-delgada']=dict(name='Ponta Delgada',x=195,y=66,inset='Açores')
-ST=[]
-for f in sorted(glob.glob(f'{out}/data/stories/batch-*.json')): ST+=json.load(open(f))['stories']
+TOWN['funchal']=dict(name='Funchal',x=45,y=64,inset='Madeira');TOWN['ponta-delgada']=dict(name='Ponta Delgada',x=165,y=64,inset='Açores');TOWN['national']=dict(name='Portugal-wide',x=40,y=380,nat=True)
+ST=json.load(open(f'{out}/data/stories/stories.json'))['stories']
 ECOMMIT=open(f'{out}/data/stories/EDITOR_COMMIT').read().strip()
-REGS=['Norte','Centro','Lisboa e Vale do Tejo','Alentejo','Algarve','Madeira','Açores']
-RC={'Norte':'#4fb0e8','Centro':'#b388f0','Lisboa e Vale do Tejo':'#f08a8a','Alentejo':'#e8a24f','Algarve':'#5fd1a0','Madeira':'#e86fb0','Açores':'#8fd0e0'}
+REGS=['National','Norte','Centro','Lisboa e Vale do Tejo','Alentejo','Algarve','Madeira','Açores']
+RC={'National':'#cfd8cf','Norte':'#4fb0e8','Centro':'#b388f0','Lisboa e Vale do Tejo':'#f08a8a','Alentejo':'#e8a24f','Algarve':'#5fd1a0','Madeira':'#e86fb0','Açores':'#8fd0e0'}
 def host(u): return urllib.parse.urlparse(u).netloc.replace('www.','')
 def short(x):
     h=host(x['url'])
-    if h=='dados.gov.pt': return 'dados.gov.pt'
-    if h=='query.wikidata.org': return 'Wikidata (CC0)'
-    return re.split(r' - cl-6\.|, cl-6\.| \(cl-6\.',x['source_name'])[0].strip()
+    if x['name'].startswith('dados.gov.pt'): return 'dados.gov.pt'
+    if x['name'].startswith('Wikidata'): return 'Wikidata (CC0)'
+    if x['rights']=='our own record': return 'our own reading record'
+    return x['name']
 def dfmt(d): return datetime.date.fromisoformat(d[:10]).strftime('%-d %b %Y')
 def dateline(x):
     k=x['date_kind'];d=dfmt(x['date'])
@@ -29,48 +29,62 @@ def dateline(x):
     if k=='read_date': return f'read {d}, {short(x)}'
     return f'published {d}, {short(x)}'
 def newest(s):
-    pub=[x for x in s['facts'] if x['date_kind']!='read_date']
-    return max(pub,key=lambda x:x['date']) if pub else max(s['facts'],key=lambda x:x['date'])
-# newest first by publication or update date; stories known only by a read date follow
-ST.sort(key=lambda s:(any(x['date_kind']!='read_date' for x in s['facts']),newest(s)['date']),reverse=True)
+    pub=[x for x in s['sources'] if x['date_kind']!='read_date']
+    return max(pub,key=lambda x:x['date']) if pub else max(s['sources'],key=lambda x:x['date'])
+# newest first by publication or update date, ties in the Editor's order; stories known only by a read date follow
+order={s['id']:i for i,s in enumerate(ST)}
+ST.sort(key=lambda s:(any(x['date_kind']!='read_date' for x in s['sources']),newest(s)['date'],-order[s['id']]),reverse=True)
 for i,s in enumerate(ST): s['n']=i+1
-# links from what the stories themselves share: a source (not the open-data portal, shared by too many) or a town
-def keys(s):
-    k=set()
-    for x in s['facts']:
-        if host(x['url'])!='dados.gov.pt': k.add('same source: '+short(x))
-    k.add('same town: '+TOWN[s['town']]['name'])
-    return k
+ID={s['id']:s for s in ST}
+def lead_ok(s): return s['town']!='national' and s['id']!='s17'
+LEAD=next(s for s in ST if lead_ok(s))
+# links from the Editor's shared keys: places (not 'national'), organisations, datasets
 LK=[]
 for i,a in enumerate(ST):
-    for b in ST[i+1:]:
-        sh=sorted(keys(a)&keys(b))
-        if sh: LK.append(dict(a=a['n']-1,b=b['n']-1,sh=sh))
-# fan points round a shared town
-seen={}
-for s in ST:
-    c=seen.get(s['town'],0);seen[s['town']]=c+1
-    s['dx']=[22,-22,0,0][c];s['dy']=[-14,-14,24,-24][c]
-    if TOWN[s['town']].get('inset'): s['dx']=[0,0][c];s['dy']=[0,0][c]
-D=dict(stories=[dict(n=s['n'],r=s['region'],town=s['town'],h=s['headline'],dx=s['dx'],dy=s['dy'],connects=s.get('connects')) for s in ST],towns=TOWN,rc=RC,links=LK)
+    for c in ST[i+1:]:
+        sh=[]
+        for p in sorted(set(a['keys']['places'])&set(c['keys']['places'])-{'national'}):
+            sh.append('same place: '+TOWN.get(p,{'name':p})['name'])
+        for k,lab in (('orgs','same organisation'),('datasets','same dataset')):
+            for v in sorted(set(a['keys'][k])&set(c['keys'][k])): sh.append(lab)
+        if sh:
+            wide=('s17' in (a['id'],c['id']))
+            LK.append(dict(a=a['n']-1,b=c['n']-1,sh=sh,wide=wide))
+# points: fan round the town on its inland side
+import math
+groups={}
+for s in ST: groups.setdefault(s['town'],[]).append(s)
+for t,g in groups.items():
+    n=len(g)
+    for i,s in enumerate(g):
+        if t=='national': s['dx'],s['dy']=0,(i-(n-1)/2)*34;continue
+        r=22 if n<=2 else 30
+        ang=math.radians(0 if n==1 else -80+i*160/(n-1))
+        s['dx']=round(r*math.cos(ang)+(0 if n>1 else 0)); s['dy']=round(r*math.sin(ang)-(14 if n==1 else 0))
+D=dict(stories=[dict(n=s['n'],r=s['region'],town=s['town'],h=s['headline'],dx=s['dx'],dy=s['dy'],connects=s.get('connects'),wide=s['id']=='s17') for s in ST],towns=TOWN,rc=RC,links=LK)
 E=html.escape
-def lic(x): return '' if x['licence'].startswith('cl-6.') else ' · '+E(x['licence'])
-def card(s,lead=False):
-    nw=newest(s);fx=''.join(f'<li><span class="mono">{E(dateline(x))}{lic(x)}</span><br>{E(x["claim"])} <a href="{E(x["url"])}" rel="noopener">{E(short(x))}</a></li>' for x in s['facts'])
+def lic(x):
+    m=re.search(r'\(([^)]*)\)',x['rights']);return ' · '+E(m.group(1)) if m else ''
+def card(s,lead=False,compact=False):
+    nw=newest(s);fx=''.join(f'<li><span class="mono">{E(dateline(x))}{lic(x)}</span><br>{E(x["claim"])} <a href="{E(x["url"])}" rel="noopener">{E(short(x))}</a></li>' for x in s['sources'])
     cn=f'<p class="mono">Where two sources meet: {E(s["connects"])}</p>' if s.get('connects') else ''
-    body=f'<p>{E(s["body"])}</p>'
-    return (f'<article class="card{" lead" if lead else ""}" style="--c:{RC[s["region"]]}"><div class="meta"><span class="num">{s["n"]}</span><span class="reg">{E(s["region"])} · {E(TOWN[s["town"]]["name"])}</span></div>'
-      f'<h{2 if lead else 3}>{E(s["headline"])}</h{2 if lead else 3}><p class="dek">{E(s["dek"])}</p><p class="mono">{E(dateline(nw))} · {len(s["facts"])} source{"s" if len(s["facts"])!=1 else ""}</p>'
-      f'<details{" open" if lead else ""}><summary>Read it, and see every source</summary>{body}{cn}<ul class="src">{fx}</ul></details>'
-      f'<button class="st" type="button" data-i="{s["n"]-1}" aria-pressed="false">Show on the map</button></article>')
-HERO='<section aria-labelledby="h-new"><h2 class="sec" id="h-new">Newest from across Portugal</h2>'+card(ST[0],True)+'<div class="grid">'+''.join(card(s) for s in ST[1:])+'</div></section>'
+    cr=f'<p class="mono">{E(s["credit"])}</p>' if s.get('credit') else ''
+    dn=f'<p class="mono">{E(s["date_note"])}</p>' if s.get('date_note') else ''
+    place='Portugal-wide' if s['town']=='national' else TOWN[s['town']]['name']
+    btn=f'<button class="st" type="button" data-i="{s["n"]-1}" aria-pressed="false">Show on the map</button>'
+    hn=2 if lead else 3
+    return (f'<article class="card{" lead" if lead else ""}{" compact" if compact else ""}" style="--c:{RC[s["region"]]}"><div class="meta"><span class="num">{s["n"]}</span><span class="reg">{E("Portugal" if s["region"]=="National" else s["region"])} · {E(place)}</span></div>'
+      f'<h{hn}>{E(s["headline"])}</h{hn}>'+('' if compact else f'<p class="dek">{E(s["standfirst"])}</p>')+f'<p class="mono">{E(dateline(nw))} · {len(s["sources"])} source{"s" if len(s["sources"])!=1 else ""}</p>{cr}'
+      f'<details{" open" if lead else ""}><summary>Read it, and see every source</summary>{"<p class=dek>"+E(s["standfirst"])+"</p>" if compact else ""}<p>{E(s["body"])}</p>{cn}{dn}<ul class="src">{fx}</ul></details>{btn}</article>')
+REST=[s for s in ST if s is not LEAD]
+HERO='<section aria-labelledby="h-new"><h2 class="sec" id="h-new">Newest from across Portugal</h2>'+card(LEAD,True)+'<div class="grid">'+''.join(card(s) for s in REST[:6])+'</div><h2 class="sec">And more, newest first</h2><div class="grid">'+''.join(card(s,compact=True) for s in REST[6:])+'</div></section>'
 COLS=''.join(f'<div class="col" style="--c:{RC[r]}"><h3>{E(r)} · {sum(1 for s in ST if s["region"]==r)}</h3>'+(''.join(f'<button class="st mini" type="button" data-i="{s["n"]-1}" aria-pressed="false" style="--c:{RC[r]}"><span class="num">{s["n"]}</span>{E(s["headline"])}</button>' for s in ST if s['region']==r) or '<div class="mono">No story yet.</div>')+'</div>' for r in REGS)
 BAND='<section aria-labelledby="h-reg"><h2 class="sec" id="h-reg">The country this week</h2><div class="band" role="group" aria-label="Stories by region">'+COLS+'</div></section>'
-MAP='<section aria-labelledby="h-map"><h2 class="sec" id="h-map">Connecting the dots</h2><p class="lede">Every story sits on the map in its town. Tap one and a thin line runs to each story that shares a source or a town with it.</p><div class="mapwrap"><canvas id="cv" class="cv" role="img" aria-label="Map of Portugal with Madeira and the Azores as insets: ten numbered story points that connect when tapped"></canvas><div id="sp" class="sp" aria-live="polite"><span class="mono">Tap a numbered point, or Show on the map on a story.</span></div></div></section>'
+MAP='<section aria-labelledby="h-map"><h2 class="sec" id="h-map">Connecting the dots</h2><p class="lede">Every story sits on the map in its town (Portugal-wide stories sit in the sea, left). Tap one and a thin line runs to each story that shares a place, an organisation or a dataset with it.</p><div class="mapwrap"><canvas id="cv" class="cv" role="img" aria-label="Map of Portugal with Madeira and the Azores as insets: numbered story points that connect when tapped"></canvas><div id="sp" class="sp" aria-live="polite"><span class="mono">Tap a numbered point, or Show on the map on a story.</span></div></div></section>'
 PROMO=('<aside class="promo" aria-label="Promotional video"><div class="poster"><img src="poster-draft-v0.5.jpg" alt="Frame from the PrompTugal.news showreel" width="1280" height="720"></div>'
   '<div class="pt"><b>PrompTugal.news showreel</b> <span class="mono">Draft</span><div class="mono">Apresentadores e vozes feitos por IA / Presenters and voices made by AI</div>'
   '<button class="vb" type="button" id="vb" disabled>Watch on YouTube</button><div class="ex">Mock only: the YouTube link and its player come from cl-6.video and cl-6.security; no request is made here. Frame: b.showreel\'s showreel.</div></div></aside>')
-HOW='<p class="how"><a href="coverage.html">How we source</a></p>'
+HOW='<p class="how"><a href="coverage.html" data-live-href="/newsroom/sources/">How we source</a></p>'
 CSS=open(f'{out}/build7.css').read()
 JS=open(f'{out}/build7.js').read().replace('__DATA__',json.dumps(D,ensure_ascii=False)).replace('__PT__',json.dumps(pt))
 mast='<header class="mast"><span class="wm">[the real brand v2.0 wordmark]</span><span class="mono">Portugal, town by town</span></header>'
