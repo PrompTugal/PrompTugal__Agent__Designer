@@ -11,7 +11,7 @@ pos={}
 for m in re.finditer(r'<a href="([^"]+)/index.html"><title>([^:<]+):[^<]*</title><circle class="\w+" cx="([\d.\-]+)" cy="([\d.\-]+)"',svg): pos[m.group(1)]=(m.group(2),float(m.group(3)),float(m.group(4)))
 TOWN={t:dict(name=pos[s][0],x=pos[s][1],y=pos[s][2]) for t,s in SLUG.items()}
 TOWN['funchal']=dict(name='Funchal',x=45,y=64,inset='Madeira');TOWN['ponta-delgada']=dict(name='Ponta Delgada',x=165,y=64,inset='Açores');TOWN['national']=dict(name='Portugal-wide',x=40,y=380,nat=True)
-ST=json.load(open(f'{out}/data/stories/stories.json'))['stories']
+SJ=json.load(open(f'{out}/data/stories/stories.json'));ST=SJ['stories'];LEADID=SJ['lead']['id']
 ECOMMIT=open(f'{out}/data/stories/EDITOR_COMMIT').read().strip()
 REGS=['National','Norte','Centro','Lisboa e Vale do Tejo','Alentejo','Algarve','Madeira','Açores']
 RC={'National':'#cfd8cf','Norte':'#4fb0e8','Centro':'#b388f0','Lisboa e Vale do Tejo':'#f08a8a','Alentejo':'#e8a24f','Algarve':'#5fd1a0','Madeira':'#e86fb0','Açores':'#8fd0e0'}
@@ -34,10 +34,11 @@ def newest(s):
 # newest first by publication or update date, ties in the Editor's order; stories known only by a read date follow
 order={s['id']:i for i,s in enumerate(ST)}
 ST.sort(key=lambda s:(any(x['date_kind']!='read_date' for x in s['sources']),newest(s)['date'],-order[s['id']]),reverse=True)
+ST.sort(key=lambda s:s['id']!=LEADID)  # stable: the Editor's lead first, the rest newest first
 for i,s in enumerate(ST): s['n']=i+1
 ID={s['id']:s for s in ST}
 def lead_ok(s): return s['town']!='national' and s['id']!='s17'
-LEAD=next(s for s in ST if lead_ok(s))
+LEAD=ST[0]
 # links from the Editor's shared keys: places (not 'national'), organisations, datasets
 LK=[]
 for i,a in enumerate(ST):
