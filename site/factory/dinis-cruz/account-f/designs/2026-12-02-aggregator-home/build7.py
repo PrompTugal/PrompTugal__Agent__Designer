@@ -82,8 +82,8 @@ COLS=''.join(f'<div class="col" style="--c:{RC[r]}"><h3>{E(r)} · {sum(1 for s i
 BAND='<section aria-labelledby="h-reg"><h2 class="sec" id="h-reg">The country this week</h2><div class="band" role="group" aria-label="Stories by region">'+COLS+'</div></section>'
 MAP='<section aria-labelledby="h-map"><h2 class="sec" id="h-map">Connecting the dots</h2><p class="lede">Every story sits on the map in its town (Portugal-wide stories sit in the sea, left). Tap one and a thin line runs to each story that shares a place, an organisation or a dataset with it.</p><div class="mapwrap"><canvas id="cv" class="cv" role="img" aria-label="Map of Portugal with Madeira and the Azores as insets: numbered story points that connect when tapped"></canvas><div id="sp" class="sp" aria-live="polite"><span class="mono">Tap a numbered point, or Show on the map on a story.</span></div></div></section>'
 PROMO=('<aside class="promo" aria-label="Promotional video"><div class="poster"><img src="poster-draft-v0.5.jpg" alt="Frame from the PrompTugal.news showreel" width="1280" height="720"></div>'
-  '<div class="pt"><b>PrompTugal.news showreel</b> <span class="mono">Draft</span><div class="mono">Apresentadores e vozes feitos por IA / Presenters and voices made by AI</div>'
-  '<button class="vb" type="button" id="vb" disabled>Watch on YouTube</button><div class="ex">Mock only: the YouTube link and its player come from cl-6.video and cl-6.security; no request is made here. Frame: b.showreel\'s showreel.</div></div></aside>')
+  '<div class="pt"><b>PrompTugal.news showreel</b><div class="mono">Apresentadores e vozes feitos por IA / Presenters and voices made by AI</div>'
+  '<button class="vb" type="button" id="vb" disabled>Watch on YouTube</button><div class="ex">Mock only: the poster wording and the YouTube link come from cl-6.video; no request is made here.</div></div></aside>')
 HOW='<p class="how"><a href="coverage.html" data-live-href="/newsroom/sources/">How we source</a></p>'
 CSS=open(f'{out}/build7.css').read()
 JS=open(f'{out}/build7.js').read().replace('__DATA__',json.dumps(D,ensure_ascii=False)).replace('__PT__',json.dumps(pt))
